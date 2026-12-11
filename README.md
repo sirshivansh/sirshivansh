@@ -57,7 +57,7 @@
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
+  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>382</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
 </p>
 
 <p align="center"><sub>✦</sub></p>
@@ -73,9 +73,11 @@
 <a id="connect"></a>
 
 <p align="center">
-  <a href="https://github.com/sirshivansh"><strong>GitHub</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/shivanshconnection/"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
-  <a href="mailto:shivanshconnection@gmail.com"><strong>Email</strong></a>
-  <br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Live Sync: 2026-12-11 19:53 UTC</code></sub>
+  <a href="https://github.com/sirshivansh"><img src="https://img.shields.io/badge/GitHub-@sirshivansh-0D9488?style=for-the-badge&amp;logo=github&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="GitHub" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-Shivansh%20Mishra-0D9488?style=for-the-badge&amp;logo=linkedin&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="LinkedIn" /></a>
+  &nbsp;
+  <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-shivanshconnection-0D9488?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Email" /></a>
+  <br /><br />
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-12</code></sub>
 </p>

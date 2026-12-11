@@ -30,7 +30,7 @@ jobs:
 
       - name: Generate live SVGs and README
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_PROFILE_USER: ${{ github.repository_owner }}
         run: python scripts/generate_profile.py
 

@@ -15,7 +15,7 @@ import re
 import socket
 import subprocess
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from xml.sax.saxutils import escape
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -296,6 +296,12 @@ def fetch_live_github_data():
     end_dt = datetime.strptime(days_52[-1]["date"], "%Y-%m-%d")
     date_range_label = f"{start_dt.strftime('%b %Y').upper()} – {end_dt.strftime('%b %Y').upper()}"
 
+    pushed_dates = [n["pushedAt"][:10] for n in owned_nodes if n.get("pushedAt")]
+    last_active_date = max(
+        [d["date"] for d in days_52 if d["contributionCount"] > 0] + pushed_dates,
+        default=days_52[-1]["date"],
+    )
+
     return {
         "login": user_payload["login"],
         "name": user_payload.get("name") or user_payload["login"],
@@ -322,7 +328,7 @@ def fetch_live_github_data():
         "lang_repo_counts": lang_repo_counts,
         "owned_repos": owned_nodes,
         "pinned": pinned[:6],
-        "synced_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "last_active_date": last_active_date,
     }
 
 
@@ -740,8 +746,8 @@ def build_constellation(ctx):
 # ---------------------------------------------------------------------------
 def build_contribution_city(ctx):
     w, h = 840, 412
-    origin_x, origin_y = 358.0, 96.0
-    tw, th = 7.9, 4.1
+    origin_x, origin_y = 358.0, 124.0
+    tw, th = 7.9, 4.0
 
     cells = []
     for c_idx, week in enumerate(ctx["weeks"]):
@@ -750,7 +756,7 @@ def build_contribution_city(ctx):
     cells.sort(key=lambda item: (item[0] + item[1], item[0]))
 
     peak_count = max(1, ctx["peak_day"]["contributionCount"])
-    max_tower_px = 82.0
+    max_tower_px = 74.0
     scale_denom = (peak_count ** 0.72) or 1.0
 
     iso_polys = []
@@ -842,9 +848,15 @@ def build_contribution_city(ctx):
   <text x="46" y="304" class="mono" font-size="11" font-weight="600" fill="#94A3B8">STREAKS</text>
   <text x="256" y="304" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">{ctx['cur_streak']}d cur · {ctx['best_streak']}d max</text>
 
-  <line x1="46" y1="324" x2="256" y2="324" stroke="#ffffff" stroke-opacity="0.10"/>
-  <text x="46" y="348" class="mono" font-size="12" font-weight="700" fill="#5EEAD4">@{escape(ctx['login'])}</text>
-  <text x="46" y="366" class="mono" font-size="10.5" fill="#94A3B8">{len(ctx['weeks'])}w × 7d Isometric Matrix</text>
+  <line x1="46" y1="320" x2="256" y2="320" stroke="#ffffff" stroke-opacity="0.10"/>
+  <text x="46" y="340" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8">ELEVATION</text>
+  <rect x="130" y="331" width="12" height="10" rx="2" fill="#0C2E32" stroke="#1E6B6B"/>
+  <rect x="148" y="331" width="12" height="10" rx="2" fill="#14B8A6"/>
+  <rect x="166" y="331" width="12" height="10" rx="2" fill="#2DD4BF"/>
+  <rect x="184" y="331" width="12" height="10" rx="2" fill="#67E8F9"/>
+  <text x="256" y="340" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#5EEAD4">1–{ctx['peak_day']['contributionCount']}</text>
+  <text x="46" y="366" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">@{escape(ctx['login'])}</text>
+  <text x="256" y="366" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">{len(ctx['weeks'])}w × 7d</text>
 
   <!-- 3D Isometric Skyline -->
   <g>
@@ -1044,11 +1056,13 @@ def build_readme(ctx):
 <a id="connect"></a>
 
 <p align="center">
-  <a href="{ctx['url']}"><strong>GitHub</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/shivanshconnection/"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
-  <a href="mailto:shivanshconnection@gmail.com"><strong>Email</strong></a>
-  <br />
-  <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Live Sync: {ctx['synced_utc']}</code></sub>
+  <a href="{ctx['url']}"><img src="https://img.shields.io/badge/GitHub-@{ctx['login']}-0D9488?style=for-the-badge&amp;logo=github&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="GitHub" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-Shivansh%20Mishra-0D9488?style=for-the-badge&amp;logo=linkedin&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="LinkedIn" /></a>
+  &nbsp;
+  <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-shivanshconnection-0D9488?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Email" /></a>
+  <br /><br />
+  <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Latest Activity: {ctx['last_active_date']}</code></sub>
 </p>
 '''
     with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
