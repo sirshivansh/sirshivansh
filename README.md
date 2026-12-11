@@ -154,7 +154,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>526</code> contributions · <code>83</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>506</code> contributions · <code>86</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
