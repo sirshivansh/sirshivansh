@@ -71,17 +71,17 @@
   <circle cx="420" cy="372" r="2.2" fill="#5EEAD4" fill-opacity="0.65"/>
 
   <!-- Tethers & Orbital Anchors -->
-  <line x1="420" y1="298" x2="315" y2="154" stroke="#34D399" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <line x1="315" y1="154" x2="234" y2="154" stroke="#34D399" stroke-opacity="0.58" stroke-width="1.5"/>
-  <circle cx="315" cy="154" r="6" fill="#070B13" stroke="#34D399" stroke-width="1.8"/>
+  <line x1="420" y1="298" x2="315" y2="154" stroke="#FDE047" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="315" y1="154" x2="234" y2="154" stroke="#FDE047" stroke-opacity="0.58" stroke-width="1.5"/>
+  <circle cx="315" cy="154" r="6" fill="#070B13" stroke="#FDE047" stroke-width="1.8"/>
   <circle cx="315" cy="154" r="2.6" fill="#FFFFFF"/>
   <line x1="420" y1="298" x2="294" y2="298" stroke="#FDE047" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
   <line x1="294" y1="298" x2="234" y2="298" stroke="#FDE047" stroke-opacity="0.58" stroke-width="1.5"/>
   <circle cx="294" cy="298" r="6" fill="#070B13" stroke="#FDE047" stroke-width="1.8"/>
   <circle cx="294" cy="298" r="2.6" fill="#FFFFFF"/>
-  <line x1="420" y1="298" x2="315" y2="442" stroke="#FDE047" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <line x1="315" y1="442" x2="234" y2="442" stroke="#FDE047" stroke-opacity="0.58" stroke-width="1.5"/>
-  <circle cx="315" cy="442" r="6" fill="#070B13" stroke="#FDE047" stroke-width="1.8"/>
+  <line x1="420" y1="298" x2="315" y2="442" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="315" y1="442" x2="234" y2="442" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.5"/>
+  <circle cx="315" cy="442" r="6" fill="#070B13" stroke="#38BDF8" stroke-width="1.8"/>
   <circle cx="315" cy="442" r="2.6" fill="#FFFFFF"/>
   <line x1="420" y1="298" x2="525" y2="154" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
   <line x1="525" y1="154" x2="606" y2="154" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.5"/>
@@ -91,9 +91,9 @@
   <line x1="546" y1="298" x2="606" y2="298" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.5"/>
   <circle cx="546" cy="298" r="6" fill="#070B13" stroke="#38BDF8" stroke-width="1.8"/>
   <circle cx="546" cy="298" r="2.6" fill="#FFFFFF"/>
-  <line x1="420" y1="298" x2="525" y2="442" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <line x1="525" y1="442" x2="606" y2="442" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="1.5"/>
-  <circle cx="525" cy="442" r="6" fill="#070B13" stroke="#38BDF8" stroke-width="1.8"/>
+  <line x1="420" y1="298" x2="525" y2="442" stroke="#F59E0B" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="525" y1="442" x2="606" y2="442" stroke="#F59E0B" stroke-opacity="0.58" stroke-width="1.5"/>
+  <circle cx="525" cy="442" r="6" fill="#070B13" stroke="#F59E0B" stroke-width="1.8"/>
   <circle cx="525" cy="442" r="2.6" fill="#FFFFFF"/>
 
   <!-- Illuminated Center Hub -->
@@ -106,49 +106,49 @@
 
   <!-- Orbiting Project Cards -->
   <g>
-    <rect x="24" y="108" width="210" height="92" rx="12" fill="#0B131E" stroke="#34D399" stroke-opacity="0.32" stroke-width="1.2"/>
-    <rect x="38" y="108" width="44" height="3" rx="1.5" fill="#34D399"/>
-    <text x="38" y="132" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">dialogpt-chatbot</text>
+    <rect x="24" y="108" width="210" height="92" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="38" y="108" width="44" height="3" rx="1.5" fill="#FDE047"/>
+    <text x="38" y="132" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">brain-byte</text>
     <rect x="180" y="118" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
-    <text x="200" y="131.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FDE047">★ 2</text>
-    <text x="38" y="150" class="sans" font-size="11.5" fill="#CBD5E1">A locally hosted, interactive</text>
-    <text x="38" y="165" class="sans" font-size="11.5" fill="#94A3B8">chatbot built using Hugging…</text>
-    <circle cx="43" cy="183" r="3.5" fill="#34D399"/>
-    <text x="53" y="187" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">Python</text>
+    <text x="200" y="131.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FDE047">★ 1</text>
+    <text x="38" y="150" class="sans" font-size="11.5" fill="#CBD5E1">SecureAI: SOC analyst</text>
+    <text x="38" y="165" class="sans" font-size="11.5" fill="#94A3B8">co-pilot correlating…</text>
+    <circle cx="43" cy="183" r="3.5" fill="#FDE047"/>
+    <text x="53" y="187" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">JavaScript</text>
     <text x="220" y="187" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
   </g>
   <g>
     <rect x="24" y="252" width="210" height="92" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.32" stroke-width="1.2"/>
     <rect x="38" y="252" width="44" height="3" rx="1.5" fill="#FDE047"/>
-    <text x="38" y="276" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">brain-byte</text>
+    <text x="38" y="276" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">crowdsense-ai</text>
     <rect x="180" y="262" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
-    <text x="200" y="275.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FDE047">★ 1</text>
-    <text x="38" y="294" class="sans" font-size="11.5" fill="#CBD5E1">SecureAI: SOC analyst</text>
-    <text x="38" y="309" class="sans" font-size="11.5" fill="#94A3B8">co-pilot correlating…</text>
+    <text x="200" y="275.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">★ 0</text>
+    <text x="38" y="294" class="sans" font-size="11.5" fill="#CBD5E1">Real-time crowd intelligence</text>
+    <text x="38" y="309" class="sans" font-size="11.5" fill="#94A3B8">platform with density…</text>
     <circle cx="43" cy="327" r="3.5" fill="#FDE047"/>
     <text x="53" y="331" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">JavaScript</text>
     <text x="220" y="331" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
   </g>
   <g>
-    <rect x="24" y="396" width="210" height="92" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.32" stroke-width="1.2"/>
-    <rect x="38" y="396" width="44" height="3" rx="1.5" fill="#FDE047"/>
-    <text x="38" y="420" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">crowdsense-ai</text>
+    <rect x="24" y="396" width="210" height="92" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="38" y="396" width="44" height="3" rx="1.5" fill="#38BDF8"/>
+    <text x="38" y="420" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">vote-route</text>
     <rect x="180" y="406" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
     <text x="200" y="419.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">★ 0</text>
-    <text x="38" y="438" class="sans" font-size="11.5" fill="#CBD5E1">Real-time crowd intelligence</text>
-    <text x="38" y="453" class="sans" font-size="11.5" fill="#94A3B8">platform with density…</text>
-    <circle cx="43" cy="471" r="3.5" fill="#FDE047"/>
-    <text x="53" y="475" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">JavaScript</text>
+    <text x="38" y="438" class="sans" font-size="11.5" fill="#CBD5E1">AI-driven civic election</text>
+    <text x="38" y="453" class="sans" font-size="11.5" fill="#94A3B8">dashboard in TypeScript and…</text>
+    <circle cx="43" cy="471" r="3.5" fill="#38BDF8"/>
+    <text x="53" y="475" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">TypeScript</text>
     <text x="220" y="475" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
   </g>
   <g>
     <rect x="606" y="108" width="210" height="92" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
     <rect x="620" y="108" width="44" height="3" rx="1.5" fill="#38BDF8"/>
-    <text x="620" y="132" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">vote-route</text>
+    <text x="620" y="132" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">ExamAce</text>
     <rect x="762" y="118" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
     <text x="782" y="131.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">★ 0</text>
-    <text x="620" y="150" class="sans" font-size="11.5" fill="#CBD5E1">AI-driven civic election</text>
-    <text x="620" y="165" class="sans" font-size="11.5" fill="#94A3B8">dashboard in TypeScript and…</text>
+    <text x="620" y="150" class="sans" font-size="11.5" fill="#CBD5E1">Full-stack AI exam</text>
+    <text x="620" y="165" class="sans" font-size="11.5" fill="#94A3B8">preparation monorepo built…</text>
     <circle cx="625" cy="183" r="3.5" fill="#38BDF8"/>
     <text x="635" y="187" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">TypeScript</text>
     <text x="802" y="187" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
@@ -156,25 +156,25 @@
   <g>
     <rect x="606" y="252" width="210" height="92" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
     <rect x="620" y="252" width="44" height="3" rx="1.5" fill="#38BDF8"/>
-    <text x="620" y="276" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">ExamAce</text>
+    <text x="620" y="276" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">pomodoro-focus</text>
     <rect x="762" y="262" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
     <text x="782" y="275.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">★ 0</text>
-    <text x="620" y="294" class="sans" font-size="11.5" fill="#CBD5E1">Full-stack AI exam</text>
-    <text x="620" y="309" class="sans" font-size="11.5" fill="#94A3B8">preparation monorepo built…</text>
+    <text x="620" y="294" class="sans" font-size="11.5" fill="#CBD5E1">Cloud-synchronized Pomodoro</text>
+    <text x="620" y="309" class="sans" font-size="11.5" fill="#94A3B8">focus suite built with React…</text>
     <circle cx="625" cy="327" r="3.5" fill="#38BDF8"/>
     <text x="635" y="331" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">TypeScript</text>
     <text x="802" y="331" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
   </g>
   <g>
-    <rect x="606" y="396" width="210" height="92" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
-    <rect x="620" y="396" width="44" height="3" rx="1.5" fill="#38BDF8"/>
-    <text x="620" y="420" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">pomodoro-focus</text>
+    <rect x="606" y="396" width="210" height="92" rx="12" fill="#0B131E" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="620" y="396" width="44" height="3" rx="1.5" fill="#F59E0B"/>
+    <text x="620" y="420" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">moocfiJava</text>
     <rect x="762" y="406" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
-    <text x="782" y="419.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">★ 0</text>
-    <text x="620" y="438" class="sans" font-size="11.5" fill="#CBD5E1">Cloud-synchronized Pomodoro</text>
-    <text x="620" y="453" class="sans" font-size="11.5" fill="#94A3B8">focus suite built with React…</text>
-    <circle cx="625" cy="471" r="3.5" fill="#38BDF8"/>
-    <text x="635" y="475" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">TypeScript</text>
+    <text x="782" y="419.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FDE047">★ 1</text>
+    <text x="620" y="438" class="sans" font-size="11.5" fill="#CBD5E1">This repositary contains the</text>
+    <text x="620" y="453" class="sans" font-size="11.5" fill="#94A3B8">practise problems from the…</text>
+    <circle cx="625" cy="471" r="3.5" fill="#F59E0B"/>
+    <text x="635" y="475" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">Java</text>
     <text x="802" y="475" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">⑂ 0</text>
   </g>
 

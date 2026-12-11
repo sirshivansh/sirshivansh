@@ -1036,109 +1036,91 @@ def build_energy_field(ctx):
 # 6. README.md
 # ---------------------------------------------------------------------------
 def build_readme(ctx):
-    fallback_desc = {
-        "ExamAce": "Full-stack AI exam preparation monorepo (React, Vite, Express, Drizzle ORM, Tesseract OCR, Anthropic & Gemini SDKs).",
-        "payrecover-ai": "AI-assisted failed-payment recovery monorepo built with Fastify, React, PostgreSQL 16, Redis 7, Kysely, Vitest, and Docker.",
-        "smart_library_system": "Java 11 MVC/DAO library management system backed by MySQL, JDBC, and JUnit 4 tests.",
-        "TwogetherApp": "Offline-first native Android application built with Kotlin, Jetpack Compose Material 3, and Cloud Firestore.",
-    }
-
-    pinned_names = {repo["name"] for repo in ctx["pinned"]}
-    pinned_rows = []
-    for repo in ctx["pinned"]:
-        rname = repo["name"]
-        rurl = repo["url"]
-        stars = repo["stargazerCount"]
-        forks = repo["forkCount"]
-        lang_edges = [e["node"]["name"] for e in (repo.get("languages") or {}).get("edges", [])[:3]]
-        if not lang_edges and repo.get("primaryLanguage"):
-            lang_edges = [repo["primaryLanguage"]["name"]]
-        stack_str = " · ".join(f"`{l}`" for l in lang_edges) if lang_edges else "`Code`"
-        raw_desc = repo.get("description") or fallback_desc.get(rname, "Public repository.")
-        desc = raw_desc.replace("\n", " ").replace("|", "\\|").strip()
-        pinned_rows.append(f"| [`{rname}`]({rurl}) | {stack_str} | {desc} | `★ {stars}` `⑂ {forks}` |")
-    pinned_table = "\n".join(pinned_rows)
-
-    # Highlight additional strong engineering repos not already in pinned 6
-    extra_candidates = ["payrecover-ai", "smart_library_system", "TwogetherApp", "AuraHealth-AI"]
-    owned_by_name = {r["name"]: r for r in ctx["owned_repos"]}
-    extra_rows = []
-    for cname in extra_candidates:
-        if cname in pinned_names or cname not in owned_by_name:
-            continue
-        repo = owned_by_name[cname]
-        lang_edges = [e["node"]["name"] for e in (repo.get("languages") or {}).get("edges", [])[:3]]
-        stack_str = " · ".join(f"`{l}`" for l in lang_edges) if lang_edges else "`Code`"
-        raw_desc = repo.get("description") or fallback_desc.get(cname, "Public repository.")
-        desc = raw_desc.replace("\n", " ").replace("|", "\\|").strip()
-        extra_rows.append(f"| [`{cname}`]({repo['url']}) | {stack_str} | {desc} |")
-    extra_section = ""
-    if extra_rows:
-        extra_section = (
-            "\n### Additional Systems & Domain Builds\n\n"
-            "| Repository | Core Stack | Engineering Focus |\n"
-            "| :--- | :--- | :--- |\n"
-            + "\n".join(extra_rows)
-            + "\n"
-        )
-
     peak_dt = datetime.strptime(ctx["peak_day"]["date"], "%Y-%m-%d").strftime("%b %d, %Y")
+
 
     readme = f'''<p align="center">
   <img src="https://visitor-badge.laobi.icu/badge?page_id={ctx['login']}.gh_profile&left_text=PROFILE%20VIEWS&left_color=070B13&right_color=0D9488" alt="Profile Views" />
 </p>
 
 <p align="center">
-  <a href="#about-me"><code>About</code></a> &nbsp;·&nbsp;
-  <a href="#technical-skills"><code>Skills</code></a> &nbsp;·&nbsp;
-  <a href="#featured-projects"><code>Projects</code></a> &nbsp;·&nbsp;
-  <a href="#cloud--aws-engineering"><code>AWS &amp; Cloud</code></a> &nbsp;·&nbsp;
-  <a href="#training-hackathons--certifications"><code>Training &amp; Hackathons</code></a> &nbsp;·&nbsp;
-  <a href="#04--the-city-i-built-this-year"><code>3D City</code></a> &nbsp;·&nbsp;
-  <a href="#connect"><code>Connect</code></a>
+  <a href="#about"><code>About</code></a> &nbsp;·&nbsp;
+  <a href="#stack"><code>Stack</code></a> &nbsp;·&nbsp;
+  <a href="#projects"><code>Projects</code></a> &nbsp;·&nbsp;
+  <a href="#cloud"><code>Cloud</code></a> &nbsp;·&nbsp;
+  <a href="#activity"><code>Activity</code></a>
 </p>
-
-<a id="01--identity"></a>
 
 <p align="center">
   <img src="./assets/hero-identity.svg" width="100%" alt="{ctx['name']} (@{ctx['login']}) — Live GitHub Profile Identity" />
 </p>
 
-<p align="center"><sub>✦</sub></p>
+<br />
 
-<a id="about-me"></a>
+<a id="about"></a>
 
-## About Me
+## About
 
-I am a final-year **Computer Engineering** student at the **University of Mumbai** (`{ctx['location']}`), building software across **Java backends, SQL/NoSQL data layers, React &amp; TypeScript full-stack applications, and AI-assisted systems**.
+- **Background:** Final-year Computer Engineering student at the **University of Mumbai** (`{ctx['location']}`), focused on **Java**, **SQL**, **JavaScript/TypeScript**, **React**, and **Node.js**.
+- **Cloud &amp; Systems:** Building cloud architecture foundations through **Capgemini AWS Cloud Computing training**, paired with `Docker`, `GitHub Actions`, and relational/NoSQL data modeling.
+- **Builder Focus:** Hackathon builder shipping end-to-end software across AI workflows, civic crowd routing, EdTech OCR, and application security.
 
-- **Target Roles:** Software Development Engineer (SDE) Internships · Java Developer · Full Stack Developer · AWS Cloud Engineer / Cloud Support
-- **Core Engineering Base:** Object-Oriented Design in **Java**, relational schema design in **SQL (MySQL / PostgreSQL)**, and full-stack web applications with **React, Node.js, Express/Fastify, and TypeScript**.
-- **Cloud &amp; Systems Focus:** Learning **AWS Cloud Computing** through **Capgemini training**, applying containerization (`Docker`), CI/CD (`GitHub Actions`), and cloud-native services across multi-service projects.
-- **Builder Mindset:** Regular participant in hackathons and technical build sprints, turning real-world civic, productivity, healthcare, and security telemetry problems into working end-to-end prototypes.
+---
 
-<p align="center"><sub>✦</sub></p>
+<a id="stack"></a>
 
-<a id="technical-skills"></a>
-
-## Technical Skills
+## Tech Stack
 
 <p align="center">
   <img src="./assets/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" />
 </p>
 
-| Category | Verified Technologies &amp; Practices |
-| :--- | :--- |
-| **Languages** | `Java` · `TypeScript` · `JavaScript` · `SQL` · `Python` · `Kotlin` · `HTML5` · `CSS3` |
-| **Frontend** | `React` · `Next.js` · `Vite` · `Tailwind CSS` · `Radix UI` · `Chart.js` · `Jetpack Compose` |
-| **Backend &amp; Architecture** | `Node.js` · `Express` · `Fastify` · `REST APIs` · `JDBC` · `Flask` · `MVC &amp; DAO Patterns` · `OOP` |
-| **Databases &amp; Caching** | `MySQL` · `PostgreSQL (Neon)` · `MongoDB` · `Redis` · `Cloud Firestore` · `SQLite` · `Drizzle ORM` · `Kysely` |
-| **Cloud &amp; DevOps** | `AWS (Capgemini Training)` · `Docker` · `Docker Compose` · `GitHub Actions` · `Firebase / Cloud Build` · `Linux` · `Git` |
-| **AI / ML &amp; Testing** | `Groq Llama 3.1` · `DialoGPT / Hugging Face` · `Anthropic &amp; Gemini SDKs` · `spaCy` · `Vitest` · `JUnit` |
+<p align="center">
+  <strong>Languages</strong><br />
+  <img src="https://img.shields.io/badge/Java-0D1117?style=flat-square&amp;logo=openjdk&amp;logoColor=F89820" alt="Java" />
+  <img src="https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&amp;logo=typescript&amp;logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/JavaScript-0D1117?style=flat-square&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/SQL-0D1117?style=flat-square&amp;logo=mysql&amp;logoColor=38BDF8" alt="SQL" />
+  <img src="https://img.shields.io/badge/Python-0D1117?style=flat-square&amp;logo=python&amp;logoColor=34D399" alt="Python" />
+  <img src="https://img.shields.io/badge/Kotlin-0D1117?style=flat-square&amp;logo=kotlin&amp;logoColor=A78BFA" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/HTML5-0D1117?style=flat-square&amp;logo=html5&amp;logoColor=F97316" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-0D1117?style=flat-square&amp;logo=css3&amp;logoColor=38BDF8" alt="CSS3" />
+</p>
 
-<p align="center"><sub>✦</sub></p>
+<p align="center">
+  <strong>Frontend &amp; Mobile</strong><br />
+  <img src="https://img.shields.io/badge/React-0D1117?style=flat-square&amp;logo=react&amp;logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Next.js-0D1117?style=flat-square&amp;logo=nextdotjs&amp;logoColor=E2E8F0" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Vite-0D1117?style=flat-square&amp;logo=vite&amp;logoColor=A78BFA" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0D1117?style=flat-square&amp;logo=tailwindcss&amp;logoColor=38BDF8" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Jetpack_Compose-0D1117?style=flat-square&amp;logo=jetpackcompose&amp;logoColor=34D399" alt="Jetpack Compose" />
+</p>
 
-<a id="featured-projects"></a>
+<p align="center">
+  <strong>Backend &amp; Data</strong><br />
+  <img src="https://img.shields.io/badge/Node.js-0D1117?style=flat-square&amp;logo=nodedotjs&amp;logoColor=34D399" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-0D1117?style=flat-square&amp;logo=express&amp;logoColor=E2E8F0" alt="Express" />
+  <img src="https://img.shields.io/badge/Fastify-0D1117?style=flat-square&amp;logo=fastify&amp;logoColor=E2E8F0" alt="Fastify" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&amp;logo=postgresql&amp;logoColor=38BDF8" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MySQL-0D1117?style=flat-square&amp;logo=mysql&amp;logoColor=38BDF8" alt="MySQL" />
+  <img src="https://img.shields.io/badge/MongoDB-0D1117?style=flat-square&amp;logo=mongodb&amp;logoColor=34D399" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Redis-0D1117?style=flat-square&amp;logo=redis&amp;logoColor=F87171" alt="Redis" />
+  <img src="https://img.shields.io/badge/Cloud_Firestore-0D1117?style=flat-square&amp;logo=firebase&amp;logoColor=FBBF24" alt="Cloud Firestore" />
+</p>
+
+<p align="center">
+  <strong>Cloud, DevOps &amp; AI</strong><br />
+  <img src="https://img.shields.io/badge/AWS_(Training)-0D1117?style=flat-square&amp;logo=amazonwebservices&amp;logoColor=FBBF24" alt="AWS Training" />
+  <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&amp;logo=docker&amp;logoColor=38BDF8" alt="Docker" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-0D1117?style=flat-square&amp;logo=githubactions&amp;logoColor=38BDF8" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Linux-0D1117?style=flat-square&amp;logo=linux&amp;logoColor=E2E8F0" alt="Linux" />
+  <img src="https://img.shields.io/badge/Anthropic_/_Gemini_SDK-0D1117?style=flat-square&amp;logo=googlegemini&amp;logoColor=5EEAD4" alt="Anthropic and Gemini SDK" />
+  <img src="https://img.shields.io/badge/Hugging_Face-0D1117?style=flat-square&amp;logo=huggingface&amp;logoColor=FBBF24" alt="Hugging Face" />
+</p>
+
+---
+
+<a id="projects"></a>
 
 ## Featured Projects
 
@@ -1146,80 +1128,110 @@ I am a final-year **Computer Engineering** student at the **University of Mumbai
   <img src="./assets/project-constellation.svg" width="100%" alt="A Universe of Work — Live Pinned Repository Topology" />
 </p>
 
-| Repository | Stack | Overview &amp; Technical Scope | Metrics |
-| :--- | :--- | :--- | :---: |
-{pinned_table}
-{extra_section}
-<p align="center"><sub>✦</sub></p>
-
-<a id="cloud--aws-engineering"></a>
-
-## Cloud &amp; AWS Engineering
-
-I am building a structured cloud foundation through **Capgemini AWS Cloud Computing training**, paired with hands-on containerization and cloud-native deployments in my repositories.
-
-| Focus Area | Training Scope (Capgemini AWS) vs. Verified Hands-On Practice |
-| :--- | :--- |
-| **Identity &amp; Security (`IAM`)** | **Training:** Least-privilege roles, policies, groups, MFA, and service-to-service permissions. **Hands-On:** Role-based Firebase security rules (`firestore.rules`), JWT auth, and Helmet rate-limiting in Node.js services. |
-| **Compute &amp; Serverless (`EC2`, `Lambda`)** | **Training:** EC2 instance lifecycle, security groups, AMIs, auto-scaling concepts, and event-driven AWS Lambda workflows. **Hands-On:** Multi-stage `Dockerfile` builds, Linux Python environments, and serverless Cloud Functions (`crowdsense-ai-new`). |
-| **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | **Training:** S3 bucket policies/lifecycle, CloudFront edge caching/OAC, and managed relational databases with RDS. **Hands-On:** Managed PostgreSQL (`Neon` / Dockerized PG 16), Redis 7 caching, MySQL JDBC schemas, and Vercel/Render deployments. |
-| **Networking &amp; Ops (`VPC`, `CloudWatch`)** | **Training:** VPC subnets (public/private), route tables, NAT/IGW fundamentals, and CloudWatch logs/metrics/alarms. **Hands-On:** Multi-container Docker Compose networking, structured Pino logging, and automated GitHub Actions workflows. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/sirshivansh/brain-byte">brain-byte</a></strong><br />
+      AI study assistant converting handwritten/digital notes into quizzes and flashcards.<br />
+      <code>Next.js</code> <code>TypeScript</code> <code>Gemini API</code> <code>Firebase</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/sirshivansh/crowdsense-ai">crowdsense-ai</a></strong><br />
+      Real-time crowd telemetry &amp; low-congestion routing for large public gatherings.<br />
+      <code>React</code> <code>TypeScript</code> <code>Leaflet</code> <code>Firestore</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/sirshivansh/vote-route">vote-route</a></strong><br />
+      Civic queue estimator and polling-booth locator using live traffic APIs.<br />
+      <code>JavaScript</code> <code>React</code> <code>TomTom API</code> <code>Vite</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/sirshivansh/ExamAce">ExamAce</a></strong><br />
+      Full-stack AI exam prep workspace with OCR, past-paper insights &amp; study plans.<br />
+      <code>React</code> <code>Express</code> <code>Drizzle ORM</code> <code>Tesseract OCR</code>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong><a href="https://github.com/sirshivansh/pomodoro-focus">pomodoro-focus</a></strong><br />
+      Ambient study-timer web app featuring adaptive themes, playlists, and zero-backend persistence.<br />
+      <code>HTML5</code> <code>CSS3</code> <code>JavaScript</code> <code>LocalStorage</code>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary><strong>Planned Next AWS Portfolio Builds (3 Practical Architecture Projects)</strong></summary>
+<summary><strong>Additional Builds &amp; Java Systems</strong></summary>
 <br />
 
-1. **Serverless Event-Driven Document Analyzer (`S3` → `Lambda` → `DynamoDB/RDS` + `CloudWatch`):** Upload-triggered processing pipeline using least-privilege `IAM` roles, structured `CloudWatch` alarms/logs, and Infrastructure as Code (`AWS SAM` / `Terraform`).
-2. **Highly Available 3-Tier Web API on Custom VPC (`VPC` + `ALB` + `EC2` + `RDS`):** Custom `VPC` with public/private subnets, Internet Gateway / NAT routing, Application Load Balancer across AZs, `EC2` backend, and private `RDS` MySQL/PostgreSQL instance.
-3. **Global Static + Serverless API Delivery (`S3` + `CloudFront` + `API Gateway` + `Lambda`):** Private `S3` origin served via `CloudFront` (OAC + HTTPS) backed by `API Gateway` + `Lambda` and automated `GitHub Actions` OIDC deployments.
+- <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
+- <a href="https://github.com/sirshivansh/smart_library_system"><strong>smart_library_system</strong></a> — Java 11 MVC/DAO library management system backed by <code>MySQL</code>, <code>JDBC</code>, and <code>JUnit 4</code>.
+- <a href="https://github.com/sirshivansh/TwogetherApp"><strong>TwogetherApp</strong></a> — Offline-first native Android app built with <code>Kotlin</code>, <code>Jetpack Compose Material 3</code>, and <code>Cloud Firestore</code>.
+- <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><strong>AnudipAssignmentsAndProject</strong></a> — Core Java, OOP, Data Structures &amp; Algorithms, and SQL/JDBC coursework.
+- <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> — Healthcare triage &amp; medical entity NLP prototype (<code>Python</code> · <code>Flask</code> · <code>spaCy</code>).
 
 </details>
 
-<p align="center"><sub>✦</sub></p>
+---
 
-<a id="training-hackathons--certifications"></a>
+<a id="cloud"></a>
 
-## Training, Hackathons &amp; Certifications
+## Cloud &amp; Credentials
 
-- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Structured training across core AWS services (`IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, `CloudWatch`) and cloud architecture fundamentals.
-- **DeepTech Java Training Program — Anudip Foundation**: Core Java, OOP, Data Structures &amp; Algorithms, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
-- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Hands-on Java problem-solving and OOP fundamentals ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
-- **Hackathons &amp; Technical Build Events**: Built end-to-end prototypes across civic tech, healthcare AI, security operations, sustainability, and crowd routing — including [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), [`vote-route`](https://github.com/sirshivansh/vote-route), [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`brain-byte`](https://github.com/sirshivansh/brain-byte), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
+<details>
+<summary><strong>AWS Capgemini Training Breakdown (Training vs. Hands-On Practice)</strong></summary>
+<br />
 
-<p align="center"><sub>✦</sub></p>
+| Focus Area | Capgemini AWS Training Scope | Applied Engineering Practice |
+| :--- | :--- | :--- |
+| **Identity &amp; Security (`IAM`)** | Least-privilege roles, policies, groups, MFA, service permissions | Role-based `firestore.rules`, JWT auth, Helmet rate-limiting |
+| **Compute &amp; Serverless (`EC2`, `Lambda`)** | EC2 lifecycle, AMIs, security groups, event-driven Lambda flows | Multi-stage `Dockerfile` builds, Linux envs, serverless Cloud Functions |
+| **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | S3 policies/lifecycle, CloudFront edge caching/OAC, managed RDS | Managed PostgreSQL (`Neon`), Redis 7 caching, MySQL JDBC schemas |
+| **Networking &amp; Ops (`VPC`, `CloudWatch`)** | Public/private subnets, route tables, IGW/NAT, logs &amp; alarms | Docker Compose multi-container networking, Pino logs, GitHub Actions |
 
-<a id="04--the-city-i-built-this-year"></a>
+</details>
 
-## Contribution Activity &amp; Momentum
+<details>
+<summary><strong>Training, Hackathons &amp; Certifications</strong></summary>
+<br />
+
+- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS architecture across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
+- **DeepTech Java Training Program — Anudip Foundation**: Core Java, OOP, DSA, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
+- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
+- **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
+
+</details>
+
+---
+
+<a id="activity"></a>
+
+## Activity &amp; Momentum
 
 <p align="center">
   <img src="./assets/contribution-city.svg" width="100%" alt="Contribution City — Live 3D Isometric Contribution Skyline for @{ctx['login']}" />
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing {len(ctx['weeks'])} weeks (<code>{ctx['total_contributions']}</code> contributions · <code>{ctx['active_days']}</code> active days · peak <code>{ctx['peak_day']['contributionCount']}</code> on {peak_dt}).</sub>
+  <sub>Trailing {len(ctx['weeks'])} weeks: <code>{ctx['total_contributions']}</code> contributions · <code>{ctx['active_days']}</code> active days · peak <code>{ctx['peak_day']['contributionCount']}</code> on {peak_dt}.</sub>
 </p>
 
 <br />
-
-<a id="05--momentum--contribution-trail"></a>
 
 <p align="center">
   <img src="./assets/energy-field.svg" width="100%" alt="Momentum & Contribution Trail — Live 52-Week Activity Matrix" />
 </p>
 
-<p align="center"><sub>✦</sub></p>
-
-<a id="connect"></a>
+<br />
 
 <p align="center">
-  <a href="{ctx['url']}"><img src="https://img.shields.io/badge/GitHub-@{ctx['login']}-0D9488?style=for-the-badge&amp;logo=github&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="GitHub" /></a>
+  <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0D1117?style=for-the-badge&amp;logo=vercel&amp;logoColor=5EEAD4" alt="Portfolio" /></a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-Shivansh%20Mishra-0D9488?style=for-the-badge&amp;logo=linkedin&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&amp;logo=linkedin&amp;logoColor=38BDF8" alt="LinkedIn" /></a>
   &nbsp;
-  <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-shivanshconnection-0D9488?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Email" /></a>
-  &nbsp;
-  <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Live%20Site-0D9488?style=for-the-badge&amp;logo=vercel&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Portfolio" /></a>
+  <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4" alt="Email" /></a>
   <br /><br />
   <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Latest Activity: {ctx['last_active_date']}</code></sub>
 </p>
