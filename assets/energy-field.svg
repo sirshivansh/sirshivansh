@@ -37,25 +37,21 @@
   <style>
     .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
-    @keyframes dotPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-    .live-dot { animation: dotPulse 2.4s ease-in-out infinite; }
   </style>
 
   <!-- Outer Aurora-Obsidian Card & Active Dual Perimeter Beams -->
   <rect x="0.75" y="0.75" width="838.5" height="310.5" rx="16" fill="url(#energyBg)" stroke="url(#energyBgRim)" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="837" height="309" rx="15" fill="url(#energyBgGlowA)"/>
   <rect x="1.5" y="1.5" width="837" height="309" rx="15" fill="url(#energyBgGlowB)"/>
-  <rect x="0.75" y="0.75" width="838.5" height="310.5" rx="16" fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="5.0" stroke-linecap="round" stroke-dasharray="317.87 817.39"><animate attributeName="stroke-dashoffset" from="0" to="-2270.53" dur="4.96s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="838.5" height="310.5" rx="16" fill="none" stroke="#67E8F9" stroke-opacity="0.98" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="317.87 817.39"><animate attributeName="stroke-dashoffset" from="0" to="-2270.53" dur="4.96s" begin="0s" repeatCount="indefinite"/></rect>
+  <rect x="0.75" y="0.75" width="838.5" height="310.5" rx="16" fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="4.8" stroke-linecap="round" stroke-dasharray="317.87 817.39"><animate attributeName="stroke-dashoffset" from="0" to="-2270.53" dur="6.51s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="838.5" height="310.5" rx="16" fill="none" stroke="#67E8F9" stroke-opacity="0.95" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="317.87 817.39"><animate attributeName="stroke-dashoffset" from="0" to="-2270.53" dur="6.51s" begin="0s" repeatCount="indefinite"/></rect>
   <!-- Top Specular Highlight Line -->
   <line x1="36" y1="1.5" x2="804" y2="1.5" stroke="url(#energyBgTopSheen)" stroke-width="1.2"/>
-  <!-- Recessed Inner Glass Panel & Counter-Orbit Tracer -->
-  <rect x="12" y="12" width="816" height="288" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.07"/>
-  <rect x="12" y="12" width="816" height="288" rx="12" fill="none" stroke="#5EEAD4" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="218.74 874.96"><animate attributeName="stroke-dashoffset" from="0" to="2187.40" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect><rect x="12" y="12" width="816" height="288" rx="12" fill="none" stroke="#5EEAD4" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="218.74 874.96"><animate attributeName="stroke-dashoffset" from="0" to="2187.40" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect>
+  <!-- Recessed Inner Glass Panel (Clean Static Border) -->
+  <rect x="12" y="12" width="816" height="288" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
   <!-- High-Contrast Card Header -->
-  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.25"/>
-  <rect x="28" y="25" width="34" height="22" rx="6" fill="none" stroke="#5EEAD4" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="28.48 73.22"><animate attributeName="stroke-dashoffset" from="0" to="-101.70" dur="2.20s" begin="0s" repeatCount="indefinite"/></rect><rect x="28" y="25" width="34" height="22" rx="6" fill="none" stroke="#5EEAD4" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="28.48 73.22"><animate attributeName="stroke-dashoffset" from="0" to="-101.70" dur="2.20s" begin="0s" repeatCount="indefinite"/></rect>
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.40"/>
   <text x="45" y="40" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">05</text>
-  <circle class="live-dot" cx="76" cy="36" r="3" fill="#34D399"/>
+  <circle cx="76" cy="36" r="3" fill="#34D399"/>
   <text x="88" y="41" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">MOMENTUM &amp; CONTRIBUTION TRAIL</text>
   <text x="812" y="40" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">52-WEEK MATRIX · DEC 2025 – DEC 2026</text>
   <line x1="28" y1="59" x2="812" y2="59" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
@@ -75,8 +71,7 @@
 
   <!-- Unified Footer Metrics & Legend -->
   <rect x="28" y="226" width="586" height="56" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
-  <rect x="28" y="226" width="586" height="56" rx="10" fill="none" stroke="#34D399" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="190.02 443.39"><animate attributeName="stroke-dashoffset" from="0" to="-1266.83" dur="4.34s" begin="0s" repeatCount="indefinite"/></rect><rect x="28" y="226" width="586" height="56" rx="10" fill="none" stroke="#34D399" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="190.02 443.39"><animate attributeName="stroke-dashoffset" from="0" to="-1266.83" dur="4.34s" begin="0s" repeatCount="indefinite"/></rect>
-  <text x="86" y="252" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#5EEAD4">377</text>
+  <text x="86" y="252" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#5EEAD4">385</text>
   <text x="86" y="270" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8">CONTRIBS</text>
   <line x1="145" y1="236" x2="145" y2="272" stroke="#ffffff" stroke-opacity="0.08"/>
 
@@ -97,7 +92,6 @@
 
   <!-- Intensity Legend Pill -->
   <rect x="628" y="226" width="184" height="56" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
-  <rect x="628" y="226" width="184" height="56" rx="10" fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="101.82 361.01"><animate attributeName="stroke-dashoffset" from="0" to="462.83" dur="2.79s" begin="0s" repeatCount="indefinite"/></rect><rect x="628" y="226" width="184" height="56" rx="10" fill="none" stroke="#67E8F9" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="101.82 361.01"><animate attributeName="stroke-dashoffset" from="0" to="462.83" dur="2.79s" begin="0s" repeatCount="indefinite"/></rect>
   <text x="668" y="258" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">LESS</text>
   <rect x="676" y="247" width="13" height="13" rx="3" fill="#111A27" stroke="#ffffff" stroke-opacity="0.08"/>
   <rect x="694" y="247" width="13" height="13" rx="3" fill="#0F524C"/>
