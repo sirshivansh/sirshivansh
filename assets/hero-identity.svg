@@ -67,9 +67,9 @@
   <line x1="196" y1="218" x2="196" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
   <text x="278" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">28</tspan><tspan fill="#64748B"> public</tspan></text>
   <line x1="360" y1="218" x2="360" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="446" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#5EEAD4" font-weight="600">379</tspan><tspan fill="#64748B"> contributions</tspan></text>
+  <text x="446" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#5EEAD4" font-weight="600">377</tspan><tspan fill="#64748B"> contributions</tspan></text>
   <line x1="532" y1="218" x2="532" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="614" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">59</tspan><tspan fill="#64748B"> active days</tspan></text>
+  <text x="614" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">62</tspan><tspan fill="#64748B"> active days</tspan></text>
   <line x1="696" y1="218" x2="696" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
   <text x="772" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">21</tspan><tspan fill="#64748B"> followers</tspan></text>
 </svg>

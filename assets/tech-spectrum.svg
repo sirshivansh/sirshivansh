@@ -18,7 +18,7 @@
   <!-- Header -->
   <circle cx="36" cy="34" r="2.5" fill="#2DD4BF"/>
   <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#5EEAD4" letter-spacing="2.4">TECHNOLOGY SPECTRUM</text>
-  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">26 OWNED REPOS · 6.12 MB INDEXED</text>
+  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">26 OWNED REPOS · 6.17 MB INDEXED</text>
   <line x1="32" y1="54" x2="848" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
 
   <!-- 4x2 Language Grid -->
@@ -28,10 +28,10 @@
     <text x="62" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#38BDF8">TS</text>
     <text x="208" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">01</text>
     <text x="48" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">TypeScript</text>
-    <text x="48" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">35.80%</text>
+    <text x="48" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">35.56%</text>
     <text x="208" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">2.19 MB</text>
     <rect x="48" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="48" y="163" width="57.28" height="2" rx="1" fill="#38BDF8" fill-opacity="0.9"/>
+    <rect x="48" y="163" width="56.89" height="2" rx="1" fill="#38BDF8" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="240" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
@@ -39,10 +39,10 @@
     <text x="270" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F97316">&lt;/&gt;</text>
     <text x="416" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">02</text>
     <text x="256" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">HTML</text>
-    <text x="256" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">18.99%</text>
+    <text x="256" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">18.86%</text>
     <text x="416" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">1.16 MB</text>
     <rect x="256" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="256" y="163" width="30.39" height="2" rx="1" fill="#F97316" fill-opacity="0.9"/>
+    <rect x="256" y="163" width="30.18" height="2" rx="1" fill="#F97316" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="448" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
@@ -50,10 +50,10 @@
     <text x="478" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#A78BFA">KT</text>
     <text x="624" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">03</text>
     <text x="464" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Kotlin</text>
-    <text x="464" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">15.80%</text>
+    <text x="464" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">15.69%</text>
     <text x="624" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">991 KB</text>
     <rect x="464" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="464" y="163" width="25.27" height="2" rx="1" fill="#A78BFA" fill-opacity="0.9"/>
+    <rect x="464" y="163" width="25.10" height="2" rx="1" fill="#A78BFA" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="656" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
@@ -61,10 +61,10 @@
     <text x="686" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FB923C">NB</text>
     <text x="832" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">04</text>
     <text x="672" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Jupyter Notebook</text>
-    <text x="672" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">11.04%</text>
+    <text x="672" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">10.97%</text>
     <text x="832" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">693 KB</text>
     <rect x="672" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="672" y="163" width="17.67" height="2" rx="1" fill="#FB923C" fill-opacity="0.9"/>
+    <rect x="672" y="163" width="17.55" height="2" rx="1" fill="#FB923C" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="32" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
@@ -72,10 +72,10 @@
     <text x="62" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FACC15">JS</text>
     <text x="208" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">05</text>
     <text x="48" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">JavaScript</text>
-    <text x="48" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">7.84%</text>
+    <text x="48" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">7.79%</text>
     <text x="208" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">492 KB</text>
     <rect x="48" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="48" y="287" width="12.55" height="2" rx="1" fill="#FACC15" fill-opacity="0.9"/>
+    <rect x="48" y="287" width="12.47" height="2" rx="1" fill="#FACC15" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="240" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
@@ -83,32 +83,32 @@
     <text x="270" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F59E0B">JV</text>
     <text x="416" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">06</text>
     <text x="256" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Java</text>
-    <text x="256" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">5.59%</text>
+    <text x="256" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">5.55%</text>
     <text x="416" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">351 KB</text>
     <rect x="256" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="256" y="287" width="8.94" height="2" rx="1" fill="#F59E0B" fill-opacity="0.9"/>
+    <rect x="256" y="287" width="8.88" height="2" rx="1" fill="#F59E0B" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="448" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
     <rect x="464" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="478" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#60A5FA">#</text>
+    <text x="478" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#34D399">PY</text>
     <text x="624" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">07</text>
-    <text x="464" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">CSS</text>
-    <text x="464" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.72%</text>
-    <text x="624" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">171 KB</text>
+    <text x="464" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Python</text>
+    <text x="464" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.75%</text>
+    <text x="624" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">174 KB</text>
     <rect x="464" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="464" y="287" width="4.36" height="2" rx="1" fill="#60A5FA" fill-opacity="0.9"/>
+    <rect x="464" y="287" width="4.40" height="2" rx="1" fill="#34D399" fill-opacity="0.9"/>
   </g>
   <g>
     <rect x="656" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
     <rect x="672" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
-    <text x="686" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#34D399">PY</text>
+    <text x="686" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#60A5FA">#</text>
     <text x="832" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">08</text>
-    <text x="672" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Python</text>
-    <text x="672" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.09%</text>
-    <text x="832" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">131 KB</text>
+    <text x="672" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">CSS</text>
+    <text x="672" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.71%</text>
+    <text x="832" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">171 KB</text>
     <rect x="672" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="672" y="287" width="4.00" height="2" rx="1" fill="#34D399" fill-opacity="0.9"/>
+    <rect x="672" y="287" width="4.33" height="2" rx="1" fill="#60A5FA" fill-opacity="0.9"/>
   </g>
 
   <!-- Footer -->

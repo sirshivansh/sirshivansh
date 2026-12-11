@@ -15,7 +15,7 @@
 
 | Followers | Following | Owned Repos | Public Repos | Owned Stars | 52w Contributions | Active Days | Peak Day |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **21** | **23** | **26** | **28** | **11** *(total 12)* | **379** | **59** | **33** |
+| **21** | **23** | **26** | **28** | **11** *(total 12)* | **377** | **62** | **33** |
 
 </div>
 
@@ -29,14 +29,14 @@
 
 | Language | Code Share | Indexed Bytes | Repository Footprint |
 | :--- | :---: | :---: | :---: |
-| `TypeScript` | **35.80%** | `2.19 MB` | 6 repos |
-| `HTML` | **18.99%** | `1.16 MB` | 12 repos |
-| `Kotlin` | **15.80%** | `990.6 KB` | 1 repo |
-| `Jupyter Notebook` | **11.04%** | `692.5 KB` | 1 repo |
-| `JavaScript` | **7.84%** | `491.9 KB` | 12 repos |
-| `Java` | **5.59%** | `350.5 KB` | 4 repos |
-| `CSS` | **2.72%** | `170.9 KB` | 11 repos |
-| `Python` | **2.09%** | `130.8 KB` | 6 repos |
+| `TypeScript` | **35.56%** | `2.19 MB` | 6 repos |
+| `HTML` | **18.86%** | `1.16 MB` | 12 repos |
+| `Kotlin` | **15.69%** | `990.6 KB` | 1 repo |
+| `Jupyter Notebook` | **10.97%** | `692.5 KB` | 1 repo |
+| `JavaScript` | **7.79%** | `491.9 KB` | 12 repos |
+| `Java` | **5.55%** | `350.5 KB` | 4 repos |
+| `Python` | **2.75%** | `173.5 KB` | 7 repos |
+| `CSS` | **2.71%** | `170.9 KB` | 11 repos |
 
 <p align="center"><sub>✦</sub></p>
 
@@ -64,7 +64,7 @@
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>379</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
+  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
 </p>
 
 <p align="center"><sub>✦</sub></p>
