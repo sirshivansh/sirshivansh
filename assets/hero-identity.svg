@@ -1,18 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="276" viewBox="0 0 880 276" role="img" aria-label="GitHub profile header for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="326" viewBox="0 0 840 326" role="img" aria-label="GitHub profile header for sirshivansh">
   <defs>
     <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#072826"/>
-      <stop offset="42%" stop-color="#09161B"/>
-      <stop offset="100%" stop-color="#090A0F"/>
+      <stop offset="0%" stop-color="#093835"/>
+      <stop offset="38%" stop-color="#091B26"/>
+      <stop offset="75%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#070910"/>
     </linearGradient>
-    <radialGradient id="heroBgGlow" cx="14%" cy="20%" r="58%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
-      <stop offset="65%" stop-color="#0F766E" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    <linearGradient id="heroBgRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.70"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.24"/>
+    </linearGradient>
+    <radialGradient id="heroBgGlowA" cx="14%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="heroBgGlowB" cx="88%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heroBgTopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#5EEAD4" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="avatarClip">
-      <circle cx="98" cy="116" r="50"/>
+      <circle cx="104" cy="118" r="54"/>
     </clipPath>
+    <radialGradient id="avatarHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
   </defs>
 
   <style>
@@ -20,52 +47,49 @@
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
   </style>
 
-  <!-- Unified Obsidian-Emerald Shell -->
-  <rect x="0.5" y="0.5" width="879" height="275" rx="14" fill="url(#heroBg)" stroke="#2DD4BF" stroke-opacity="0.26"/>
-  <rect x="1" y="1" width="878" height="274" rx="13.5" fill="url(#heroBgGlow)"/>
-  <rect x="12" y="12" width="856" height="252" rx="11" fill="#090A0F" fill-opacity="0.30" stroke="#ffffff" stroke-opacity="0.05"/>
+  <!-- Outer Aurora-Obsidian Card -->
+  <rect x="0.75" y="0.75" width="838.5" height="324.5" rx="16" fill="url(#heroBg)" stroke="url(#heroBgRim)" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="837" height="323" rx="15" fill="url(#heroBgGlowA)"/>
+  <rect x="1.5" y="1.5" width="837" height="323" rx="15" fill="url(#heroBgGlowB)"/>
+  <!-- Top Specular Highlight Line -->
+  <line x1="36" y1="1.5" x2="804" y2="1.5" stroke="url(#heroBgTopSheen)" stroke-width="1.5"/>
+  <!-- Recessed Inner Glass Panel -->
+  <rect x="12" y="12" width="816" height="302" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
 
-  <!-- Subtle Orbital Arc & Star Ring -->
-  <path d="M172 60 Q334 26 496 66" fill="none" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="1"/>
-  <circle cx="828" cy="98" r="2.2" fill="#5EEAD4" fill-opacity="0.55"/>
+  <!-- Subtle Technical Grid Backdrop -->
+  <path d="M180 60 Q360 18 540 62" fill="none" stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1.2"/>
+  <circle cx="792" cy="84" r="3" fill="#38BDF8" fill-opacity="0.65"/>
 
   <!-- Top Telemetry Eyebrow -->
-  <rect x="186" y="34" width="28" height="17" rx="4" fill="#0B1F22" stroke="#2DD4BF" stroke-opacity="0.30"/>
-  <text x="200" y="45.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#5EEAD4">01</text>
-  <text x="222" y="46" class="mono" font-size="10.5" font-weight="600" fill="#5EEAD4" letter-spacing="0.8">@SIRSHIVANSH<tspan font-size="9.5" font-weight="400" fill="#64748B"> · LIVE GITHUB TELEMETRY</tspan></text>
+  <rect x="194" y="30" width="32" height="20" rx="5" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.45"/>
+  <text x="210" y="44" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5EEAD4">01</text>
+  <text x="236" y="44" class="mono" font-size="12" font-weight="700" fill="#5EEAD4" letter-spacing="0.8">@SIRSHIVANSH<tspan font-size="11" font-weight="500" fill="#94A3B8"> · LIVE GITHUB TELEMETRY</tspan></text>
 
-  <!-- Right Star Telemetry Ring -->
-  <circle cx="766" cy="108" r="56" fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1"/>
-  <circle cx="766" cy="108" r="42" fill="#0B1318" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
-  <text x="766" y="112" text-anchor="middle" class="sans" font-size="30" font-weight="700" fill="#5EEAD4">11</text>
-  <text x="766" y="129" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="#CBD5E1" letter-spacing="1.6">OWNED STARS</text>
-  <text x="766" y="160" text-anchor="middle" class="mono" font-size="8.5" fill="#64748B">12 TOTAL PUBLIC</text>
+  <!-- Right Star & Impact Crest -->
+  <circle cx="742" cy="116" r="64" fill="url(#avatarHalo)"/>
+  <circle cx="742" cy="116" r="56" fill="#09131D" fill-opacity="0.85" stroke="#5EEAD4" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="742" cy="116" r="48" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="742" y="120" text-anchor="middle" class="sans" font-size="38" font-weight="800" fill="url(#starGrad)">11</text>
+  <text x="742" y="139" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#E2E8F0" letter-spacing="1.4">OWNED STARS</text>
+  <text x="742" y="155" text-anchor="middle" class="mono" font-size="9.5" fill="#5EEAD4">12 TOTAL</text>
 
-  <!-- Left Avatar Portrait -->
-  <circle cx="98" cy="116" r="58" fill="none" stroke="#2DD4BF" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="98" cy="116" r="52" fill="#090A0F" stroke="#5EEAD4" stroke-opacity="0.60" stroke-width="1.5"/>
-  <image href="data:image/jpeg;base64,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" x="48" y="66" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+  <!-- Left Luminous Avatar Portrait -->
+  <circle cx="104" cy="118" r="72" fill="url(#avatarHalo)"/>
+  <circle cx="104" cy="118" r="61" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="104" cy="118" r="56" fill="#060B12" stroke="#5EEAD4" stroke-opacity="0.85" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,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" x="50" y="64" width="108" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 
-  <!-- Avatar Tag -->
-  <rect x="44" y="176" width="108" height="20" rx="10" fill="#0B1519" stroke="#2DD4BF" stroke-opacity="0.22"/>
-  <circle cx="57" cy="186" r="2.5" fill="#34D399"/>
-  <text x="65" y="189.5" class="mono" font-size="8.5" fill="#94A3B8" letter-spacing="0.5">@sirshivansh</text>
+  <!-- Avatar Live Pill -->
+  <rect x="44" y="184" width="120" height="24" rx="12" fill="#0B1922" stroke="#34D399" stroke-opacity="0.45"/>
+  <circle cx="59" cy="196" r="3.2" fill="#34D399"/>
+  <text x="69" y="200" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">@sirshivansh</text>
 
-  <!-- Main Title & Bio -->
-  <text x="186" y="92" class="sans" font-size="31" font-weight="700" fill="#F8FAFC" letter-spacing="-0.3">Shivansh Mishra</text>
-  <text x="186" y="119" class="sans" font-size="12.5" fill="#CBD5E1">Aspiring SDE | Java &amp; Web Dev Enthusiast | Learning Full Stack &amp;</text>
-  <path d="M191 132 L192.5 136 L196.5 137.5 L192.5 139 L191 143 L189.5 139 L185.5 137.5 L189.5 136 Z" fill="#2DD4BF"/><text x="203" y="141" class="sans" font-size="12.5" fill="#94A3B8">DSA | Always curious, always coding<tspan class="mono" font-size="10.5" fill="#5EEAD4"> · Mumbai, Maharashtra</tspan></text>
-  <rect x="186" y="172" width="120" height="24" rx="12" fill="#0B1519" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1"/><circle cx="198" cy="184" r="2.5" fill="#38BDF8"/><text x="206" y="187.5" class="mono" font-size="10" fill="#CBD5E1">TypeScript <tspan fill="#5EEAD4">36%</tspan></text><rect x="314" y="172" width="92" height="24" rx="12" fill="#0B1519" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1"/><circle cx="326" cy="184" r="2.5" fill="#F97316"/><text x="334" y="187.5" class="mono" font-size="10" fill="#CBD5E1">HTML <tspan fill="#5EEAD4">19%</tspan></text><rect x="414" y="172" width="92" height="24" rx="12" fill="#0B1519" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1"/><circle cx="426" cy="184" r="2.5" fill="#A78BFA"/><text x="434" y="187.5" class="mono" font-size="10" fill="#CBD5E1">Kotlin <tspan fill="#5EEAD4">16%</tspan></text><rect x="514" y="172" width="99" height="24" rx="12" fill="#0B1519" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1"/><circle cx="526" cy="184" r="2.5" fill="#FB923C"/><text x="534" y="187.5" class="mono" font-size="10" fill="#CBD5E1">Jupyter <tspan fill="#5EEAD4">11%</tspan></text>
+  <!-- Big Display Identity -->
+  <text x="194" y="100" class="sans" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">Shivansh Mishra</text>
+  <text x="194" y="130" class="sans" font-size="14.5" font-weight="500" fill="#E2E8F0">Aspiring SDE | Java &amp; Web Dev Enthusiast | Learning</text>
+  <path d="M199 144 L201 148.5 L205.5 150.5 L201 152.5 L199 157 L197 152.5 L192.5 150.5 L197 148.5 Z" fill="#5EEAD4"/><text x="212" y="155" class="sans" font-size="14" fill="#CBD5E1">Full Stack &amp; DSA | Always curious, always coding<tspan class="mono" font-size="12" font-weight="600" fill="#5EEAD4"> · Mumbai, Maharashtra</tspan></text>
+  <rect x="194" y="182" width="134" height="28" rx="14" fill="#0B1922" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="208" cy="196" r="3.5" fill="#38BDF8"/><text x="218" y="200.5" class="mono" font-size="11.5" font-weight="600" fill="#F1F5F9">TypeScript <tspan fill="#38BDF8">36%</tspan></text><rect x="338" y="182" width="100" height="28" rx="14" fill="#0B1922" stroke="#FB923C" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="352" cy="196" r="3.5" fill="#FB923C"/><text x="362" y="200.5" class="mono" font-size="11.5" font-weight="600" fill="#F1F5F9">HTML <tspan fill="#FB923C">19%</tspan></text><rect x="448" y="182" width="102" height="28" rx="14" fill="#0B1922" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="462" cy="196" r="3.5" fill="#C084FC"/><text x="472" y="200.5" class="mono" font-size="11.5" font-weight="600" fill="#F1F5F9">Kotlin <tspan fill="#C084FC">16%</tspan></text><rect x="560" y="182" width="110" height="28" rx="14" fill="#0B1922" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="574" cy="196" r="3.5" fill="#FDBA74"/><text x="584" y="200.5" class="mono" font-size="11.5" font-weight="600" fill="#F1F5F9">Jupyter <tspan fill="#FDBA74">11%</tspan></text>
 
-  <!-- Bottom Unified Metrics Bar -->
-  <rect x="28" y="214" width="824" height="34" rx="8" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="110" y="235" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">26</tspan><tspan fill="#64748B"> owned repos</tspan></text>
-  <line x1="192" y1="222" x2="192" y2="240" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="274" y="235" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">28</tspan><tspan fill="#64748B"> public</tspan></text>
-  <line x1="356" y1="222" x2="356" y2="240" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="442" y="235" text-anchor="middle" class="mono" font-size="11"><tspan fill="#5EEAD4" font-weight="600">377</tspan><tspan fill="#64748B"> contributions</tspan></text>
-  <line x1="528" y1="222" x2="528" y2="240" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="610" y="235" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">62</tspan><tspan fill="#64748B"> active days</tspan></text>
-  <line x1="692" y1="222" x2="692" y2="240" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="772" y="235" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">21</tspan><tspan fill="#64748B"> followers</tspan></text>
+  <!-- Bottom 5 Elevated Stat Cards -->
+  <rect x="28" y="232" width="148" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/><text x="102.0" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">26</text><text x="102.0" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">OWNED REPOS</text><rect x="187" y="232" width="148" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/><text x="261.0" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="#E2E8F0">28</text><text x="261.0" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">PUBLIC REPOS</text><rect x="346" y="232" width="148" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/><text x="420.0" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="#5EEAD4">381</text><text x="420.0" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">52W CONTRIBS</text><rect x="505" y="232" width="148" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/><text x="579.0" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="#38BDF8">59</text><text x="579.0" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">ACTIVE DAYS</text><rect x="664" y="232" width="148" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/><text x="738.0" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">21</text><text x="738.0" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">FOLLOWERS</text>
 </svg>

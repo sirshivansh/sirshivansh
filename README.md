@@ -1,16 +1,14 @@
 <p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&left_text=PROFILE%20VIEWS&left_color=090A0F&right_color=0F766E" alt="Profile Views" />
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&left_text=PROFILE%20VIEWS&left_color=070B13&right_color=0D9488" alt="Profile Views" />
 </p>
 
 <p align="center">
-  <sub>
-    <a href="#01--identity">Identity</a> &nbsp;·&nbsp;
-    <a href="#02--technology-spectrum">Tech Spectrum</a> &nbsp;·&nbsp;
-    <a href="#03--pinned-systems">Pinned Systems</a> &nbsp;·&nbsp;
-    <a href="#04--the-city-i-built-this-year">3D City</a> &nbsp;·&nbsp;
-    <a href="#05--momentum--contribution-trail">Momentum</a> &nbsp;·&nbsp;
-    <a href="#connect">Connect</a>
-  </sub>
+  <a href="#01--identity"><code>01 Identity</code></a> &nbsp;·&nbsp;
+  <a href="#02--technology-spectrum"><code>02 Tech Spectrum</code></a> &nbsp;·&nbsp;
+  <a href="#03--pinned-systems"><code>03 Pinned Systems</code></a> &nbsp;·&nbsp;
+  <a href="#04--the-city-i-built-this-year"><code>04 3D City</code></a> &nbsp;·&nbsp;
+  <a href="#05--momentum--contribution-trail"><code>05 Momentum</code></a> &nbsp;·&nbsp;
+  <a href="#connect"><code>Connect</code></a>
 </p>
 
 <a id="01--identity"></a>
@@ -36,7 +34,7 @@
 </p>
 
 <details>
-<summary><sub>Inspect Pinned Repository Architecture &amp; Direct Links</sub></summary>
+<summary><strong>Explore Pinned Repository Architecture &amp; Direct Links</strong></summary>
 <br />
 
 | Repository | Stack | Architecture &amp; Description | Metrics |
@@ -59,7 +57,7 @@
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
+  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>381</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
 </p>
 
 <p align="center"><sub>✦</sub></p>
@@ -75,11 +73,9 @@
 <a id="connect"></a>
 
 <p align="center">
-  <sub>
-    <a href="https://github.com/sirshivansh">GitHub</a> &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/shivanshconnection/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="mailto:shivanshconnection@gmail.com">Email</a> &nbsp;·&nbsp;
-    <code>Mumbai, Maharashtra</code> &nbsp;·&nbsp;
-    <code>Synced 2026-12-11 19:45 UTC</code>
-  </sub>
+  <a href="https://github.com/sirshivansh"><strong>GitHub</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/shivanshconnection/"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
+  <a href="mailto:shivanshconnection@gmail.com"><strong>Email</strong></a>
+  <br />
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Live Sync: 2026-12-11 19:51 UTC</code></sub>
 </p>

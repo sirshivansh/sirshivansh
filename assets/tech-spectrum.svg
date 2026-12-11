@@ -1,15 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="446" viewBox="0 0 840 446" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
   <defs>
     <linearGradient id="specBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#072826"/>
-      <stop offset="42%" stop-color="#09161B"/>
-      <stop offset="100%" stop-color="#090A0F"/>
+      <stop offset="0%" stop-color="#093835"/>
+      <stop offset="38%" stop-color="#091B26"/>
+      <stop offset="75%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#070910"/>
     </linearGradient>
-    <radialGradient id="specBgGlow" cx="84%" cy="18%" r="58%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
-      <stop offset="65%" stop-color="#0F766E" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    <linearGradient id="specBgRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.70"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.24"/>
+    </linearGradient>
+    <radialGradient id="specBgGlowA" cx="84%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="specBgGlowB" cx="88%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="specBgTopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#5EEAD4" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="barG0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FB923C" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C084FC" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDBA74" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG4" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG5" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG6" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34D399" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="barG7" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60A5FA" stop-opacity="0.75"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/></linearGradient>
   </defs>
 
   <style>
@@ -17,115 +42,191 @@
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
   </style>
 
-  <!-- Unified Obsidian-Emerald Shell -->
-  <rect x="0.5" y="0.5" width="879" height="383" rx="14" fill="url(#specBg)" stroke="#2DD4BF" stroke-opacity="0.26"/>
-  <rect x="1" y="1" width="878" height="382" rx="13.5" fill="url(#specBgGlow)"/>
-  <rect x="12" y="12" width="856" height="360" rx="11" fill="#090A0F" fill-opacity="0.30" stroke="#ffffff" stroke-opacity="0.05"/>
-  <!-- Unified Card Header -->
-  <rect x="28" y="25" width="28" height="18" rx="4" fill="#0B1F22" stroke="#2DD4BF" stroke-opacity="0.30"/>
-  <text x="42" y="37" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#5EEAD4">02</text>
-  <circle cx="68" cy="34" r="2.3" fill="#2DD4BF"/>
-  <text x="78" y="38" class="mono" font-size="11" font-weight="600" fill="#E2E8F0" letter-spacing="2.2">TECHNOLOGY SPECTRUM</text>
-  <text x="852" y="38" text-anchor="end" class="mono" font-size="9.5" fill="#64748B" letter-spacing="1.0">26 OWNED REPOS · 6.17 MB INDEXED</text>
-  <line x1="28" y1="54" x2="852" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <!-- Outer Aurora-Obsidian Card -->
+  <rect x="0.75" y="0.75" width="838.5" height="444.5" rx="16" fill="url(#specBg)" stroke="url(#specBgRim)" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="837" height="443" rx="15" fill="url(#specBgGlowA)"/>
+  <rect x="1.5" y="1.5" width="837" height="443" rx="15" fill="url(#specBgGlowB)"/>
+  <!-- Top Specular Highlight Line -->
+  <line x1="36" y1="1.5" x2="804" y2="1.5" stroke="url(#specBgTopSheen)" stroke-width="1.5"/>
+  <!-- Recessed Inner Glass Panel -->
+  <rect x="12" y="12" width="816" height="422" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- High-Contrast Card Header -->
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.45"/>
+  <text x="45" y="40" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">02</text>
+  <circle cx="76" cy="36" r="3" fill="#38BDF8"/>
+  <text x="88" y="41" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">TECHNOLOGY SPECTRUM</text>
+  <text x="812" y="40" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">26 OWNED REPOS · 6.17 MB INDEXED</text>
+  <line x1="28" y1="59" x2="812" y2="59" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
 
   <!-- 4x2 Language Grid -->
   <g>
-    <rect x="28" y="72" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="44" y="86" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="58" y="101.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#38BDF8">TS</text>
-    <text x="206" y="101" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">6 repos</text>
-    <text x="44" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">TypeScript</text>
-    <text x="44" y="151" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">35.56%</text>
-    <text x="206" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">2.19 MB</text>
-    <rect x="44" y="165" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="44" y="165" width="57.60" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.92"/>
+    <rect x="28" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="44" y="76" width="152" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="44" y="92" width="36" height="28" rx="7" fill="#111E2D" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="62" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">TS</text>
+    <text x="196" y="110" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">6 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="44" y="144" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">TypeScript</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="44" y="172" class="sans" font-size="21" font-weight="800" fill="#38BDF8">35.6<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="196" y="170" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">2.19 MB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="44" y="188" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="44" y="188" width="54.05" height="5" rx="2.5" fill="url(#barG0)"/>
   </g>
   <g>
-    <rect x="238" y="72" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="254" y="86" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="268" y="101.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F97316">&lt;/&gt;</text>
-    <text x="416" y="101" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">12 repos</text>
-    <text x="254" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">HTML</text>
-    <text x="254" y="151" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">18.86%</text>
-    <text x="416" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">1.16 MB</text>
-    <rect x="254" y="165" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="254" y="165" width="30.56" height="3" rx="1.5" fill="#F97316" fill-opacity="0.92"/>
+    <rect x="228" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FB923C" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="244" y="76" width="152" height="3" rx="1.5" fill="#FB923C" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="244" y="92" width="36" height="28" rx="7" fill="#111E2D" stroke="#FB923C" stroke-opacity="0.45"/>
+    <text x="262" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FB923C">&lt;/&gt;</text>
+    <text x="396" y="110" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">12 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="244" y="144" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">HTML</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="244" y="172" class="sans" font-size="21" font-weight="800" fill="#FB923C">18.9<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="396" y="170" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">1.16 MB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="244" y="188" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="244" y="188" width="28.67" height="5" rx="2.5" fill="url(#barG1)"/>
   </g>
   <g>
-    <rect x="448" y="72" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="464" y="86" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="478" y="101.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#A78BFA">KT</text>
-    <text x="626" y="101" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">1 repo</text>
-    <text x="464" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Kotlin</text>
-    <text x="464" y="151" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">15.69%</text>
-    <text x="626" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">991 KB</text>
-    <rect x="464" y="165" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="464" y="165" width="25.42" height="3" rx="1.5" fill="#A78BFA" fill-opacity="0.92"/>
+    <rect x="428" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="444" y="76" width="152" height="3" rx="1.5" fill="#C084FC" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="444" y="92" width="36" height="28" rx="7" fill="#111E2D" stroke="#C084FC" stroke-opacity="0.45"/>
+    <text x="462" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#C084FC">KT</text>
+    <text x="596" y="110" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">1 repo</text>
+
+    <!-- Big Language Name -->
+    <text x="444" y="144" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">Kotlin</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="444" y="172" class="sans" font-size="21" font-weight="800" fill="#C084FC">15.7<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="596" y="170" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">991 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="444" y="188" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="444" y="188" width="23.85" height="5" rx="2.5" fill="url(#barG2)"/>
   </g>
   <g>
-    <rect x="658" y="72" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="674" y="86" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="688" y="101.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FB923C">NB</text>
-    <text x="836" y="101" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">1 repo</text>
-    <text x="674" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Jupyter Notebook</text>
-    <text x="674" y="151" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">10.97%</text>
-    <text x="836" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">693 KB</text>
-    <rect x="674" y="165" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="674" y="165" width="17.77" height="3" rx="1.5" fill="#FB923C" fill-opacity="0.92"/>
+    <rect x="628" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="644" y="76" width="152" height="3" rx="1.5" fill="#FDBA74" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="644" y="92" width="36" height="28" rx="7" fill="#111E2D" stroke="#FDBA74" stroke-opacity="0.45"/>
+    <text x="662" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDBA74">NB</text>
+    <text x="796" y="110" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">1 repo</text>
+
+    <!-- Big Language Name -->
+    <text x="644" y="144" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">Jupyter Notebook</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="644" y="172" class="sans" font-size="21" font-weight="800" fill="#FDBA74">11.0<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="796" y="170" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">693 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="644" y="188" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="644" y="188" width="16.67" height="5" rx="2.5" fill="url(#barG3)"/>
   </g>
   <g>
-    <rect x="28" y="200" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="44" y="214" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="58" y="229.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FACC15">JS</text>
-    <text x="206" y="229" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">12 repos</text>
-    <text x="44" y="260" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">JavaScript</text>
-    <text x="44" y="279" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">7.79%</text>
-    <text x="206" y="279" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">492 KB</text>
-    <rect x="44" y="293" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="44" y="293" width="12.62" height="3" rx="1.5" fill="#FACC15" fill-opacity="0.92"/>
+    <rect x="28" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="44" y="226" width="152" height="3" rx="1.5" fill="#FDE047" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="44" y="242" width="36" height="28" rx="7" fill="#111E2D" stroke="#FDE047" stroke-opacity="0.45"/>
+    <text x="62" y="260" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDE047">JS</text>
+    <text x="196" y="260" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">12 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="44" y="294" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">JavaScript</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="44" y="322" class="sans" font-size="21" font-weight="800" fill="#FDE047">7.8<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="196" y="320" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">492 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="44" y="338" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="44" y="338" width="11.84" height="5" rx="2.5" fill="url(#barG4)"/>
   </g>
   <g>
-    <rect x="238" y="200" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="254" y="214" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="268" y="229.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F59E0B">JV</text>
-    <text x="416" y="229" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">4 repos</text>
-    <text x="254" y="260" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Java</text>
-    <text x="254" y="279" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">5.55%</text>
-    <text x="416" y="279" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">351 KB</text>
-    <rect x="254" y="293" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="254" y="293" width="8.99" height="3" rx="1.5" fill="#F59E0B" fill-opacity="0.92"/>
+    <rect x="228" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="244" y="226" width="152" height="3" rx="1.5" fill="#F59E0B" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="244" y="242" width="36" height="28" rx="7" fill="#111E2D" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="262" y="260" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">JV</text>
+    <text x="396" y="260" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">4 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="244" y="294" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">Java</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="244" y="322" class="sans" font-size="21" font-weight="800" fill="#F59E0B">5.6<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="396" y="320" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">351 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="244" y="338" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="244" y="338" width="8.44" height="5" rx="2.5" fill="url(#barG5)"/>
   </g>
   <g>
-    <rect x="448" y="200" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="464" y="214" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="478" y="229.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#34D399">PY</text>
-    <text x="626" y="229" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">7 repos</text>
-    <text x="464" y="260" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Python</text>
-    <text x="464" y="279" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">2.75%</text>
-    <text x="626" y="279" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">174 KB</text>
-    <rect x="464" y="293" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="464" y="293" width="4.45" height="3" rx="1.5" fill="#34D399" fill-opacity="0.92"/>
+    <rect x="428" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="444" y="226" width="152" height="3" rx="1.5" fill="#34D399" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="444" y="242" width="36" height="28" rx="7" fill="#111E2D" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="462" y="260" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34D399">PY</text>
+    <text x="596" y="260" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">7 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="444" y="294" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">Python</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="444" y="322" class="sans" font-size="21" font-weight="800" fill="#34D399">2.7<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="596" y="320" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">174 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="444" y="338" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="444" y="338" width="8.00" height="5" rx="2.5" fill="url(#barG6)"/>
   </g>
   <g>
-    <rect x="658" y="200" width="194" height="112" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-    <rect x="674" y="214" width="28" height="24" rx="6" fill="#131C24" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="688" y="229.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#60A5FA">#</text>
-    <text x="836" y="229" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">11 repos</text>
-    <text x="674" y="260" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">CSS</text>
-    <text x="674" y="279" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4">2.71%</text>
-    <text x="836" y="279" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">171 KB</text>
-    <rect x="674" y="293" width="162" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.06"/>
-    <rect x="674" y="293" width="4.38" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.92"/>
+    <rect x="628" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Colored Top Rim Accent -->
+    <rect x="644" y="226" width="152" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.88"/>
+    <!-- Icon Badge & Repo Count -->
+    <rect x="644" y="242" width="36" height="28" rx="7" fill="#111E2D" stroke="#60A5FA" stroke-opacity="0.45"/>
+    <text x="662" y="260" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#60A5FA">#</text>
+    <text x="796" y="260" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">11 repos</text>
+
+    <!-- Big Language Name -->
+    <text x="644" y="294" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">CSS</text>
+
+    <!-- Big Percentage & Indexed Bytes -->
+    <text x="644" y="322" class="sans" font-size="21" font-weight="800" fill="#60A5FA">2.7<tspan font-size="13" fill="#CBD5E1">%</tspan></text>
+    <text x="796" y="320" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">171 KB</text>
+
+    <!-- 5px Glowing Progress Bar -->
+    <rect x="644" y="338" width="152" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="644" y="338" width="8.00" height="5" rx="2.5" fill="url(#barG7)"/>
   </g>
 
   <!-- Live Distribution Summary Strip -->
-  <rect x="28" y="324" width="824" height="34" rx="8" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="165" y="345" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8"><tspan fill="#5EEAD4">TIER 1</tspan> · TypeScript 35.6% · HTML 18.9%</text>
-  <line x1="302" y1="332" x2="302" y2="350" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="440" y="345" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8"><tspan fill="#5EEAD4">TIER 2</tspan> · Kotlin 15.7% · Jupyter Notebook 11.0%</text>
-  <line x1="578" y1="332" x2="578" y2="350" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="715" y="345" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8"><tspan fill="#5EEAD4">TIER 3</tspan> · JavaScript 7.8% · Java 5.6%</text>
+  <rect x="28" y="370" width="784" height="40" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="158" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#5EEAD4">T1</tspan> · TypeScript 35.6% · HTML 18.9%</text>
+  <line x1="289" y1="380" x2="289" y2="400" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="420" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#38BDF8">T2</tspan> · Kotlin 15.7% · Jupyter Notebook 11.0%</text>
+  <line x1="551" y1="380" x2="551" y2="400" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="682" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#C084FC">T3</tspan> · JavaScript 7.8% · Java 5.6%</text>
 
-  <text x="852" y="370" text-anchor="end" class="mono" font-size="8.5" fill="#475569">LONG TAIL: SHELL 0.09% · DOCKERFILE 0.03% · NIX 0.00%</text>
+  <text x="812" y="428" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">TAIL: SHELL 0.09% · DOCKERFILE 0.03% · NIX 0.00%</text>
 </svg>
