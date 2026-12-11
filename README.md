@@ -174,7 +174,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>396</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
@@ -192,5 +192,5 @@
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4" alt="Email" /></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-12</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-11</code></sub>
 </p>
