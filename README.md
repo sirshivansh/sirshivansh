@@ -7,7 +7,7 @@
 
 <br>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0D1117&height=140&section=header&text=Shivansh%20Mishra&fontSize=42&fontColor=00D9A3&animation=fadeIn&fontAlignY=34&desc=Computer%20Engineer%20%C2%B7%20Mumbai%20University%20%C2%B7%203rd%20Year&descSize=16&descColor=8b949e" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0D1117&height=140&section=header&text=Shivansh%20Mishra&fontSize=42&fontColor=00D9A3&animation=fadeIn&fontAlignY=34&desc=Computer%20Engineer%20%C2%B7%20Mumbai%20University%20%C2%B7%204th%20Year&descSize=16&descColor=8b949e" />
 
 <div align="center">
 
