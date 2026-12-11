@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-label="Project constellation orbital map for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="496" viewBox="0 0 880 496" role="img" aria-label="Project constellation orbital map for sirshivansh">
   <defs>
-    <radialGradient id="spaceGlow" cx="50%" cy="55%" r="52%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.08"/>
-      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072826"/>
+      <stop offset="42%" stop-color="#09161B"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </linearGradient>
+    <radialGradient id="spaceBgGlow" cx="50%" cy="54%" r="58%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#0F766E" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -12,110 +17,124 @@
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
   </style>
 
-  <!-- Outer Canvas -->
-  <rect x="0.5" y="0.5" width="879" height="479" rx="14" fill="#090A0F" stroke="#2DD4BF" stroke-opacity="0.22"/>
-  <rect x="1" y="1" width="878" height="478" rx="13.5" fill="url(#spaceGlow)"/>
-
-  <!-- Header -->
-  <circle cx="36" cy="34" r="2.5" fill="#38BDF8"/>
-  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#5EEAD4" letter-spacing="2.4">A UNIVERSE OF WORK</text>
-  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">PINNED REPOSITORIES · ORBITAL TOPOLOGY</text>
-  <line x1="32" y1="54" x2="848" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <!-- Unified Obsidian-Emerald Shell -->
+  <rect x="0.5" y="0.5" width="879" height="495" rx="14" fill="url(#spaceBg)" stroke="#2DD4BF" stroke-opacity="0.26"/>
+  <rect x="1" y="1" width="878" height="494" rx="13.5" fill="url(#spaceBgGlow)"/>
+  <rect x="12" y="12" width="856" height="472" rx="11" fill="#090A0F" fill-opacity="0.30" stroke="#ffffff" stroke-opacity="0.05"/>
+  <!-- Unified Card Header -->
+  <rect x="28" y="25" width="28" height="18" rx="4" fill="#0B1F22" stroke="#2DD4BF" stroke-opacity="0.30"/>
+  <text x="42" y="37" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#5EEAD4">03</text>
+  <circle cx="68" cy="34" r="2.3" fill="#38BDF8"/>
+  <text x="78" y="38" class="mono" font-size="11" font-weight="600" fill="#E2E8F0" letter-spacing="2.2">A UNIVERSE OF WORK</text>
+  <text x="852" y="38" text-anchor="end" class="mono" font-size="9.5" fill="#64748B" letter-spacing="1.0">6 PINNED SYSTEMS · ORBITAL TOPOLOGY</text>
+  <line x1="28" y1="54" x2="852" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
 
   <!-- Axes & 3 Ultra-thin Concentric Rings -->
-  <line x1="220" y1="264" x2="660" y2="264" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
-  <line x1="440" y1="66" x2="440" y2="462" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
-  <circle cx="440" cy="264" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-  <circle cx="440" cy="264" r="138" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-  <circle cx="440" cy="264" r="200" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-  <circle cx="440" cy="188" r="1.5" fill="#ffffff" fill-opacity="0.18"/>
-  <circle cx="440" cy="340" r="1.5" fill="#ffffff" fill-opacity="0.18"/>
+  <line x1="225" y1="272" x2="655" y2="272" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+  <line x1="440" y1="70" x2="440" y2="474" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+  <circle cx="440" cy="272" r="76" fill="none" stroke="#2DD4BF" stroke-opacity="0.10" stroke-width="1"/>
+  <circle cx="440" cy="272" r="138" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <circle cx="440" cy="272" r="200" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <circle cx="440" cy="196" r="1.6" fill="#5EEAD4" fill-opacity="0.35"/>
+  <circle cx="440" cy="348" r="1.6" fill="#5EEAD4" fill-opacity="0.35"/>
 
   <!-- Tethers & Orbital Anchors -->
-  <line x1="440" y1="264" x2="270" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="270" y1="158" x2="236" y2="158" stroke="#34D399" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="270" cy="158" r="4.5" fill="#090A0F" stroke="#34D399" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="270" cy="158" r="2" fill="#34D399"/>
-  <line x1="440" y1="264" x2="302" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="302" y1="264" x2="236" y2="264" stroke="#FACC15" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="302" cy="264" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="302" cy="264" r="2" fill="#FACC15"/>
-  <line x1="440" y1="264" x2="270" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="270" y1="370" x2="236" y2="370" stroke="#FACC15" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="270" cy="370" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="270" cy="370" r="2" fill="#FACC15"/>
-  <line x1="440" y1="264" x2="610" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="610" y1="158" x2="644" y2="158" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="610" cy="158" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="610" cy="158" r="2" fill="#38BDF8"/>
-  <line x1="440" y1="264" x2="578" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="578" y1="264" x2="644" y2="264" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="578" cy="264" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="578" cy="264" r="2" fill="#38BDF8"/>
-  <line x1="440" y1="264" x2="610" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line x1="610" y1="370" x2="644" y2="370" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="610" cy="370" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
-  <circle cx="610" cy="370" r="2" fill="#38BDF8"/>
+  <line x1="440" y1="272" x2="275" y2="159" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="275" y1="159" x2="234" y2="159" stroke="#34D399" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="275" cy="159" r="4.5" fill="#090A0F" stroke="#34D399" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="275" cy="159" r="2" fill="#34D399"/>
+  <line x1="440" y1="272" x2="302" y2="272" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="302" y1="272" x2="234" y2="272" stroke="#FACC15" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="302" cy="272" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="302" cy="272" r="2" fill="#FACC15"/>
+  <line x1="440" y1="272" x2="275" y2="385" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="275" y1="385" x2="234" y2="385" stroke="#FACC15" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="275" cy="385" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="275" cy="385" r="2" fill="#FACC15"/>
+  <line x1="440" y1="272" x2="605" y2="159" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="605" y1="159" x2="646" y2="159" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="605" cy="159" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="605" cy="159" r="2" fill="#38BDF8"/>
+  <line x1="440" y1="272" x2="578" y2="272" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="578" y1="272" x2="646" y2="272" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="578" cy="272" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="578" cy="272" r="2" fill="#38BDF8"/>
+  <line x1="440" y1="272" x2="605" y2="385" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="605" y1="385" x2="646" y2="385" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1"/>
+  <circle cx="605" cy="385" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.88" stroke-width="1.2"/>
+  <circle cx="605" cy="385" r="2" fill="#38BDF8"/>
 
-  <!-- Center Node -->
-  <circle cx="440" cy="264" r="48" fill="none" stroke="#2DD4BF" stroke-opacity="0.24" stroke-width="1"/>
-  <circle cx="440" cy="264" r="40" fill="#0F1218" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
-  <circle cx="440" cy="250" r="2.2" fill="#34D399"/>
-  <text x="440" y="267" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#F8FAFC">@sirshivansh</text>
-  <text x="440" y="281" text-anchor="middle" class="mono" font-size="8" fill="#5EEAD4" letter-spacing="1.4">CORE</text>
+  <!-- Center Hub -->
+  <circle cx="440" cy="272" r="48" fill="none" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="440" cy="272" r="40" fill="#0D1318" stroke="#2DD4BF" stroke-opacity="0.36" stroke-width="1"/>
+  <circle cx="440" cy="258" r="2.2" fill="#34D399"/>
+  <text x="440" y="275" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#F8FAFC">@sirshivansh</text>
+  <text x="440" y="289" text-anchor="middle" class="mono" font-size="8" fill="#5EEAD4" letter-spacing="1.4">HUB</text>
 
   <!-- Orbiting Project Cards -->
   <g>
-    <rect x="40" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="54" y="149" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">dialogpt-chatbot</text>
-    <text x="222" y="149" text-anchor="end" class="mono" font-size="10.5" fill="#CBD5E1">★ 2</text>
-    <text x="54" y="165" class="sans" font-size="10" fill="#64748B">A locally hosted, interactive c…</text>
-    <circle cx="58" cy="178" r="3" fill="#34D399"/>
-    <text x="66" y="181" class="mono" font-size="9.5" fill="#94A3B8">Python</text>
+    <rect x="28" y="124" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="42" y="144" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">dialogpt-chatbot</text>
+    <text x="220" y="144" text-anchor="end" class="mono" font-size="10" fill="#5EEAD4">★ 2</text>
+    <text x="42" y="159" class="sans" font-size="9.5" fill="#94A3B8">A locally hosted, interactive</text>
+    <text x="42" y="172" class="sans" font-size="9.5" fill="#64748B">chatbot built using Hugging…</text>
+    <circle cx="46" cy="183" r="2.8" fill="#34D399"/>
+    <text x="54" y="186" class="mono" font-size="9" fill="#CBD5E1">Python</text>
+    <text x="220" y="186" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
   <g>
-    <rect x="40" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="54" y="255" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">brain-byte</text>
-    <text x="222" y="255" text-anchor="end" class="mono" font-size="10.5" fill="#CBD5E1">★ 1</text>
-    <text x="54" y="271" class="sans" font-size="10" fill="#64748B">SecureAI is a high-speed Securi…</text>
-    <circle cx="58" cy="284" r="3" fill="#FACC15"/>
-    <text x="66" y="287" class="mono" font-size="9.5" fill="#94A3B8">JavaScript</text>
+    <rect x="28" y="237" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="42" y="257" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">brain-byte</text>
+    <text x="220" y="257" text-anchor="end" class="mono" font-size="10" fill="#5EEAD4">★ 1</text>
+    <text x="42" y="272" class="sans" font-size="9.5" fill="#94A3B8">SecureAI is a high-speed</text>
+    <text x="42" y="285" class="sans" font-size="9.5" fill="#64748B">Security Operations Center (SOC…</text>
+    <circle cx="46" cy="296" r="2.8" fill="#FACC15"/>
+    <text x="54" y="299" class="mono" font-size="9" fill="#CBD5E1">JavaScript</text>
+    <text x="220" y="299" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
   <g>
-    <rect x="40" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="54" y="361" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">crowdsense-ai</text>
-    <text x="222" y="361" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <text x="54" y="377" class="sans" font-size="10" fill="#64748B">CrowdSense AI provides: - Live…</text>
-    <circle cx="58" cy="390" r="3" fill="#FACC15"/>
-    <text x="66" y="393" class="mono" font-size="9.5" fill="#94A3B8">JavaScript</text>
+    <rect x="28" y="350" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="42" y="370" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">crowdsense-ai</text>
+    <text x="220" y="370" text-anchor="end" class="mono" font-size="10" fill="#475569">★ 0</text>
+    <text x="42" y="385" class="sans" font-size="9.5" fill="#94A3B8">CrowdSense AI provides: - Live</text>
+    <text x="42" y="398" class="sans" font-size="9.5" fill="#64748B">crowd density heatmap -…</text>
+    <circle cx="46" cy="409" r="2.8" fill="#FACC15"/>
+    <text x="54" y="412" class="mono" font-size="9" fill="#CBD5E1">JavaScript</text>
+    <text x="220" y="412" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
   <g>
-    <rect x="644" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="658" y="149" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">vote-route</text>
-    <text x="826" y="149" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <text x="658" y="165" class="sans" font-size="10" fill="#64748B">VoteRoute is a high-fidelity, A…</text>
-    <circle cx="662" cy="178" r="3" fill="#38BDF8"/>
-    <text x="670" y="181" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
+    <rect x="646" y="124" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="660" y="144" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">vote-route</text>
+    <text x="838" y="144" text-anchor="end" class="mono" font-size="10" fill="#475569">★ 0</text>
+    <text x="660" y="159" class="sans" font-size="9.5" fill="#94A3B8">VoteRoute is a high-fidelity,</text>
+    <text x="660" y="172" class="sans" font-size="9.5" fill="#64748B">AI-driven civic dashboard…</text>
+    <circle cx="664" cy="183" r="2.8" fill="#38BDF8"/>
+    <text x="672" y="186" class="mono" font-size="9" fill="#CBD5E1">TypeScript</text>
+    <text x="838" y="186" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
   <g>
-    <rect x="644" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="658" y="255" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">ExamAce</text>
-    <text x="826" y="255" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <text x="658" y="271" class="sans" font-size="10" fill="#64748B">TypeScript repository</text>
-    <circle cx="662" cy="284" r="3" fill="#38BDF8"/>
-    <text x="670" y="287" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
+    <rect x="646" y="237" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="660" y="257" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">ExamAce</text>
+    <text x="838" y="257" text-anchor="end" class="mono" font-size="10" fill="#475569">★ 0</text>
+    <text x="660" y="272" class="sans" font-size="9.5" fill="#94A3B8">TypeScript repository</text>
+    
+    <circle cx="664" cy="296" r="2.8" fill="#38BDF8"/>
+    <text x="672" y="299" class="mono" font-size="9" fill="#CBD5E1">TypeScript</text>
+    <text x="838" y="299" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
   <g>
-    <rect x="644" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
-    <text x="658" y="361" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">pomodoro-focus</text>
-    <text x="826" y="361" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <text x="658" y="377" class="sans" font-size="10" fill="#64748B">PomoFocusTrack is a production-…</text>
-    <circle cx="662" cy="390" r="3" fill="#38BDF8"/>
-    <text x="670" y="393" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
+    <rect x="646" y="350" width="206" height="70" rx="10" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="660" y="370" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">pomodoro-focus</text>
+    <text x="838" y="370" text-anchor="end" class="mono" font-size="10" fill="#475569">★ 0</text>
+    <text x="660" y="385" class="sans" font-size="9.5" fill="#94A3B8">PomoFocusTrack is a</text>
+    <text x="660" y="398" class="sans" font-size="9.5" fill="#64748B">production-grade,…</text>
+    <circle cx="664" cy="409" r="2.8" fill="#38BDF8"/>
+    <text x="672" y="412" class="mono" font-size="9" fill="#CBD5E1">TypeScript</text>
+    <text x="838" y="412" text-anchor="end" class="mono" font-size="8.5" fill="#475569">⑂ 0</text>
   </g>
 
-  <!-- Footer -->
-  <line x1="32" y1="444" x2="848" y2="444" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-  <text x="32" y="463" class="mono" font-size="9.5" fill="#475569">CONSTELLATION: 6 PINNED SYSTEMS · 3 CONCENTRIC ORBITS</text>
-  <text x="848" y="463" text-anchor="end" class="mono" font-size="9.5" fill="#475569">11 OWNED STARS (12 TOTAL) · 28 REPOS</text>
+  <!-- Unified Footer Bar -->
+  <rect x="28" y="446" width="824" height="28" rx="7" fill="#0D1318" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="44" y="464" class="mono" font-size="9.5" fill="#64748B">ORBITAL TOPOLOGY · 6 PINNED REPOSITORIES</text>
+  <text x="836" y="464" text-anchor="end" class="mono" font-size="9.5" fill="#5EEAD4">11 OWNED STARS (12 TOTAL) · 28 PUBLIC REPOS</text>
 </svg>
