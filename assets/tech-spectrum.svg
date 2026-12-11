@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="396" viewBox="0 0 880 396" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
   <defs>
     <radialGradient id="specGlow" cx="85%" cy="15%" r="60%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -17,205 +17,140 @@
       from { transform: scaleX(0); opacity: 0.35; }
       to { transform: scaleX(1); opacity: 1; }
     }
-    .tile {
-      animation: tileIn 0.6s ease-out both;
-    }
-    .bar-fill {
-      transform-origin: 0 0;
-      animation: barGrow 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
+    .tile { animation: tileIn 0.6s ease-out both; }
+    .bar-fill { transform-origin: 0 0; animation: barGrow 1.15s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 
   <!-- Outer Card -->
-  <rect x="0.5" y="0.5" width="879" height="355" rx="14" fill="#090A0F" stroke="#ffffff" stroke-opacity="0.06"/>
-  <rect x="1" y="1" width="878" height="354" rx="13.5" fill="url(#specGlow)"/>
+  <rect x="0.5" y="0.5" width="879" height="395" rx="14" fill="#090A0F" stroke="#2DD4BF" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="394" rx="13.5" fill="url(#specGlow)"/>
 
   <!-- Header -->
   <circle cx="36" cy="34" r="2.5" fill="#2DD4BF"/>
-  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#64748B" letter-spacing="2.4">TECHNOLOGY SPECTRUM</text>
-  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#475569" letter-spacing="1.2">26 OWNED REPOS · 6.12 MB CODE</text>
+  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#5EEAD4" letter-spacing="2.4">TECHNOLOGY SPECTRUM</text>
+  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">26 OWNED REPOS · 6.12 MB INDEXED</text>
   <line x1="32" y1="54" x2="848" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
 
   <!-- 4x2 Language Grid -->
-  <!-- Tile 1: TypeScript -->
   <g class="tile" style="animation-delay: 0.08s;">
     <rect x="32" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="48" y="87" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="62" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#38BDF8">TS</text>
-    <!-- Rank -->
     <text x="208" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">01</text>
-
-    <!-- Language Name -->
     <text x="48" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">TypeScript</text>
-
-    <!-- Percentage & Size -->
     <text x="48" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">35.80%</text>
     <text x="208" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">2.19 MB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="48" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(48, 163)">
       <rect class="bar-fill" style="animation-delay: 0.23s;" x="0" y="0" width="57.28" height="2" rx="1" fill="#38BDF8" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 2: HTML -->
   <g class="tile" style="animation-delay: 0.17s;">
     <rect x="240" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="256" y="87" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="270" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F97316">&lt;/&gt;</text>
-    <!-- Rank -->
     <text x="416" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">02</text>
-
-    <!-- Language Name -->
     <text x="256" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">HTML</text>
-
-    <!-- Percentage & Size -->
     <text x="256" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">18.99%</text>
     <text x="416" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">1.16 MB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="256" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(256, 163)">
       <rect class="bar-fill" style="animation-delay: 0.32s;" x="0" y="0" width="30.39" height="2" rx="1" fill="#F97316" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 3: Kotlin -->
   <g class="tile" style="animation-delay: 0.26s;">
     <rect x="448" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="464" y="87" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="478" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#A78BFA">KT</text>
-    <!-- Rank -->
     <text x="624" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">03</text>
-
-    <!-- Language Name -->
     <text x="464" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Kotlin</text>
-
-    <!-- Percentage & Size -->
     <text x="464" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">15.80%</text>
     <text x="624" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">991 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="464" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(464, 163)">
       <rect class="bar-fill" style="animation-delay: 0.41s;" x="0" y="0" width="25.27" height="2" rx="1" fill="#A78BFA" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 4: Jupyter Notebook -->
   <g class="tile" style="animation-delay: 0.35s;">
     <rect x="656" y="72" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="672" y="87" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="686" y="102.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FB923C">NB</text>
-    <!-- Rank -->
     <text x="832" y="102" text-anchor="end" class="mono" font-size="10" fill="#475569">04</text>
-
-    <!-- Language Name -->
     <text x="672" y="132" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Jupyter Notebook</text>
-
-    <!-- Percentage & Size -->
     <text x="672" y="151" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">11.04%</text>
     <text x="832" y="151" text-anchor="end" class="mono" font-size="9.5" fill="#475569">693 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="672" y="163" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(672, 163)">
       <rect class="bar-fill" style="animation-delay: 0.50s;" x="0" y="0" width="17.67" height="2" rx="1" fill="#FB923C" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 5: JavaScript -->
   <g class="tile" style="animation-delay: 0.44s;">
     <rect x="32" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="48" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="62" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FACC15">JS</text>
-    <!-- Rank -->
     <text x="208" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">05</text>
-
-    <!-- Language Name -->
     <text x="48" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">JavaScript</text>
-
-    <!-- Percentage & Size -->
     <text x="48" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">7.84%</text>
     <text x="208" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">492 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="48" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(48, 287)">
       <rect class="bar-fill" style="animation-delay: 0.59s;" x="0" y="0" width="12.55" height="2" rx="1" fill="#FACC15" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 6: Java -->
   <g class="tile" style="animation-delay: 0.53s;">
     <rect x="240" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="256" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="270" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#F59E0B">JV</text>
-    <!-- Rank -->
     <text x="416" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">06</text>
-
-    <!-- Language Name -->
     <text x="256" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Java</text>
-
-    <!-- Percentage & Size -->
     <text x="256" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">5.59%</text>
     <text x="416" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">351 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="256" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(256, 287)">
       <rect class="bar-fill" style="animation-delay: 0.68s;" x="0" y="0" width="8.94" height="2" rx="1" fill="#F59E0B" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 7: CSS -->
   <g class="tile" style="animation-delay: 0.62s;">
     <rect x="448" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="464" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="478" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#60A5FA">#</text>
-    <!-- Rank -->
     <text x="624" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">07</text>
-
-    <!-- Language Name -->
     <text x="464" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">CSS</text>
-
-    <!-- Percentage & Size -->
     <text x="464" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.72%</text>
     <text x="624" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">171 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="464" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(464, 287)">
       <rect class="bar-fill" style="animation-delay: 0.77s;" x="0" y="0" width="4.36" height="2" rx="1" fill="#60A5FA" fill-opacity="0.9"/>
     </g>
   </g>
-  <!-- Tile 8: Python -->
   <g class="tile" style="animation-delay: 0.71s;">
     <rect x="656" y="196" width="192" height="108" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Badge -->
     <rect x="672" y="211" width="28" height="24" rx="6" fill="#151A24" stroke="#ffffff" stroke-opacity="0.06"/>
     <text x="686" y="226.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#34D399">PY</text>
-    <!-- Rank -->
     <text x="832" y="226" text-anchor="end" class="mono" font-size="10" fill="#475569">08</text>
-
-    <!-- Language Name -->
     <text x="672" y="256" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Python</text>
-
-    <!-- Percentage & Size -->
     <text x="672" y="275" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">2.09%</text>
     <text x="832" y="275" text-anchor="end" class="mono" font-size="9.5" fill="#475569">131 KB</text>
-
-    <!-- 2px Progress Track & Animated Fill -->
     <rect x="672" y="287" width="160" height="2" rx="1" fill="#ffffff" fill-opacity="0.06"/>
     <g transform="translate(672, 287)">
       <rect class="bar-fill" style="animation-delay: 0.86s;" x="0" y="0" width="4.00" height="2" rx="1" fill="#34D399" fill-opacity="0.9"/>
     </g>
   </g>
 
+  <!-- Technical Domains Architecture Strip -->
+  <rect x="32" y="320" width="816" height="44" rx="9" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="48" y="339" class="mono" font-size="9" fill="#5EEAD4" letter-spacing="1.2">WEB &amp; UI</text>
+  <text x="48" y="354" class="mono" font-size="9.5" fill="#94A3B8">TypeScript · React 18 · HTML5 · CSS3</text>
+  <line x1="304" y1="328" x2="304" y2="356" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <text x="320" y="339" class="mono" font-size="9" fill="#5EEAD4" letter-spacing="1.2">BACKEND &amp; MOBILE</text>
+  <text x="320" y="354" class="mono" font-size="9.5" fill="#94A3B8">Java · Kotlin · Node.js · PostgreSQL</text>
+  <line x1="576" y1="328" x2="576" y2="356" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <text x="592" y="339" class="mono" font-size="9" fill="#5EEAD4" letter-spacing="1.2">AI / ML &amp; TOOLING</text>
+  <text x="592" y="354" class="mono" font-size="9.5" fill="#94A3B8">Python · Jupyter · DialoGPT · Groq LLM</text>
+
   <!-- Footer -->
-  <line x1="32" y1="320" x2="848" y2="320" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-  <text x="32" y="338" class="mono" font-size="9.5" fill="#475569">TOP 8 LANGUAGES BY SOURCE BYTE DISTRIBUTION (FORKS EXCLUDED)</text>
-  <text x="848" y="338" text-anchor="end" class="mono" font-size="9.5" fill="#475569">SHELL 0.09% · DOCKERFILE 0.03%</text>
+  <text x="32" y="382" class="mono" font-size="9" fill="#475569">BYTE-WEIGHTED SOURCE DISTRIBUTION (FORKS EXCLUDED)</text>
+  <text x="848" y="382" text-anchor="end" class="mono" font-size="9" fill="#475569">SHELL 0.09% · DOCKERFILE 0.03%</text>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-label="Project constellation orbital map for sirshivansh">
   <defs>
     <radialGradient id="spaceGlow" cx="50%" cy="55%" r="52%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.08"/>
       <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
     </radialGradient>
@@ -16,150 +16,115 @@
     }
     @keyframes corePulse {
       0%, 100% { opacity: 0.16; transform: scale(0.95); }
-      50% { opacity: 0.50; transform: scale(1.06); }
+      50% { opacity: 0.52; transform: scale(1.06); }
     }
     @keyframes dotBreath {
       0%, 100% { opacity: 0.45; }
       50% { opacity: 1; }
     }
-    .float-node {
-      animation: floatNode 6s ease-in-out infinite;
-    }
-    .core-pulse {
-      transform-origin: 440px 264px;
-      animation: corePulse 4s ease-in-out infinite;
-    }
-    .node-dot {
-      animation: dotBreath 4s ease-in-out infinite;
-    }
+    .float-node { animation: floatNode 6s ease-in-out infinite; }
+    .core-pulse { transform-origin: 440px 264px; animation: corePulse 4s ease-in-out infinite; }
+    .node-dot { animation: dotBreath 4s ease-in-out infinite; }
   </style>
 
   <!-- Outer Canvas -->
-  <rect x="0.5" y="0.5" width="879" height="479" rx="14" fill="#090A0F" stroke="#ffffff" stroke-opacity="0.06"/>
+  <rect x="0.5" y="0.5" width="879" height="479" rx="14" fill="#090A0F" stroke="#2DD4BF" stroke-opacity="0.22"/>
   <rect x="1" y="1" width="878" height="478" rx="13.5" fill="url(#spaceGlow)"/>
 
   <!-- Header -->
   <circle cx="36" cy="34" r="2.5" fill="#38BDF8"/>
-  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#64748B" letter-spacing="2.4">A UNIVERSE OF WORK</text>
-  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#475569" letter-spacing="1.2">PINNED REPOSITORIES · ORBITAL TOPOLOGY</text>
+  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#5EEAD4" letter-spacing="2.4">A UNIVERSE OF WORK</text>
+  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">PINNED REPOSITORIES · ORBITAL TOPOLOGY</text>
   <line x1="32" y1="54" x2="848" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
 
-  <!-- Subtle Cardinal Axes -->
+  <!-- Axes & 3 Ultra-thin Concentric Rings -->
   <line x1="220" y1="264" x2="660" y2="264" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
   <line x1="440" y1="66" x2="440" y2="462" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
-
-  <!-- 3 Ultra-thin Concentric Rings -->
   <circle cx="440" cy="264" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
   <circle cx="440" cy="264" r="138" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
   <circle cx="440" cy="264" r="200" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
-
-  <!-- Subtle Inner Ring Markers -->
-  <circle cx="440" cy="188" r="1.5" fill="#ffffff" fill-opacity="0.16"/>
-  <circle cx="440" cy="340" r="1.5" fill="#ffffff" fill-opacity="0.16"/>
+  <circle cx="440" cy="188" r="1.5" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="440" cy="340" r="1.5" fill="#ffffff" fill-opacity="0.18"/>
 
   <!-- Tethers & Orbital Anchors -->
-  <line class="tether" x1="440" y1="264" x2="270" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="270" y1="158" x2="236" y2="158" stroke="#34D399" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="270" cy="158" r="4.5" fill="#090A0F" stroke="#34D399" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="270" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="270" y1="158" x2="236" y2="158" stroke="#34D399" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="270" cy="158" r="4.5" fill="#090A0F" stroke="#34D399" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: 0.0s;" cx="270" cy="158" r="2" fill="#34D399"/>
-  <line class="tether" x1="440" y1="264" x2="302" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="302" y1="264" x2="236" y2="264" stroke="#FACC15" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="302" cy="264" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="302" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="302" y1="264" x2="236" y2="264" stroke="#FACC15" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="302" cy="264" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: -1.2s;" cx="302" cy="264" r="2" fill="#FACC15"/>
-  <line class="tether" x1="440" y1="264" x2="270" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="270" y1="370" x2="236" y2="370" stroke="#FACC15" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="270" cy="370" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="270" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="270" y1="370" x2="236" y2="370" stroke="#FACC15" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="270" cy="370" r="4.5" fill="#090A0F" stroke="#FACC15" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: -2.4s;" cx="270" cy="370" r="2" fill="#FACC15"/>
-  <line class="tether" x1="440" y1="264" x2="610" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="610" y1="158" x2="644" y2="158" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="610" cy="158" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="610" y2="158" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="610" y1="158" x2="644" y2="158" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="610" cy="158" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: -0.8s;" cx="610" cy="158" r="2" fill="#38BDF8"/>
-  <line class="tether" x1="440" y1="264" x2="578" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="578" y1="264" x2="644" y2="264" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="578" cy="264" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="578" y2="264" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="578" y1="264" x2="644" y2="264" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="578" cy="264" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: -2.0s;" cx="578" cy="264" r="2" fill="#38BDF8"/>
-  <line class="tether" x1="440" y1="264" x2="610" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
-  <line class="tether-solid" x1="610" y1="370" x2="644" y2="370" stroke="#38BDF8" stroke-opacity="0.30" stroke-width="1"/>
-  <circle cx="610" cy="370" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.2"/>
+  <line x1="440" y1="264" x2="610" y2="370" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="610" y1="370" x2="644" y2="370" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="610" cy="370" r="4.5" fill="#090A0F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.2"/>
   <circle class="node-dot" style="animation-delay: -3.2s;" cx="610" cy="370" r="2" fill="#38BDF8"/>
 
   <!-- Center Node -->
   <circle class="core-pulse" cx="440" cy="264" r="48" fill="none" stroke="#2DD4BF" stroke-width="1"/>
-  <circle cx="440" cy="264" r="40" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  <circle cx="440" cy="264" r="40" fill="#0F1218" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1"/>
   <circle cx="440" cy="250" r="2.2" fill="#34D399"/>
   <text x="440" y="267" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#F8FAFC">@sirshivansh</text>
-  <text x="440" y="281" text-anchor="middle" class="mono" font-size="8" fill="#64748B" letter-spacing="1.4">CORE</text>
+  <text x="440" y="281" text-anchor="middle" class="mono" font-size="8" fill="#5EEAD4" letter-spacing="1.4">CORE</text>
 
   <!-- Orbiting Project Cards -->
   <g class="float-node" style="animation-delay: 0.0s;">
-    <rect x="40" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="40" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="54" y="149" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">dialogpt-chatbot</text>
-    <!-- Stars Badge -->
     <text x="222" y="149" text-anchor="end" class="mono" font-size="10.5" fill="#CBD5E1">★ 2</text>
-    <!-- Subtitle -->
-    <text x="54" y="165" class="sans" font-size="10" fill="#64748B">Local DialoGPT + Gradio UI</text>
-    <!-- Language Badge -->
+    <text x="54" y="165" class="sans" font-size="10" fill="#64748B">Local DialoGPT-small + Gradio UI</text>
     <circle cx="58" cy="178" r="3" fill="#34D399"/>
     <text x="66" y="181" class="mono" font-size="9.5" fill="#94A3B8">Python</text>
   </g>
   <g class="float-node" style="animation-delay: -1.2s;">
-    <rect x="40" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="40" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="54" y="255" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">brain-byte</text>
-    <!-- Stars Badge -->
     <text x="222" y="255" text-anchor="end" class="mono" font-size="10.5" fill="#CBD5E1">★ 1</text>
-    <!-- Subtitle -->
     <text x="54" y="271" class="sans" font-size="10" fill="#64748B">AI SOC log narration engine</text>
-    <!-- Language Badge -->
     <circle cx="58" cy="284" r="3" fill="#FACC15"/>
     <text x="66" y="287" class="mono" font-size="9.5" fill="#94A3B8">JavaScript</text>
   </g>
   <g class="float-node" style="animation-delay: -2.4s;">
-    <rect x="40" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="40" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="54" y="361" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">crowdsense-ai</text>
-    <!-- Stars Badge -->
     <text x="222" y="361" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <!-- Subtitle -->
     <text x="54" y="377" class="sans" font-size="10" fill="#64748B">Live crowd heatmap &amp; routing</text>
-    <!-- Language Badge -->
     <circle cx="58" cy="390" r="3" fill="#FACC15"/>
     <text x="66" y="393" class="mono" font-size="9.5" fill="#94A3B8">JavaScript</text>
   </g>
   <g class="float-node" style="animation-delay: -0.8s;">
-    <rect x="644" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="644" y="126" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="658" y="149" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">vote-route</text>
-    <!-- Stars Badge -->
     <text x="826" y="149" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <!-- Subtitle -->
-    <text x="658" y="165" class="sans" font-size="10" fill="#64748B">AI civic election roadmap</text>
-    <!-- Language Badge -->
+    <text x="658" y="165" class="sans" font-size="10" fill="#64748B">AI civic ECI election roadmap</text>
     <circle cx="662" cy="178" r="3" fill="#38BDF8"/>
     <text x="670" y="181" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
   </g>
   <g class="float-node" style="animation-delay: -2.0s;">
-    <rect x="644" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="644" y="232" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="658" y="255" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">pomodoro-focus</text>
-    <!-- Stars Badge -->
     <text x="826" y="255" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <!-- Subtitle -->
-    <text x="658" y="271" class="sans" font-size="10" fill="#64748B">Cloud-synced focus suite</text>
-    <!-- Language Badge -->
+    <text x="658" y="271" class="sans" font-size="10" fill="#64748B">React 18 + Neon PG + Spline 3D</text>
     <circle cx="662" cy="284" r="3" fill="#38BDF8"/>
     <text x="670" y="287" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
   </g>
   <g class="float-node" style="animation-delay: -3.2s;">
-    <rect x="644" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-    <!-- Repo Name -->
+    <rect x="644" y="338" width="196" height="64" rx="10" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.07"/>
     <text x="658" y="361" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">ExamAce</text>
-    <!-- Stars Badge -->
     <text x="826" y="361" text-anchor="end" class="mono" font-size="10.5" fill="#475569">★ 0</text>
-    <!-- Subtitle -->
-    <text x="658" y="377" class="sans" font-size="10" fill="#64748B">Structured exam prep workspace</text>
-    <!-- Language Badge -->
+    <text x="658" y="377" class="sans" font-size="10" fill="#64748B">TypeScript exam prep workspace</text>
     <circle cx="662" cy="390" r="3" fill="#38BDF8"/>
     <text x="670" y="393" class="mono" font-size="9.5" fill="#94A3B8">TypeScript</text>
   </g>
@@ -167,5 +132,5 @@
   <!-- Footer -->
   <line x1="32" y1="444" x2="848" y2="444" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
   <text x="32" y="463" class="mono" font-size="9.5" fill="#475569">CONSTELLATION: 6 PINNED SYSTEMS · 3 CONCENTRIC ORBITS</text>
-  <text x="848" y="463" text-anchor="end" class="mono" font-size="9.5" fill="#475569">12 TOTAL STARS ACROSS 27 REPOSITORIES</text>
+  <text x="848" y="463" text-anchor="end" class="mono" font-size="9.5" fill="#475569">11 OWNED STARS (12 TOTAL) · 27 REPOS</text>
 </svg>

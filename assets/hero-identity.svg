@@ -1,163 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="264" viewBox="0 0 880 264" role="img" aria-label="GitHub profile header for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="272" viewBox="0 0 880 272" role="img" aria-label="GitHub profile header for sirshivansh">
   <defs>
-    <radialGradient id="heroGlow" cx="15%" cy="20%" r="65%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.06"/>
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072A27"/>
+      <stop offset="45%" stop-color="#081C21"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="14%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#0F766E" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accentStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="pillSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.14"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.14"/>
-    </linearGradient>
+    <radialGradient id="rightOrb" cx="88%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="avatarClip">
+      <circle cx="98" cy="112" r="50"/>
+    </clipPath>
   </defs>
 
   <style>
     .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
     @keyframes breathPulse {
-      0%, 100% { opacity: 0.35; transform: scale(0.96); }
-      50% { opacity: 0.90; transform: scale(1.04); }
+      0%, 100% { opacity: 0.25; transform: scale(0.97); }
+      50% { opacity: 0.72; transform: scale(1.04); }
     }
-    @keyframes statusGlow {
-      0%, 100% { opacity: 0.45; }
+    @keyframes dotGlow {
+      0%, 100% { opacity: 0.55; }
       50% { opacity: 1; }
     }
-    @keyframes drawFrame {
-      from { stroke-dashoffset: 340; opacity: 0.2; }
-      to { stroke-dashoffset: 0; opacity: 1; }
-    }
-    @keyframes fadeSlide {
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .pulse-ring {
-      transform-origin: 130px 122px;
+      transform-origin: 98px 112px;
       animation: breathPulse 4s ease-in-out infinite;
     }
-    .status-dot {
-      animation: statusGlow 4s ease-in-out infinite;
+    .star-pulse {
+      transform-origin: 766px 104px;
+      animation: breathPulse 5s ease-in-out infinite;
     }
-    .draw-hex {
-      stroke-dasharray: 340;
-      animation: drawFrame 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .live-dot {
+      animation: dotGlow 3.5s ease-in-out infinite;
     }
-    .reveal-1 { animation: fadeSlide 0.7s ease-out 0.05s both; }
-    .reveal-2 { animation: fadeSlide 0.7s ease-out 0.15s both; }
-    .reveal-3 { animation: fadeSlide 0.7s ease-out 0.25s both; }
+    .r1 { animation: fadeUp 0.65s ease-out 0.05s both; }
+    .r2 { animation: fadeUp 0.65s ease-out 0.14s both; }
+    .r3 { animation: fadeUp 0.65s ease-out 0.22s both; }
   </style>
 
-  <!-- Outer Obsidian Canvas -->
-  <rect x="0.5" y="0.5" width="879" height="263" rx="14" fill="#090A0F" stroke="#ffffff" stroke-opacity="0.06"/>
-  <rect x="1" y="1" width="878" height="262" rx="13.5" fill="url(#heroGlow)"/>
+  <!-- Outer Obsidian-Emerald Frame -->
+  <rect x="0.5" y="0.5" width="879" height="271" rx="14" fill="url(#bgGrad)" stroke="#2DD4BF" stroke-opacity="0.28"/>
+  <rect x="1" y="1" width="878" height="270" rx="13.5" fill="url(#topGlow)"/>
+  <rect x="1" y="1" width="878" height="270" rx="13.5" fill="url(#rightOrb)"/>
 
-  <!-- Precision Corner Marks -->
-  <path d="M16 24 L16 16 L24 16" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-  <path d="M856 16 L864 16 L864 24" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-  <path d="M16 240 L16 248 L24 248" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-  <path d="M856 248 L864 248 L864 240" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- Inner Glass Hairline Panel -->
+  <rect x="14" y="14" width="852" height="244" rx="11" fill="#090A0F" fill-opacity="0.34" stroke="#ffffff" stroke-opacity="0.07"/>
 
-  <!-- Left Monogram Portrait Card -->
-  <rect x="32" y="32" width="196" height="200" rx="12" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-  <g>
-    <circle cx="54" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="54" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="54" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="54" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="54" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="92" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="92" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="92" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="92" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="92" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="130" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="130" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="130" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="130" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="130" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="168" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="168" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="168" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="168" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="168" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="206" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="206" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="206" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="206" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="206" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+  <!-- Subtle Orbital Arc Behind Wordmark -->
+  <path d="M168 58 Q330 22 490 64" fill="none" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="826" cy="96" r="2.2" fill="#5EEAD4" fill-opacity="0.55"/>
+
+  <!-- Right Star Telemetry Rings -->
+  <circle class="star-pulse" cx="766" cy="104" r="56" fill="none" stroke="#2DD4BF" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="766" cy="104" r="42" fill="#090A0F" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <text x="766" y="108" text-anchor="middle" class="sans" font-size="30" font-weight="700" fill="#5EEAD4">11</text>
+  <text x="766" y="125" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="#CBD5E1" letter-spacing="1.6">OWNED STARS</text>
+  <text x="766" y="158" text-anchor="middle" class="mono" font-size="8.5" fill="#64748B">12 TOTAL PUBLIC</text>
+
+  <!-- Left Avatar Portrait + Pulse Ring -->
+  <circle class="pulse-ring" cx="98" cy="112" r="59" fill="none" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="98" cy="112" r="52" fill="#090A0F" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="1.5"/>
+  <image href="data:image/jpeg;base64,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" x="48" y="62" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+
+  <!-- Avatar Status Tag -->
+  <rect x="48" y="174" width="100" height="20" rx="10" fill="#0A171B" stroke="#ffffff" stroke-opacity="0.08"/>
+  <circle class="live-dot" cx="61" cy="184" r="2.6" fill="#34D399"/>
+  <text x="69" y="187.5" class="mono" font-size="8.5" fill="#94A3B8" letter-spacing="0.8">SM // 0x534D</text>
+
+  <!-- Identity Copy -->
+  <g class="r1">
+    <text x="186" y="54" class="mono" font-size="11.5" font-weight="600" fill="#5EEAD4" letter-spacing="0.6">@sirshivansh</text>
+    <text x="292" y="54" class="mono" font-size="10" fill="#64748B">· ASPIRING SDE · FULL-STACK &amp; AI SYSTEMS</text>
+    <text x="186" y="92" class="sans" font-size="31" font-weight="700" fill="#F8FAFC" letter-spacing="-0.3">Shivansh Mishra</text>
   </g>
 
-  <!-- Ambient Breath Ring -->
-  <circle class="pulse-ring" cx="130" cy="122" r="54" fill="none" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1"/>
-  <circle cx="130" cy="122" r="44" fill="#090A0F" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+  <g class="r2">
+    <text x="186" y="118" class="sans" font-size="12.5" fill="#CBD5E1">Aspiring SDE | Java &amp; Web Dev Enthusiast | Learning Full Stack &amp; DSA</text>
+    <path d="M191 130 L192.5 134 L196.5 135.5 L192.5 137 L191 141 L189.5 137 L185.5 135.5 L189.5 134 Z" fill="#2DD4BF"/>
+    <text x="203" y="139" class="sans" font-size="12.5" fill="#94A3B8">Always curious, always coding</text>
+    <text x="404" y="139" class="mono" font-size="11" fill="#64748B">· Mumbai, Maharashtra</text>
 
-  <!-- Geometric / ASCII-inspired Monogram -->
-  <polygon class="draw-hex" points="130,74 172,98 172,146 130,170 88,146 88,98" fill="none" stroke="url(#accentStroke)" stroke-width="1.25"/>
-  <!-- ASCII Brackets & Core Glyph -->
-  <text x="130" y="128" text-anchor="middle" class="mono" font-size="22" font-weight="600" fill="#F8FAFC" letter-spacing="2">SM</text>
-  <text x="97" y="126" text-anchor="middle" class="mono" font-size="13" fill="#2DD4BF" fill-opacity="0.75">&lt;</text>
-  <text x="163" y="126" text-anchor="middle" class="mono" font-size="13" fill="#2DD4BF" fill-opacity="0.75">&gt;</text>
-  <line x1="112" y1="142" x2="148" y2="142" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="130" y="153" text-anchor="middle" class="mono" font-size="8" fill="#64748B" letter-spacing="1.6">// DEV</text>
-
-  <!-- Monogram Footer Telemetry -->
-  <line x1="48" y1="198" x2="212" y2="198" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-  <circle class="status-dot" cx="56" cy="215" r="3" fill="#34D399"/>
-  <text x="66" y="218" class="mono" font-size="9.5" fill="#64748B" letter-spacing="1.2">ACTIVE // 0x534D</text>
-
-  <!-- Right Identity Section -->
-  <g class="reveal-1">
-    <text x="256" y="52" class="mono" font-size="10" fill="#64748B" letter-spacing="2.4">GITHUB PROFILE · @SIRSHIVANSH</text>
-    <text x="256" y="91" class="sans" font-size="31" font-weight="700" fill="#F8FAFC" letter-spacing="1.8">SIRSHIVANSH</text>
-    <text x="848" y="88" text-anchor="end" class="mono" font-size="12" fill="#64748B">Shivansh Mishra</text>
-    <line x1="256" y1="108" x2="848" y2="108" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    <!-- Top Language Pills -->
+    <rect x="186" y="170" width="118" height="24" rx="12" fill="#0A191C" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
+    <text x="245.0" y="185.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">TypeScript <tspan fill="#5EEAD4">36%</tspan></text><rect x="312" y="170" width="92" height="24" rx="12" fill="#0A191C" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
+    <text x="358.0" y="185.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">HTML <tspan fill="#5EEAD4">19%</tspan></text><rect x="412" y="170" width="92" height="24" rx="12" fill="#0A191C" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
+    <text x="458.0" y="185.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Kotlin <tspan fill="#5EEAD4">16%</tspan></text><rect x="512" y="170" width="97" height="24" rx="12" fill="#0A191C" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1"/>
+    <text x="560.5" y="185.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Jupyter <tspan fill="#5EEAD4">11%</tspan></text>
   </g>
 
-  <g class="reveal-2">
-    <text x="256" y="133" class="sans" font-size="13.5" fill="#CBD5E1">Aspiring SDE | Java &amp; Web Dev Enthusiast | Learning Full Stack &amp; DSA</text>
-    <path d="M261 143 L262.6 147.4 L267 149 L262.6 150.6 L261 155 L259.4 150.6 L255 149 L259.4 147.4 Z" fill="#2DD4BF" fill-opacity="0.85"/>
-    <text x="274" y="153.5" class="sans" font-size="13.5" fill="#94A3B8">Always curious, always coding</text>
-
-    <!-- Location -->
-    <g transform="translate(256, 170)">
-      <path d="M6 1.5C3.9 1.5 2.2 3.2 2.2 5.3C2.2 8.1 6 12.2 6 12.2C6 12.2 9.8 8.1 9.8 5.3C9.8 3.2 8.1 1.5 6 1.5ZM6 6.7C5.2 6.7 4.6 6.1 4.6 5.3C4.6 4.5 5.2 3.9 6 3.9C6.8 3.9 7.4 4.5 7.4 5.3C7.4 6.1 6.8 6.7 6 6.7Z" fill="#64748B"/>
-      <text x="17" y="10.5" class="mono" font-size="11.5" fill="#64748B">Mumbai, Maharashtra</text>
-    </g>
-  </g>
-
-  <!-- Minimal Inline Stat Pill Bar -->
-  <g class="reveal-3">
-    <rect x="256" y="198" width="592" height="34" rx="8" fill="#0F1218" stroke="url(#pillSheen)" stroke-width="1"/>
-
-    <!-- Stat 1: Repos -->
-    <text x="330" y="219" text-anchor="middle" class="mono" font-size="12">
-      <tspan fill="#F8FAFC" font-weight="600">27</tspan>
-      <tspan fill="#64748B"> repos</tspan>
-    </text>
-    <line x1="404" y1="206" x2="404" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-
-    <!-- Stat 2: Stars -->
-    <text x="478" y="219" text-anchor="middle" class="mono" font-size="12">
-      <tspan fill="#F8FAFC" font-weight="600">12</tspan>
-      <tspan fill="#64748B"> stars</tspan>
-    </text>
-    <line x1="552" y1="206" x2="552" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-
-    <!-- Stat 3: Contributions -->
-    <text x="626" y="219" text-anchor="middle" class="mono" font-size="12">
-      <tspan fill="#34D399" font-weight="600">377</tspan>
-      <tspan fill="#64748B"> contributions</tspan>
-    </text>
-    <line x1="700" y1="206" x2="700" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-
-    <!-- Stat 4: Followers -->
-    <text x="774" y="219" text-anchor="middle" class="mono" font-size="12">
-      <tspan fill="#F8FAFC" font-weight="600">21</tspan>
-      <tspan fill="#64748B"> followers</tspan>
-    </text>
+  <!-- Bottom Telemetry Strip -->
+  <g class="r3">
+    <rect x="32" y="210" width="816" height="32" rx="8" fill="#090A0F" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="114" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">26</tspan><tspan fill="#64748B"> owned repos</tspan></text>
+    <line x1="196" y1="218" x2="196" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
+    <text x="278" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">27</tspan><tspan fill="#64748B"> public</tspan></text>
+    <line x1="360" y1="218" x2="360" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
+    <text x="446" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#5EEAD4" font-weight="600">377</tspan><tspan fill="#64748B"> contributions</tspan></text>
+    <line x1="532" y1="218" x2="532" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
+    <text x="614" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">58</tspan><tspan fill="#64748B"> active days</tspan></text>
+    <line x1="696" y1="218" x2="696" y2="234" stroke="#ffffff" stroke-opacity="0.06"/>
+    <text x="772" y="230" text-anchor="middle" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">21</tspan><tspan fill="#64748B"> followers</tspan></text>
   </g>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="268" viewBox="0 0 880 268" role="img" aria-label="52-week contribution energy field for sirshivansh">
   <defs>
     <radialGradient id="energyGlow" cx="78%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -24,13 +24,13 @@
   </style>
 
   <!-- Outer Card -->
-  <rect x="0.5" y="0.5" width="879" height="267" rx="14" fill="#090A0F" stroke="#ffffff" stroke-opacity="0.06"/>
+  <rect x="0.5" y="0.5" width="879" height="267" rx="14" fill="#090A0F" stroke="#2DD4BF" stroke-opacity="0.22"/>
   <rect x="1" y="1" width="878" height="266" rx="13.5" fill="url(#energyGlow)"/>
 
   <!-- Header -->
   <circle cx="36" cy="34" r="2.5" fill="#34D399"/>
-  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#64748B" letter-spacing="2.4">MOMENTUM &amp; CONTRIBUTION TRAIL</text>
-  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#475569" letter-spacing="1.2">52-WEEK TRAIL · DEC 2025 – DEC 2026</text>
+  <text x="48" y="38" class="mono" font-size="11" font-weight="600" fill="#5EEAD4" letter-spacing="2.4">MOMENTUM &amp; CONTRIBUTION TRAIL</text>
+  <text x="848" y="38" text-anchor="end" class="mono" font-size="10" fill="#64748B" letter-spacing="1.2">52-WEEK TRAIL · DEC 2025 – DEC 2026</text>
   <line x1="32" y1="54" x2="848" y2="54" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
 
   <!-- Month Axis -->
@@ -47,26 +47,16 @@
   </g>
 
   <!-- Footer Metrics & Legend -->
-  <rect x="32" y="210" width="560" height="34" rx="8" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="50" y="231" class="mono" font-size="11.5">
-    <tspan fill="#34D399" font-weight="600">377</tspan>
-    <tspan fill="#64748B"> contributions</tspan>
-  </text>
-  <line x1="184" y1="218" x2="184" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="200" y="231" class="mono" font-size="11.5">
-    <tspan fill="#F8FAFC" font-weight="600">58</tspan>
-    <tspan fill="#64748B"> active days</tspan>
-  </text>
-  <line x1="316" y1="218" x2="316" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="332" y="231" class="mono" font-size="11.5">
-    <tspan fill="#F8FAFC" font-weight="600">1d</tspan>
-    <tspan fill="#64748B"> current streak</tspan>
-  </text>
-  <line x1="464" y1="218" x2="464" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
-  <text x="480" y="231" class="mono" font-size="11.5">
-    <tspan fill="#F8FAFC" font-weight="600">6d</tspan>
-    <tspan fill="#64748B"> peak streak</tspan>
-  </text>
+  <rect x="32" y="210" width="600" height="34" rx="8" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="48" y="231" class="mono" font-size="11"><tspan fill="#34D399" font-weight="600">377</tspan><tspan fill="#64748B"> contribs</tspan></text>
+  <line x1="158" y1="218" x2="158" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="174" y="231" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">58</tspan><tspan fill="#64748B"> active days</tspan></text>
+  <line x1="290" y1="218" x2="290" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="306" y="231" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">1d</tspan><tspan fill="#64748B"> streak</tspan></text>
+  <line x1="396" y1="218" x2="396" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="412" y="231" class="mono" font-size="11"><tspan fill="#F8FAFC" font-weight="600">6d</tspan><tspan fill="#64748B"> peak</tspan></text>
+  <line x1="496" y1="218" x2="496" y2="236" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="512" y="231" class="mono" font-size="11"><tspan fill="#5EEAD4" font-weight="600">33</tspan><tspan fill="#64748B"> busiest day</tspan></text>
 
   <!-- Intensity Legend -->
   <text x="722" y="230" text-anchor="end" class="mono" font-size="9.5" fill="#475569">LESS</text>
