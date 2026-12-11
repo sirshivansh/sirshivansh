@@ -1036,6 +1036,14 @@ def build_energy_field(ctx):
 # 6. README.md
 # ---------------------------------------------------------------------------
 def build_readme(ctx):
+    fallback_desc = {
+        "ExamAce": "Full-stack AI exam preparation monorepo (React, Vite, Express, Drizzle ORM, Tesseract OCR, Anthropic & Gemini SDKs).",
+        "payrecover-ai": "AI-assisted failed-payment recovery monorepo built with Fastify, React, PostgreSQL 16, Redis 7, Kysely, Vitest, and Docker.",
+        "smart_library_system": "Java 11 MVC/DAO library management system backed by MySQL, JDBC, and JUnit 4 tests.",
+        "TwogetherApp": "Offline-first native Android application built with Kotlin, Jetpack Compose Material 3, and Cloud Firestore.",
+    }
+
+    pinned_names = {repo["name"] for repo in ctx["pinned"]}
     pinned_rows = []
     for repo in ctx["pinned"]:
         rname = repo["name"]
@@ -1046,9 +1054,33 @@ def build_readme(ctx):
         if not lang_edges and repo.get("primaryLanguage"):
             lang_edges = [repo["primaryLanguage"]["name"]]
         stack_str = " · ".join(f"`{l}`" for l in lang_edges) if lang_edges else "`Code`"
-        desc = (repo.get("description") or "Public repository.").replace("\n", " ").replace("|", "\\|").strip()
+        raw_desc = repo.get("description") or fallback_desc.get(rname, "Public repository.")
+        desc = raw_desc.replace("\n", " ").replace("|", "\\|").strip()
         pinned_rows.append(f"| [`{rname}`]({rurl}) | {stack_str} | {desc} | `★ {stars}` `⑂ {forks}` |")
     pinned_table = "\n".join(pinned_rows)
+
+    # Highlight additional strong engineering repos not already in pinned 6
+    extra_candidates = ["payrecover-ai", "smart_library_system", "TwogetherApp", "AuraHealth-AI"]
+    owned_by_name = {r["name"]: r for r in ctx["owned_repos"]}
+    extra_rows = []
+    for cname in extra_candidates:
+        if cname in pinned_names or cname not in owned_by_name:
+            continue
+        repo = owned_by_name[cname]
+        lang_edges = [e["node"]["name"] for e in (repo.get("languages") or {}).get("edges", [])[:3]]
+        stack_str = " · ".join(f"`{l}`" for l in lang_edges) if lang_edges else "`Code`"
+        raw_desc = repo.get("description") or fallback_desc.get(cname, "Public repository.")
+        desc = raw_desc.replace("\n", " ").replace("|", "\\|").strip()
+        extra_rows.append(f"| [`{cname}`]({repo['url']}) | {stack_str} | {desc} |")
+    extra_section = ""
+    if extra_rows:
+        extra_section = (
+            "\n### Additional Systems & Domain Builds\n\n"
+            "| Repository | Core Stack | Engineering Focus |\n"
+            "| :--- | :--- | :--- |\n"
+            + "\n".join(extra_rows)
+            + "\n"
+        )
 
     peak_dt = datetime.strptime(ctx["peak_day"]["date"], "%Y-%m-%d").strftime("%b %d, %Y")
 
@@ -1057,11 +1089,12 @@ def build_readme(ctx):
 </p>
 
 <p align="center">
-  <a href="#01--identity"><code>01 Identity</code></a> &nbsp;·&nbsp;
-  <a href="#02--technology-spectrum"><code>02 Tech Spectrum</code></a> &nbsp;·&nbsp;
-  <a href="#03--pinned-systems"><code>03 Pinned Systems</code></a> &nbsp;·&nbsp;
-  <a href="#04--the-city-i-built-this-year"><code>04 3D City</code></a> &nbsp;·&nbsp;
-  <a href="#05--momentum--contribution-trail"><code>05 Momentum</code></a> &nbsp;·&nbsp;
+  <a href="#about-me"><code>About</code></a> &nbsp;·&nbsp;
+  <a href="#technical-skills"><code>Skills</code></a> &nbsp;·&nbsp;
+  <a href="#featured-projects"><code>Projects</code></a> &nbsp;·&nbsp;
+  <a href="#cloud--aws-engineering"><code>AWS &amp; Cloud</code></a> &nbsp;·&nbsp;
+  <a href="#training-hackathons--certifications"><code>Training &amp; Hackathons</code></a> &nbsp;·&nbsp;
+  <a href="#04--the-city-i-built-this-year"><code>3D City</code></a> &nbsp;·&nbsp;
   <a href="#connect"><code>Connect</code></a>
 </p>
 
@@ -1073,33 +1106,81 @@ def build_readme(ctx):
 
 <p align="center"><sub>✦</sub></p>
 
-<a id="02--technology-spectrum"></a>
+<a id="about-me"></a>
+
+## About Me
+
+I am a final-year **Computer Engineering** student at the **University of Mumbai** (`{ctx['location']}`), building software across **Java backends, SQL/NoSQL data layers, React &amp; TypeScript full-stack applications, and AI-assisted systems**.
+
+- **Target Roles:** Software Development Engineer (SDE) Internships · Java Developer · Full Stack Developer · AWS Cloud Engineer / Cloud Support
+- **Core Engineering Base:** Object-Oriented Design in **Java**, relational schema design in **SQL (MySQL / PostgreSQL)**, and full-stack web applications with **React, Node.js, Express/Fastify, and TypeScript**.
+- **Cloud &amp; Systems Focus:** Learning **AWS Cloud Computing** through **Capgemini training**, applying containerization (`Docker`), CI/CD (`GitHub Actions`), and cloud-native services across multi-service projects.
+- **Builder Mindset:** Regular participant in hackathons and technical build sprints, turning real-world civic, productivity, healthcare, and security telemetry problems into working end-to-end prototypes.
+
+<p align="center"><sub>✦</sub></p>
+
+<a id="technical-skills"></a>
+
+## Technical Skills
 
 <p align="center">
   <img src="./assets/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" />
 </p>
 
+| Category | Verified Technologies &amp; Practices |
+| :--- | :--- |
+| **Languages** | `Java` · `TypeScript` · `JavaScript` · `SQL` · `Python` · `Kotlin` · `HTML5` · `CSS3` |
+| **Frontend** | `React` · `Next.js` · `Vite` · `Tailwind CSS` · `Radix UI` · `Chart.js` · `Jetpack Compose` |
+| **Backend &amp; Architecture** | `Node.js` · `Express` · `Fastify` · `REST APIs` · `JDBC` · `Flask` · `MVC &amp; DAO Patterns` · `OOP` |
+| **Databases &amp; Caching** | `MySQL` · `PostgreSQL (Neon)` · `MongoDB` · `Redis` · `Cloud Firestore` · `SQLite` · `Drizzle ORM` · `Kysely` |
+| **Cloud &amp; DevOps** | `AWS (Capgemini Training)` · `Docker` · `Docker Compose` · `GitHub Actions` · `Firebase / Cloud Build` · `Linux` · `Git` |
+| **AI / ML &amp; Testing** | `Groq Llama 3.1` · `DialoGPT / Hugging Face` · `Anthropic &amp; Gemini SDKs` · `spaCy` · `Vitest` · `JUnit` |
+
 <p align="center"><sub>✦</sub></p>
 
-<a id="03--pinned-systems"></a>
+<a id="featured-projects"></a>
+
+## Featured Projects
 
 <p align="center">
   <img src="./assets/project-constellation.svg" width="100%" alt="A Universe of Work — Live Pinned Repository Topology" />
 </p>
 
-<details>
-<summary><strong>Explore Pinned Repository Architecture &amp; Direct Links</strong></summary>
-<br />
-
-| Repository | Stack | Architecture &amp; Description | Metrics |
+| Repository | Stack | Overview &amp; Technical Scope | Metrics |
 | :--- | :--- | :--- | :---: |
 {pinned_table}
+{extra_section}
+<p align="center"><sub>✦</sub></p>
 
-</details>
+<a id="cloud--aws-engineering"></a>
+
+## Cloud &amp; AWS Engineering
+
+I am building a structured cloud foundation through **Capgemini AWS Cloud Computing training**, paired with hands-on containerization and cloud-native deployments in my repositories.
+
+| Focus Area | Training Scope (Capgemini AWS) vs. Verified Hands-On Practice |
+| :--- | :--- |
+| **Identity &amp; Security (`IAM`)** | **Training:** Least-privilege roles, policies, groups, MFA, and service-to-service permissions. **Hands-On:** Role-based Firebase security rules (`firestore.rules`), JWT auth, and Helmet rate-limiting in Node.js services. |
+| **Compute &amp; Serverless (`EC2`, `Lambda`)** | **Training:** EC2 instance lifecycle, security groups, AMIs, auto-scaling concepts, and event-driven AWS Lambda workflows. **Hands-On:** Multi-stage `Dockerfile` builds, Linux Python environments, and serverless Cloud Functions (`crowdsense-ai-new`). |
+| **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | **Training:** S3 bucket policies/lifecycle, CloudFront edge caching/OAC, and managed relational databases with RDS. **Hands-On:** Managed PostgreSQL (`Neon` / Dockerized PG 16), Redis 7 caching, MySQL JDBC schemas, and Vercel/Render deployments. |
+| **Networking &amp; Ops (`VPC`, `CloudWatch`)** | **Training:** VPC subnets (public/private), route tables, NAT/IGW fundamentals, and CloudWatch logs/metrics/alarms. **Hands-On:** Multi-container Docker Compose networking, structured Pino logging, and automated GitHub Actions workflows. |
+
+<p align="center"><sub>✦</sub></p>
+
+<a id="training-hackathons--certifications"></a>
+
+## Training, Hackathons &amp; Certifications
+
+- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Structured training across core AWS services (`IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, `CloudWatch`) and cloud architecture fundamentals.
+- **DeepTech Java Training Program — Anudip Foundation**: Core Java, OOP, Data Structures &amp; Algorithms, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
+- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Hands-on Java problem-solving and OOP fundamentals ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
+- **Hackathons &amp; Technical Build Events**: Built end-to-end prototypes across civic tech, healthcare AI, security operations, sustainability, and crowd routing — including [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), [`vote-route`](https://github.com/sirshivansh/vote-route), [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`brain-byte`](https://github.com/sirshivansh/brain-byte), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
 
 <p align="center"><sub>✦</sub></p>
 
 <a id="04--the-city-i-built-this-year"></a>
+
+## Contribution Activity &amp; Momentum
 
 <p align="center">
   <img src="./assets/contribution-city.svg" width="100%" alt="Contribution City — Live 3D Isometric Contribution Skyline for @{ctx['login']}" />
@@ -1109,7 +1190,7 @@ def build_readme(ctx):
   <sub>Every isometric tower represents one calendar day across the trailing {len(ctx['weeks'])} weeks (<code>{ctx['total_contributions']}</code> contributions · <code>{ctx['active_days']}</code> active days · peak <code>{ctx['peak_day']['contributionCount']}</code> on {peak_dt}).</sub>
 </p>
 
-<p align="center"><sub>✦</sub></p>
+<br />
 
 <a id="05--momentum--contribution-trail"></a>
 
@@ -1127,6 +1208,8 @@ def build_readme(ctx):
   <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-Shivansh%20Mishra-0D9488?style=for-the-badge&amp;logo=linkedin&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="LinkedIn" /></a>
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-shivanshconnection-0D9488?style=for-the-badge&amp;logo=gmail&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Email" /></a>
+  &nbsp;
+  <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Live%20Site-0D9488?style=for-the-badge&amp;logo=vercel&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Portfolio" /></a>
   <br /><br />
   <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Latest Activity: {ctx['last_active_date']}</code></sub>
 </p>
