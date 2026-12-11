@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="264" viewBox="0 0 880 264" role="img" aria-label="GitHub profile header for sirshivansh">
+  <defs>
+    <radialGradient id="heroGlow" cx="15%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.06"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="pillSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
+    @keyframes breathPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50% { opacity: 0.90; transform: scale(1.04); }
+    }
+    @keyframes statusGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes drawFrame {
+      from { stroke-dashoffset: 340; opacity: 0.2; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      transform-origin: 130px 122px;
+      animation: breathPulse 4s ease-in-out infinite;
+    }
+    .status-dot {
+      animation: statusGlow 4s ease-in-out infinite;
+    }
+    .draw-hex {
+      stroke-dasharray: 340;
+      animation: drawFrame 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-1 { animation: fadeSlide 0.7s ease-out 0.05s both; }
+    .reveal-2 { animation: fadeSlide 0.7s ease-out 0.15s both; }
+    .reveal-3 { animation: fadeSlide 0.7s ease-out 0.25s both; }
+  </style>
+
+  <!-- Outer Obsidian Canvas -->
+  <rect x="0.5" y="0.5" width="879" height="263" rx="14" fill="#090A0F" stroke="#ffffff" stroke-opacity="0.06"/>
+  <rect x="1" y="1" width="878" height="262" rx="13.5" fill="url(#heroGlow)"/>
+
+  <!-- Precision Corner Marks -->
+  <path d="M16 24 L16 16 L24 16" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M856 16 L864 16 L864 24" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M16 240 L16 248 L24 248" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M856 248 L864 248 L864 240" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Left Monogram Portrait Card -->
+  <rect x="32" y="32" width="196" height="200" rx="12" fill="#0F1218" stroke="#ffffff" stroke-opacity="0.06"/>
+  <g>
+    <circle cx="54" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="54" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="54" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="54" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="54" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="92" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="92" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="92" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="92" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="92" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="130" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="130" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="130" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="130" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="130" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="168" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="168" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="168" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="168" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="168" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="206" cy="54" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="206" cy="88" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="206" cy="122" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="206" cy="156" r="1" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="206" cy="190" r="1" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+
+  <!-- Ambient Breath Ring -->
+  <circle class="pulse-ring" cx="130" cy="122" r="54" fill="none" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="130" cy="122" r="44" fill="#090A0F" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- Geometric / ASCII-inspired Monogram -->
+  <polygon class="draw-hex" points="130,74 172,98 172,146 130,170 88,146 88,98" fill="none" stroke="url(#accentStroke)" stroke-width="1.25"/>
+  <!-- ASCII Brackets & Core Glyph -->
+  <text x="130" y="128" text-anchor="middle" class="mono" font-size="22" font-weight="600" fill="#F8FAFC" letter-spacing="2">SM</text>
+  <text x="97" y="126" text-anchor="middle" class="mono" font-size="13" fill="#2DD4BF" fill-opacity="0.75">&lt;</text>
+  <text x="163" y="126" text-anchor="middle" class="mono" font-size="13" fill="#2DD4BF" fill-opacity="0.75">&gt;</text>
+  <line x1="112" y1="142" x2="148" y2="142" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="130" y="153" text-anchor="middle" class="mono" font-size="8" fill="#64748B" letter-spacing="1.6">// DEV</text>
+
+  <!-- Monogram Footer Telemetry -->
+  <line x1="48" y1="198" x2="212" y2="198" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <circle class="status-dot" cx="56" cy="215" r="3" fill="#34D399"/>
+  <text x="66" y="218" class="mono" font-size="9.5" fill="#64748B" letter-spacing="1.2">ACTIVE // 0x534D</text>
+
+  <!-- Right Identity Section -->
+  <g class="reveal-1">
+    <text x="256" y="52" class="mono" font-size="10" fill="#64748B" letter-spacing="2.4">GITHUB PROFILE · @SIRSHIVANSH</text>
+    <text x="256" y="91" class="sans" font-size="31" font-weight="700" fill="#F8FAFC" letter-spacing="1.8">SIRSHIVANSH</text>
+    <text x="848" y="88" text-anchor="end" class="mono" font-size="12" fill="#64748B">Shivansh Mishra</text>
+    <line x1="256" y1="108" x2="848" y2="108" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  </g>
+
+  <g class="reveal-2">
+    <text x="256" y="133" class="sans" font-size="13.5" fill="#CBD5E1">Aspiring SDE | Java &amp; Web Dev Enthusiast | Learning Full Stack &amp; DSA</text>
+    <path d="M261 143 L262.6 147.4 L267 149 L262.6 150.6 L261 155 L259.4 150.6 L255 149 L259.4 147.4 Z" fill="#2DD4BF" fill-opacity="0.85"/>
+    <text x="274" y="153.5" class="sans" font-size="13.5" fill="#94A3B8">Always curious, always coding</text>
+
+    <!-- Location -->
+    <g transform="translate(256, 170)">
+      <path d="M6 1.5C3.9 1.5 2.2 3.2 2.2 5.3C2.2 8.1 6 12.2 6 12.2C6 12.2 9.8 8.1 9.8 5.3C9.8 3.2 8.1 1.5 6 1.5ZM6 6.7C5.2 6.7 4.6 6.1 4.6 5.3C4.6 4.5 5.2 3.9 6 3.9C6.8 3.9 7.4 4.5 7.4 5.3C7.4 6.1 6.8 6.7 6 6.7Z" fill="#64748B"/>
+      <text x="17" y="10.5" class="mono" font-size="11.5" fill="#64748B">Mumbai, Maharashtra</text>
+    </g>
+  </g>
+
+  <!-- Minimal Inline Stat Pill Bar -->
+  <g class="reveal-3">
+    <rect x="256" y="198" width="592" height="34" rx="8" fill="#0F1218" stroke="url(#pillSheen)" stroke-width="1"/>
+
+    <!-- Stat 1: Repos -->
+    <text x="330" y="219" text-anchor="middle" class="mono" font-size="12">
+      <tspan fill="#F8FAFC" font-weight="600">27</tspan>
+      <tspan fill="#64748B"> repos</tspan>
+    </text>
+    <line x1="404" y1="206" x2="404" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Stat 2: Stars -->
+    <text x="478" y="219" text-anchor="middle" class="mono" font-size="12">
+      <tspan fill="#F8FAFC" font-weight="600">12</tspan>
+      <tspan fill="#64748B"> stars</tspan>
+    </text>
+    <line x1="552" y1="206" x2="552" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Stat 3: Contributions -->
+    <text x="626" y="219" text-anchor="middle" class="mono" font-size="12">
+      <tspan fill="#34D399" font-weight="600">377</tspan>
+      <tspan fill="#64748B"> contributions</tspan>
+    </text>
+    <line x1="700" y1="206" x2="700" y2="224" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Stat 4: Followers -->
+    <text x="774" y="219" text-anchor="middle" class="mono" font-size="12">
+      <tspan fill="#F8FAFC" font-weight="600">21</tspan>
+      <tspan fill="#64748B"> followers</tspan>
+    </text>
+  </g>
+</svg>
