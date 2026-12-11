@@ -1165,6 +1165,16 @@ I am building a structured cloud foundation through **Capgemini AWS Cloud Comput
 | **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | **Training:** S3 bucket policies/lifecycle, CloudFront edge caching/OAC, and managed relational databases with RDS. **Hands-On:** Managed PostgreSQL (`Neon` / Dockerized PG 16), Redis 7 caching, MySQL JDBC schemas, and Vercel/Render deployments. |
 | **Networking &amp; Ops (`VPC`, `CloudWatch`)** | **Training:** VPC subnets (public/private), route tables, NAT/IGW fundamentals, and CloudWatch logs/metrics/alarms. **Hands-On:** Multi-container Docker Compose networking, structured Pino logging, and automated GitHub Actions workflows. |
 
+<details>
+<summary><strong>Planned Next AWS Portfolio Builds (3 Practical Architecture Projects)</strong></summary>
+<br />
+
+1. **Serverless Event-Driven Document Analyzer (`S3` → `Lambda` → `DynamoDB/RDS` + `CloudWatch`):** Upload-triggered processing pipeline using least-privilege `IAM` roles, structured `CloudWatch` alarms/logs, and Infrastructure as Code (`AWS SAM` / `Terraform`).
+2. **Highly Available 3-Tier Web API on Custom VPC (`VPC` + `ALB` + `EC2` + `RDS`):** Custom `VPC` with public/private subnets, Internet Gateway / NAT routing, Application Load Balancer across AZs, `EC2` backend, and private `RDS` MySQL/PostgreSQL instance.
+3. **Global Static + Serverless API Delivery (`S3` + `CloudFront` + `API Gateway` + `Lambda`):** Private `S3` origin served via `CloudFront` (OAC + HTTPS) backed by `API Gateway` + `Lambda` and automated `GitHub Actions` OIDC deployments.
+
+</details>
+
 <p align="center"><sub>✦</sub></p>
 
 <a id="training-hackathons--certifications"></a>

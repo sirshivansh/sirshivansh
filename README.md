@@ -63,18 +63,18 @@ I am a final-year **Computer Engineering** student at the **University of Mumbai
 | Repository | Stack | Overview &amp; Technical Scope | Metrics |
 | :--- | :--- | :--- | :---: |
 | [`dialogpt-chatbot`](https://github.com/sirshivansh/dialogpt-chatbot) | `Python` | A locally hosted, interactive chatbot built using Hugging Face’s DialoGPT-small, integrated with Gradio for a web-based UI. Runs entirely on a local Linux environment using Python virtual environments. | `★ 2` `⑂ 0` |
-| [`brain-byte`](https://github.com/sirshivansh/brain-byte) | `JavaScript` · `Python` · `HTML` | SecureAI is a high-speed Security Operations Center (SOC) dashboard that uses a Python AI Engine to narrate security events in plain English. It correlates fragmented logs from firewalls, servers, and cloud apps into a single, cohesive attack story. | `★ 1` `⑂ 0` |
-| [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai) | `JavaScript` · `CSS` · `HTML` | CrowdSense AI provides: - Live crowd density heatmap - AI-powered smart suggestions - Optimal route planning avoiding congestion - Real-time alert system - Admin dashboard for operational insights | `★ 0` `⑂ 0` |
-| [`vote-route`](https://github.com/sirshivansh/vote-route) | `TypeScript` · `CSS` · `JavaScript` | VoteRoute is a high-fidelity, AI-driven civic dashboard designed to help citizens navigate the election process with absolute clarity. Built for production-grade reliability, it transforms complex Election Commission of India (ECI) data into a personalized, accessible roadmap. | `★ 0` `⑂ 0` |
-| [`ExamAce`](https://github.com/sirshivansh/ExamAce) | `TypeScript` · `HTML` · `Python` | Full-stack AI exam preparation monorepo (React, Vite, Express, Drizzle ORM, Tesseract OCR, Anthropic & Gemini SDKs). | `★ 0` `⑂ 0` |
-| [`pomodoro-focus`](https://github.com/sirshivansh/pomodoro-focus) | `TypeScript` · `HTML` · `CSS` | PomoFocusTrack is a production-grade, cloud-synchronized Pomodoro focus suite engineered to bridge high-end agency visual design with high-performance productivity tools. Built on React 18, Node.js/Express, Neon Serverless PostgreSQL, and Spline 3D WebGL, it offers a distraction-free, aesthetically pleasing environment for deep work sessions. | `★ 0` `⑂ 0` |
+| [`brain-byte`](https://github.com/sirshivansh/brain-byte) | `JavaScript` · `Python` · `HTML` | SecureAI: SOC analyst co-pilot correlating firewall, server, and cloud logs with React, Express, MongoDB, and a Python Flask + spaCy NLP engine. | `★ 1` `⑂ 0` |
+| [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai) | `JavaScript` · `CSS` · `HTML` | Real-time crowd intelligence platform with density heatmaps, AI congestion advisories, route optimization, and an operational admin dashboard. | `★ 0` `⑂ 0` |
+| [`vote-route`](https://github.com/sirshivansh/vote-route) | `TypeScript` · `CSS` · `JavaScript` | AI-driven civic election dashboard in TypeScript and React transforming Election Commission of India (ECI) data into personalized voter roadmaps. | `★ 0` `⑂ 0` |
+| [`ExamAce`](https://github.com/sirshivansh/ExamAce) | `TypeScript` · `HTML` · `Python` | Full-stack AI exam preparation monorepo built with TypeScript, React, Express, Drizzle ORM, Tesseract OCR, PDF parsing, and LLM SDKs. | `★ 0` `⑂ 0` |
+| [`pomodoro-focus`](https://github.com/sirshivansh/pomodoro-focus) | `TypeScript` · `HTML` · `CSS` | Cloud-synchronized Pomodoro focus suite built with React 18, TypeScript, Node.js, Express, Drizzle ORM, Neon PostgreSQL, and Tailwind CSS. | `★ 0` `⑂ 0` |
 
 ### Additional Systems & Domain Builds
 
 | Repository | Core Stack | Engineering Focus |
 | :--- | :--- | :--- |
 | [`payrecover-ai`](https://github.com/sirshivansh/payrecover-ai) | `TypeScript` · `CSS` · `JavaScript` | AI-Assisted Autonomous Revenue Recovery System for Failed Payments |
-| [`smart_library_system`](https://github.com/sirshivansh/smart_library_system) | `Java` | Java 11 MVC/DAO library management system backed by MySQL, JDBC, and JUnit 4 tests. |
+| [`smart_library_system`](https://github.com/sirshivansh/smart_library_system) | `Java` | Java 11 MVC & DAO library management system backed by MySQL, JDBC, Spotless formatting, and JUnit 4 unit tests. |
 | [`TwogetherApp`](https://github.com/sirshivansh/TwogetherApp) | `Kotlin` · `JavaScript` | Twogether is an offline-first, native Android application built with Kotlin and Jetpack Compose. Its core engineering philosophy is zero-connectivity resilience |
 | [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI) | `JavaScript` · `CSS` · `HTML` | An intelligent health monitoring and wellness platform featuring an AI symptom checker and real-time health assistant powered by Groq's Llama 3.1. |
 
@@ -92,6 +92,16 @@ I am building a structured cloud foundation through **Capgemini AWS Cloud Comput
 | **Compute &amp; Serverless (`EC2`, `Lambda`)** | **Training:** EC2 instance lifecycle, security groups, AMIs, auto-scaling concepts, and event-driven AWS Lambda workflows. **Hands-On:** Multi-stage `Dockerfile` builds, Linux Python environments, and serverless Cloud Functions (`crowdsense-ai-new`). |
 | **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | **Training:** S3 bucket policies/lifecycle, CloudFront edge caching/OAC, and managed relational databases with RDS. **Hands-On:** Managed PostgreSQL (`Neon` / Dockerized PG 16), Redis 7 caching, MySQL JDBC schemas, and Vercel/Render deployments. |
 | **Networking &amp; Ops (`VPC`, `CloudWatch`)** | **Training:** VPC subnets (public/private), route tables, NAT/IGW fundamentals, and CloudWatch logs/metrics/alarms. **Hands-On:** Multi-container Docker Compose networking, structured Pino logging, and automated GitHub Actions workflows. |
+
+<details>
+<summary><strong>Planned Next AWS Portfolio Builds (3 Practical Architecture Projects)</strong></summary>
+<br />
+
+1. **Serverless Event-Driven Document Analyzer (`S3` → `Lambda` → `DynamoDB/RDS` + `CloudWatch`):** Upload-triggered processing pipeline using least-privilege `IAM` roles, structured `CloudWatch` alarms/logs, and Infrastructure as Code (`AWS SAM` / `Terraform`).
+2. **Highly Available 3-Tier Web API on Custom VPC (`VPC` + `ALB` + `EC2` + `RDS`):** Custom `VPC` with public/private subnets, Internet Gateway / NAT routing, Application Load Balancer across AZs, `EC2` backend, and private `RDS` MySQL/PostgreSQL instance.
+3. **Global Static + Serverless API Delivery (`S3` + `CloudFront` + `API Gateway` + `Lambda`):** Private `S3` origin served via `CloudFront` (OAC + HTTPS) backed by `API Gateway` + `Lambda` and automated `GitHub Actions` OIDC deployments.
+
+</details>
 
 <p align="center"><sub>✦</sub></p>
 
@@ -115,7 +125,7 @@ I am building a structured cloud foundation through **Capgemini AWS Cloud Comput
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
+  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>387</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
 </p>
 
 <br />
