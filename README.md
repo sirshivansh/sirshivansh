@@ -19,11 +19,13 @@
 <a id="about"></a>
 <h3>About</h3>
 
+<img align="right" width="210" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="Developer Workspace" />
+
 - **Core Engineering:** Final-year Computer Engineering student at the **University of Mumbai** (`Mumbai, Maharashtra`), building full-stack web apps and backend services with **Java, SQL, React, TypeScript, and Node.js**.
 - **Cloud &amp; Architecture:** Developing AWS cloud engineering fundamentals through **Capgemini training** (`IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `RDS`) alongside `Docker` and `GitHub Actions` workflows.
 - **Product Execution:** Hackathon builder shipping end-to-end systems across AI workflows, civic crowd routing, OCR exam prep, and developer telemetry.
 
-<br />
+<br clear="right" />
 
 ---
 
@@ -116,6 +118,8 @@
 <a id="cloud"></a>
 <h3>Cloud &amp; Credentials</h3>
 
+<img align="right" width="160" src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" alt="Night Coding Scene" />
+
 <details>
 <summary><strong>AWS Capgemini Training Breakdown</strong></summary>
 <br />
@@ -140,7 +144,7 @@
 
 </details>
 
-<br />
+<br clear="right" />
 
 ---
 
@@ -154,7 +158,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>506</code> contributions · <code>86</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>527</code> contributions · <code>83</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
@@ -163,7 +167,9 @@
   <img src="./assets/energy-field.svg" width="100%" alt="Momentum &amp; Contribution Trail — Live 52-Week Activity Matrix" />
 </p>
 
-<br />
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/74038190/213866269-5d00981c-7c98-46d7-8a8e-16f462f15227.gif" width="96" alt="Campfire Sign-off" />
+</p>
 
 <p align="center">
   <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&amp;logo=vercel&amp;logoColor=38BDF8" alt="Portfolio" /></a>
@@ -172,5 +178,5 @@
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-11</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-12</code></sub>
 </p>

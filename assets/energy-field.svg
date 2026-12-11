@@ -93,7 +93,7 @@
 
   <!-- Unified Footer Metrics & Legend -->
   <rect x="28" y="244" width="610" height="72" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <text x="89" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#34D399">506</text>
+  <text x="89" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#34D399">527</text>
   <text x="89" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CONTRIBS</text>
   <line x1="150" y1="256" x2="150" y2="304" stroke="#1E293B"/>
 

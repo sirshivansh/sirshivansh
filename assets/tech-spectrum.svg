@@ -76,7 +76,7 @@
   <circle cx="80" cy="38" r="3.5" fill="#38BDF8"/>
   <text x="93" y="44" class="sans" font-size="17" font-weight="700" fill="#F8FAFC" letter-spacing="0.04em">TECHNOLOGY SPECTRUM</text>
   <circle cx="734" cy="39" r="6.5" fill="#34D399" fill-opacity="0.22" class="live-dot"/><circle cx="734" cy="39" r="3.4" fill="#34D399" class="live-dot"/><text x="850" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
-  <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">26 OWNED REPOS · 6.17 MB</text>
+  <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">26 OWNED REPOS · 6.19 MB</text>
   <line x1="28" y1="64" x2="852" y2="64" stroke="#1E293B" stroke-width="1"/>
 
   <!-- 8 One-Per-Line Language Telemetry Rows -->
@@ -90,12 +90,12 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="98" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="98" width="101.56" height="8" rx="4" fill="url(#barG0)"/>
+    <rect x="312" y="98" width="101.33" height="8" rx="4" fill="url(#barG0)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="106.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">6 repos</text>
     <text x="762" y="106.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">2.19 MB</text>
-    <text x="836" y="107" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#38BDF8">35.5%</text>
+    <text x="836" y="107" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#38BDF8">35.4%</text>
   </g>
   <g>
     <rect x="28" y="129" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
@@ -107,7 +107,7 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="145" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="145" width="53.87" height="8" rx="4" fill="url(#barG1)"/>
+    <rect x="312" y="145" width="53.75" height="8" rx="4" fill="url(#barG1)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="153.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">12 repos</text>
@@ -124,12 +124,12 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="192" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="192" width="44.81" height="8" rx="4" fill="url(#barG2)"/>
+    <rect x="312" y="192" width="44.71" height="8" rx="4" fill="url(#barG2)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="200.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">1 repo</text>
     <text x="762" y="200.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">991 KB</text>
-    <text x="836" y="201" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#C084FC">15.7%</text>
+    <text x="836" y="201" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#C084FC">15.6%</text>
   </g>
   <g>
     <rect x="28" y="223" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
@@ -141,12 +141,12 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="239" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="239" width="31.33" height="8" rx="4" fill="url(#barG3)"/>
+    <rect x="312" y="239" width="31.26" height="8" rx="4" fill="url(#barG3)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="247.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">1 repo</text>
     <text x="762" y="247.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">693 KB</text>
-    <text x="836" y="248" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#FDBA74">11.0%</text>
+    <text x="836" y="248" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#FDBA74">10.9%</text>
   </g>
   <g>
     <rect x="28" y="270" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
@@ -158,7 +158,7 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="286" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="286" width="22.25" height="8" rx="4" fill="url(#barG4)"/>
+    <rect x="312" y="286" width="22.20" height="8" rx="4" fill="url(#barG4)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="294.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">12 repos</text>
@@ -175,7 +175,7 @@
 
     <!-- Horizontal Progress Bar -->
     <rect x="312" y="333" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="333" width="15.86" height="8" rx="4" fill="url(#barG5)"/>
+    <rect x="312" y="333" width="15.82" height="8" rx="4" fill="url(#barG5)"/>
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="341.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">4 repos</text>
@@ -196,8 +196,8 @@
 
     <!-- Right-Aligned Metrics (12.5px-15px) -->
     <text x="676" y="388.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">7 repos</text>
-    <text x="762" y="388.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">182 KB</text>
-    <text x="836" y="389" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#34D399">2.9%</text>
+    <text x="762" y="388.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">196 KB</text>
+    <text x="836" y="389" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#34D399">3.1%</text>
   </g>
   <g>
     <rect x="28" y="411" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
