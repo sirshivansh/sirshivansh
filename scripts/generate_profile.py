@@ -10,6 +10,7 @@ obsidian-emerald-cyan SVGs and README.md with zero hardcoded values.
 
 import base64
 import json
+import math
 import os
 import re
 import socket
@@ -382,8 +383,58 @@ def write_svg(filename, content):
     print(f"Wrote {path} ({len(content)} bytes)")
 
 
-def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=""):
-    """Luminous aurora-obsidian outer frame with specular rim highlight."""
+def rect_perim(w, h, r):
+    return 2.0 * (w + h) - (8.0 - 2.0 * math.pi) * r
+
+
+def circle_perim(r):
+    return 2.0 * math.pi * r
+
+
+def trace_keyframe(name, perim, reverse=False):
+    end = perim if reverse else -perim
+    return f"    @keyframes {name} {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: {end:.2f}; }} }}"
+
+
+def tracer_rect(x, y, w, h, rx, anim_name, color, duration="5s", delay="0s", stroke_width=1.6, dash_ratio=0.18, dual=False, opacity=0.92):
+    p = rect_perim(w, h, rx)
+    if dual:
+        beam = p * dash_ratio
+        gap = p * (0.5 - dash_ratio)
+        dash = f"{beam:.2f} {gap:.2f}"
+    else:
+        beam = p * dash_ratio
+        gap = p - beam
+        dash = f"{beam:.2f} {gap:.2f}"
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" '
+        f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{stroke_width}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}" style="animation: {anim_name} {duration} linear {delay} infinite;"/>'
+    )
+
+
+def tracer_circle(cx, cy, r, anim_name, color, duration="6s", delay="0s", stroke_width=1.6, dash_ratio=0.20, dual=False, opacity=0.88):
+    p = circle_perim(r)
+    if dual:
+        beam = p * dash_ratio
+        gap = p * (0.5 - dash_ratio)
+        dash = f"{beam:.2f} {gap:.2f}"
+    else:
+        beam = p * dash_ratio
+        gap = p - beam
+        dash = f"{beam:.2f} {gap:.2f}"
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
+        f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{stroke_width}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}" style="animation: {anim_name} {duration} linear {delay} infinite;"/>'
+    )
+
+
+def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs="", extra_css=""):
+    """Luminous aurora-obsidian outer frame with active pure-CSS boundary tracers."""
+    outer_p = rect_perim(w - 1.5, h - 1.5, 16)
+    inner_p = rect_perim(w - 24, h - 24, 12)
+    idx_p = rect_perim(34, 22, 6)
     return f'''  <defs>
     <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#093835"/>
@@ -392,9 +443,14 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
       <stop offset="100%" stop-color="#070910"/>
     </linearGradient>
     <linearGradient id="{grad_id}Rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.70"/>
-      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="{grad_id}Beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
     </linearGradient>
     <radialGradient id="{grad_id}GlowA" cx="{glow_cx}" cy="{glow_cy}" r="55%">
       <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
@@ -417,22 +473,29 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
   <style>
     .sans {{ font-family: {FONT_SANS}; }}
     .mono {{ font-family: {FONT_MONO}; }}
+{trace_keyframe("traceOuter", outer_p, False)}
+{trace_keyframe("traceInner", inner_p, True)}
+{trace_keyframe("traceIdx", idx_p, False)}
+{extra_css}
   </style>
 
-  <!-- Outer Aurora-Obsidian Card -->
-  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{grad_id})" stroke="url(#{grad_id}Rim)" stroke-width="1.5"/>
+  <!-- Outer Aurora-Obsidian Card & Active Dual Perimeter Beams -->
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{grad_id})" stroke="url(#{grad_id}Rim)" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowA)"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowB)"/>
+  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", f"url(#{grad_id}Beam)", "9s", "0s", 2.0, 0.14, True, 0.95)}
   <!-- Top Specular Highlight Line -->
   <line x1="36" y1="1.5" x2="{w-36}" y2="1.5" stroke="url(#{grad_id}TopSheen)" stroke-width="1.5"/>
-  <!-- Recessed Inner Glass Panel -->
-  <rect x="12" y="12" width="{w-24}" height="{h-24}" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>'''
+  <!-- Recessed Inner Glass Panel & Counter-Orbit Tracer -->
+  <rect x="12" y="12" width="{w-24}" height="{h-24}" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
+  {tracer_rect(12, 12, w - 24, h - 24, 12, "traceInner", "#38BDF8", "14s", "0s", 1.1, 0.10, True, 0.42)}'''
 
 
 def card_header(w, index_num, title, right_label, accent="#5EEAD4"):
-    """Bold, high-contrast section header shared across cards 02-05."""
+    """Bold, high-contrast section header with active index badge border."""
     return f'''  <!-- High-Contrast Card Header -->
-  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.45"/>
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.32"/>
+  {tracer_rect(28, 25, 34, 22, 6, "traceIdx", "#5EEAD4", "3.4s", "0s", 1.3, 0.28, False, 0.90)}
   <text x="45" y="40" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">{index_num}</text>
   <circle cx="76" cy="36" r="3" fill="{accent}"/>
   <text x="88" y="41" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">{escape(title)}</text>
@@ -450,13 +513,17 @@ def build_hero(ctx):
 
     pill_x = 194
     pills_svg = []
-    for name, bcount in top4:
+    pill_keyframes = []
+    for idx, (name, bcount) in enumerate(top4):
         pct = (bcount / total_bytes) * 100.0
         label = "Jupyter" if name == "Jupyter Notebook" else name
         color = LANG_COLORS.get(name) or ctx["lang_colors_api"].get(name) or "#5EEAD4"
         pw = max(100, len(label) * 8 + 54)
+        kname = f"tracePill{idx}"
+        pill_keyframes.append(trace_keyframe(kname, rect_perim(pw, 28, 14), idx % 2 == 1))
         pills_svg.append(
-            f'<rect x="{pill_x}" y="182" width="{pw}" height="28" rx="14" fill="#0B1922" stroke="{color}" stroke-opacity="0.45" stroke-width="1.2"/>'
+            f'<rect x="{pill_x}" y="182" width="{pw}" height="28" rx="14" fill="#0B1922" stroke="{color}" stroke-opacity="0.25" stroke-width="1"/>'
+            f'{tracer_rect(pill_x, 182, pw, 28, 14, kname, color, "3.8s", f"{-idx * 0.7:.1f}s", 1.5, 0.24, False, 0.92)}'
             f'<circle cx="{pill_x + 14}" cy="196" r="3.5" fill="{color}"/>'
             f'<text x="{pill_x + 24}" y="200.5" class="mono" font-size="11.5" font-weight="600" fill="#F1F5F9">{escape(label)} <tspan fill="{color}">{pct:.0f}%</tspan></text>'
         )
@@ -492,38 +559,50 @@ def build_hero(ctx):
 
     # 5 bottom metric cards
     stats = [
-        (str(ctx["owned_repo_count"]), "OWNED REPOS", "#FFFFFF"),
-        (str(ctx["total_repos"]), "PUBLIC REPOS", "#E2E8F0"),
-        (str(ctx["total_contributions"]), "52W CONTRIBS", "#5EEAD4"),
-        (str(ctx["active_days"]), "ACTIVE DAYS", "#38BDF8"),
-        (str(ctx["followers"]), "FOLLOWERS", "#FFFFFF"),
+        (str(ctx["owned_repo_count"]), "OWNED REPOS", "#FFFFFF", "#5EEAD4"),
+        (str(ctx["total_repos"]), "PUBLIC REPOS", "#E2E8F0", "#38BDF8"),
+        (str(ctx["total_contributions"]), "52W CONTRIBS", "#5EEAD4", "#5EEAD4"),
+        (str(ctx["active_days"]), "ACTIVE DAYS", "#38BDF8", "#38BDF8"),
+        (str(ctx["followers"]), "FOLLOWERS", "#FFFFFF", "#A78BFA"),
     ]
     stat_cards = []
     sw, sg = 148, 11
     sx0 = 28
-    for i, (val, lbl, col) in enumerate(stats):
+    for i, (val, lbl, col, rim_col) in enumerate(stats):
         sx = sx0 + i * (sw + sg)
         stat_cards.append(
-            f'<rect x="{sx}" y="232" width="{sw}" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>'
+            f'<rect x="{sx}" y="232" width="{sw}" height="66" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.08"/>'
+            f'{tracer_rect(sx, 232, sw, 66, 10, "traceStat", rim_col, "4.4s", f"{-i * 0.85:.2f}s", 1.5, 0.22, False, 0.90)}'
             f'<text x="{sx + sw/2:.1f}" y="264" text-anchor="middle" class="sans" font-size="24" font-weight="800" fill="{col}">{val}</text>'
             f'<text x="{sx + sw/2:.1f}" y="284" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="1.0">{lbl}</text>'
         )
 
+    hero_css = "\n".join([
+        trace_keyframe("traceStat", rect_perim(sw, 66, 10), False),
+        trace_keyframe("traceAvatarRing", circle_perim(61), False),
+        trace_keyframe("traceStarRing", circle_perim(56), True),
+        trace_keyframe("traceAvatarPill", rect_perim(120, 24, 12), False),
+        trace_keyframe("traceEyebrow", rect_perim(32, 20, 5), False),
+        *pill_keyframes,
+    ])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub profile header for {escape(ctx['login'])}">
-{card_shell(w, h, "heroBg", "14%", "20%", extra_defs)}
+{card_shell(w, h, "heroBg", "14%", "20%", extra_defs, hero_css)}
 
   <!-- Subtle Technical Grid Backdrop -->
   <path d="M180 60 Q360 18 540 62" fill="none" stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1.2"/>
   <circle cx="792" cy="84" r="3" fill="#38BDF8" fill-opacity="0.65"/>
 
   <!-- Top Telemetry Eyebrow -->
-  <rect x="194" y="30" width="32" height="20" rx="5" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.45"/>
+  <rect x="194" y="30" width="32" height="20" rx="5" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.32"/>
+  {tracer_rect(194, 30, 32, 20, 5, "traceEyebrow", "#5EEAD4", "3.2s", "0s", 1.3, 0.28, False, 0.90)}
   <text x="210" y="44" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5EEAD4">01</text>
   <text x="236" y="44" class="mono" font-size="12" font-weight="700" fill="#5EEAD4" letter-spacing="0.8">@{escape(ctx['login'].upper())}<tspan font-size="11" font-weight="500" fill="#94A3B8"> · LIVE GITHUB TELEMETRY</tspan></text>
 
   <!-- Right Star & Impact Crest -->
   <circle cx="742" cy="116" r="64" fill="url(#avatarHalo)"/>
-  <circle cx="742" cy="116" r="56" fill="#09131D" fill-opacity="0.85" stroke="#5EEAD4" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="742" cy="116" r="56" fill="#09131D" fill-opacity="0.85" stroke="#5EEAD4" stroke-opacity="0.24" stroke-width="1.2"/>
+  {tracer_circle(742, 116, 56, "traceStarRing", "#5EEAD4", "5.5s", "0s", 1.8, 0.18, True, 0.92)}
   <circle cx="742" cy="116" r="48" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 4"/>
   <text x="742" y="120" text-anchor="middle" class="sans" font-size="38" font-weight="800" fill="url(#starGrad)">{ctx['owned_stars']}</text>
   <text x="742" y="139" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#E2E8F0" letter-spacing="1.4">OWNED STARS</text>
@@ -531,12 +610,14 @@ def build_hero(ctx):
 
   <!-- Left Luminous Avatar Portrait -->
   <circle cx="104" cy="118" r="72" fill="url(#avatarHalo)"/>
-  <circle cx="104" cy="118" r="61" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="104" cy="118" r="61" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.2"/>
+  {tracer_circle(104, 118, 61, "traceAvatarRing", "#38BDF8", "6s", "0s", 1.8, 0.18, True, 0.90)}
   <circle cx="104" cy="118" r="56" fill="#060B12" stroke="#5EEAD4" stroke-opacity="0.85" stroke-width="2"/>
   <image href="data:image/jpeg;base64,{ctx['avatar_b64']}" x="50" y="64" width="108" height="108" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 
   <!-- Avatar Live Pill -->
-  <rect x="44" y="184" width="120" height="24" rx="12" fill="#0B1922" stroke="#34D399" stroke-opacity="0.45"/>
+  <rect x="44" y="184" width="120" height="24" rx="12" fill="#0B1922" stroke="#34D399" stroke-opacity="0.30"/>
+  {tracer_rect(44, 184, 120, 24, 12, "traceAvatarPill", "#34D399", "3.6s", "0s", 1.4, 0.24, False, 0.92)}
   <circle cx="59" cy="196" r="3.2" fill="#34D399"/>
   <text x="69" y="200" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">@{escape(ctx['login'][:11])}</text>
 
@@ -594,7 +675,8 @@ def build_tech_spectrum(ctx):
         )
 
         tiles_svg.append(f'''  <g>
-    <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="12" fill="#0B131E" stroke="{color}" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="12" fill="#0B131E" stroke="{color}" stroke-opacity="0.22" stroke-width="1.2"/>
+    {tracer_rect(tx, ty, tile_w, tile_h, 12, "traceTile", color, "4.8s", f"{-idx * 0.6:.1f}s", 1.7, 0.20, False, 0.92)}
     <!-- Colored Top Rim Accent -->
     <rect x="{tx+16}" y="{ty}" width="{tile_w-32}" height="3" rx="1.5" fill="{color}" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -619,8 +701,13 @@ def build_tech_spectrum(ctx):
     t2 = " · ".join(f"{n} {(b/total_bytes)*100:.1f}%" for n, b in ranked[2:4])
     t3 = " · ".join(f"{n} {(b/total_bytes)*100:.1f}%" for n, b in ranked[4:6])
 
+    spec_css = "\n".join([
+        trace_keyframe("traceTile", rect_perim(tile_w, tile_h, 12), False),
+        trace_keyframe("traceStrip", rect_perim(784, 40, 10), True),
+    ])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Technology spectrum language breakdown for {escape(ctx['login'])}">
-{card_shell(w, h, "specBg", "84%", "18%", "".join(extra_defs))}
+{card_shell(w, h, "specBg", "84%", "18%", "".join(extra_defs), spec_css)}
 {card_header(w, "02", "TECHNOLOGY SPECTRUM", f"{ctx['owned_repo_count']} OWNED REPOS · {total_mb:.2f} MB INDEXED", "#38BDF8")}
 
   <!-- 4x2 Language Grid -->
@@ -628,6 +715,7 @@ def build_tech_spectrum(ctx):
 
   <!-- Live Distribution Summary Strip -->
   <rect x="28" y="370" width="784" height="40" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  {tracer_rect(28, 370, 784, 40, 10, "traceStrip", "#5EEAD4", "8s", "0s", 1.5, 0.14, True, 0.85)}
   <text x="158" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#5EEAD4">T1</tspan> · {escape(t1)}</text>
   <line x1="289" y1="380" x2="289" y2="400" stroke="#ffffff" stroke-opacity="0.09"/>
   <text x="420" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#38BDF8">T2</tspan> · {escape(t2)}</text>
@@ -662,7 +750,7 @@ def build_constellation(ctx):
     tethers_svg = []
     card_w, card_h = 210, 92
 
-    for repo, (ox, oy, kx, ky, side) in zip(ctx["pinned"][:6], slots):
+    for idx, (repo, (ox, oy, kx, ky, side)) in enumerate(zip(ctx["pinned"][:6], slots)):
         rname = repo["name"]
         stars = repo["stargazerCount"]
         forks = repo["forkCount"]
@@ -686,7 +774,8 @@ def build_constellation(ctx):
         star_col = "#FDE047" if stars > 0 else "#94A3B8"
         d2_svg = f'<text x="{kx+14}" y="{ky+57}" class="sans" font-size="11.5" fill="#94A3B8">{escape(d2)}</text>' if d2 else ""
         nodes_svg.append(f'''  <g>
-    <rect x="{kx}" y="{ky}" width="{card_w}" height="{card_h}" rx="12" fill="#0B131E" stroke="{lcolor}" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="{kx}" y="{ky}" width="{card_w}" height="{card_h}" rx="12" fill="#0B131E" stroke="{lcolor}" stroke-opacity="0.24" stroke-width="1.2"/>
+    {tracer_rect(kx, ky, card_w, card_h, 12, "traceNode", lcolor, "4.6s", f"{-idx * 0.75:.2f}s", 1.7, 0.20, False, 0.92)}
     <rect x="{kx+14}" y="{ky}" width="44" height="3" rx="1.5" fill="{lcolor}"/>
     <text x="{kx+14}" y="{ky+24}" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">{escape(truncate_text(rname, 17))}</text>
     <rect x="{kx+card_w-54}" y="{ky+10}" width="40" height="20" rx="6" fill="#111E2D" stroke="#ffffff" stroke-opacity="0.10"/>
@@ -705,16 +794,28 @@ def build_constellation(ctx):
       <stop offset="100%" stop-color="#070910" stop-opacity="0"/>
     </radialGradient>'''
 
+    const_css = "\n".join([
+        trace_keyframe("traceNode", rect_perim(card_w, card_h, 12), False),
+        trace_keyframe("traceOrbit1", circle_perim(74), False),
+        trace_keyframe("traceOrbit2", circle_perim(126), True),
+        trace_keyframe("traceOrbit3", circle_perim(178), False),
+        trace_keyframe("traceHub", circle_perim(50), True),
+        trace_keyframe("traceFootBar", rect_perim(792, 34, 9), False),
+    ])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Project constellation orbital map for {escape(ctx['login'])}">
-{card_shell(w, h, "spaceBg", "50%", "54%", extra_defs)}
+{card_shell(w, h, "spaceBg", "50%", "54%", extra_defs, const_css)}
 {card_header(w, "03", "A UNIVERSE OF WORK", f"{len(ctx['pinned'][:6])} PINNED SYSTEMS · ORBITAL MAP", "#38BDF8")}
 
-  <!-- Axes & 3 Luminous Concentric Rings -->
+  <!-- Axes & 3 Luminous Concentric Rings with Active Orbital Beams -->
   <line x1="{cx-192}" y1="{cy}" x2="{cx+192}" y2="{cy}" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
   <line x1="{cx}" y1="{cy-192}" x2="{cx}" y2="{cy+192}" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1.2"/>
-  <circle cx="{cx}" cy="{cy}" r="126" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="178" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+  <circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="#5EEAD4" stroke-opacity="0.18" stroke-width="1.2"/>
+  {tracer_circle(cx, cy, 74, "traceOrbit1", "#5EEAD4", "8s", "0s", 1.5, 0.16, True, 0.65)}
+  <circle cx="{cx}" cy="{cy}" r="126" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1"/>
+  {tracer_circle(cx, cy, 126, "traceOrbit2", "#38BDF8", "11s", "0s", 1.3, 0.12, True, 0.50)}
+  <circle cx="{cx}" cy="{cy}" r="178" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+  {tracer_circle(cx, cy, 178, "traceOrbit3", "#A78BFA", "14s", "0s", 1.2, 0.10, True, 0.45)}
   <circle cx="{cx}" cy="{cy-74}" r="2.2" fill="#5EEAD4" fill-opacity="0.65"/>
   <circle cx="{cx}" cy="{cy+74}" r="2.2" fill="#5EEAD4" fill-opacity="0.65"/>
 
@@ -723,7 +824,8 @@ def build_constellation(ctx):
 
   <!-- Illuminated Center Hub -->
   <circle cx="{cx}" cy="{cy}" r="66" fill="url(#hubHalo)"/>
-  <circle cx="{cx}" cy="{cy}" r="50" fill="none" stroke="#5EEAD4" stroke-opacity="0.34" stroke-width="1.2"/>
+  <circle cx="{cx}" cy="{cy}" r="50" fill="none" stroke="#5EEAD4" stroke-opacity="0.28" stroke-width="1.2"/>
+  {tracer_circle(cx, cy, 50, "traceHub", "#5EEAD4", "5s", "0s", 1.8, 0.22, True, 0.90)}
   <circle cx="{cx}" cy="{cy}" r="42" fill="#0B131E" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1.5"/>
   <circle cx="{cx}" cy="{cy-15}" r="3" fill="#34D399"/>
   <text x="{cx}" y="{cy+4}" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF">@{escape(ctx['login'][:11])}</text>
@@ -734,6 +836,7 @@ def build_constellation(ctx):
 
   <!-- Unified Footer Bar -->
   <rect x="24" y="510" width="792" height="34" rx="9" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  {tracer_rect(24, 510, 792, 34, 9, "traceFootBar", "#38BDF8", "8s", "0s", 1.5, 0.14, True, 0.85)}
   <text x="42" y="531.5" class="mono" font-size="11" font-weight="600" fill="#94A3B8">CONSTELLATION · {len(ctx['pinned'][:6])} PINNED SYSTEMS</text>
   <text x="798" y="531.5" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#5EEAD4">{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS</text>
 </svg>
@@ -823,13 +926,16 @@ def build_contribution_city(ctx):
       <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>'''
 
+    city_css = trace_keyframe("traceCityPanel", rect_perim(246, 308, 12), False)
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="3D Isometric Contribution City for {escape(ctx['login'])}">
-{card_shell(w, h, "cityBg", "66%", "55%", extra_defs)}
+{card_shell(w, h, "cityBg", "66%", "55%", extra_defs, city_css)}
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#cityHorizon)"/>
 {card_header(w, "04", "CONTRIBUTION CITY", f"{escape(ctx['date_range_label'])} · 3D SKYLINE", "#5EEAD4")}
 
   <!-- Left Elevated Telemetry Panel -->
-  <rect x="28" y="76" width="246" height="308" rx="12" fill="#0B131E" stroke="#5EEAD4" stroke-opacity="0.25" stroke-width="1.2"/>
+  <rect x="28" y="76" width="246" height="308" rx="12" fill="#0B131E" stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1.2"/>
+  {tracer_rect(28, 76, 246, 308, 12, "traceCityPanel", "#5EEAD4", "6.5s", "0s", 1.8, 0.16, True, 0.92)}
   <text x="46" y="106" class="mono" font-size="11" font-weight="700" fill="#5EEAD4" letter-spacing="1.8">ANNUAL OUTPUT</text>
   <text x="46" y="158" class="sans" font-size="52" font-weight="800" fill="url(#bigNumGrad)">{ctx['total_contributions']}</text>
   <text x="46" y="180" class="sans" font-size="13.5" font-weight="500" fill="#CBD5E1">contributions in the last year</text>
@@ -914,8 +1020,13 @@ def build_energy_field(ctx):
                     f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>'
                 )
 
+    energy_css = "\n".join([
+        trace_keyframe("traceEnergyBar", rect_perim(586, 56, 10), False),
+        trace_keyframe("traceLegend", rect_perim(184, 56, 10), True),
+    ])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="52-week contribution energy field for {escape(ctx['login'])}">
-{card_shell(w, h, "energyBg", "78%", "52%")}
+{card_shell(w, h, "energyBg", "78%", "52%", "", energy_css)}
 {card_header(w, "05", "MOMENTUM & CONTRIBUTION TRAIL", f"{len(ctx['weeks'])}-WEEK MATRIX · {escape(ctx['date_range_label'])}", "#34D399")}
 
   <!-- Month Axis -->
@@ -933,6 +1044,7 @@ def build_energy_field(ctx):
 
   <!-- Unified Footer Metrics & Legend -->
   <rect x="28" y="226" width="586" height="56" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  {tracer_rect(28, 226, 586, 56, 10, "traceEnergyBar", "#34D399", "7s", "0s", 1.6, 0.15, True, 0.88)}
   <text x="86" y="252" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#5EEAD4">{ctx['total_contributions']}</text>
   <text x="86" y="270" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8">CONTRIBS</text>
   <line x1="145" y1="236" x2="145" y2="272" stroke="#ffffff" stroke-opacity="0.08"/>
@@ -954,6 +1066,7 @@ def build_energy_field(ctx):
 
   <!-- Intensity Legend Pill -->
   <rect x="628" y="226" width="184" height="56" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  {tracer_rect(628, 226, 184, 56, 10, "traceLegend", "#67E8F9", "4.5s", "0s", 1.5, 0.22, False, 0.88)}
   <text x="668" y="258" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#94A3B8">LESS</text>
   <rect x="676" y="247" width="13" height="13" rx="3" fill="#111A27" stroke="#ffffff" stroke-opacity="0.08"/>
   <rect x="694" y="247" width="13" height="13" rx="3" fill="#0F524C"/>

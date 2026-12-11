@@ -7,9 +7,14 @@
       <stop offset="100%" stop-color="#070910"/>
     </linearGradient>
     <linearGradient id="specBgRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.70"/>
-      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="specBgBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
     </linearGradient>
     <radialGradient id="specBgGlowA" cx="84%" cy="18%" r="55%">
       <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
@@ -40,18 +45,26 @@
   <style>
     .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; }
+    @keyframes traceOuter { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -2538.53; } }
+    @keyframes traceInner { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 2455.40; } }
+    @keyframes traceIdx { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -101.70; } }
+    @keyframes traceTile { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -615.40; } }
+    @keyframes traceStrip { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1630.83; } }
   </style>
 
-  <!-- Outer Aurora-Obsidian Card -->
-  <rect x="0.75" y="0.75" width="838.5" height="444.5" rx="16" fill="url(#specBg)" stroke="url(#specBgRim)" stroke-width="1.5"/>
+  <!-- Outer Aurora-Obsidian Card & Active Dual Perimeter Beams -->
+  <rect x="0.75" y="0.75" width="838.5" height="444.5" rx="16" fill="url(#specBg)" stroke="url(#specBgRim)" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="837" height="443" rx="15" fill="url(#specBgGlowA)"/>
   <rect x="1.5" y="1.5" width="837" height="443" rx="15" fill="url(#specBgGlowB)"/>
+  <rect x="0.75" y="0.75" width="838.5" height="444.5" rx="16" fill="none" stroke="url(#specBgBeam)" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="355.39 913.87" style="animation: traceOuter 9s linear 0s infinite;"/>
   <!-- Top Specular Highlight Line -->
   <line x1="36" y1="1.5" x2="804" y2="1.5" stroke="url(#specBgTopSheen)" stroke-width="1.5"/>
-  <!-- Recessed Inner Glass Panel -->
+  <!-- Recessed Inner Glass Panel & Counter-Orbit Tracer -->
   <rect x="12" y="12" width="816" height="422" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="12" y="12" width="816" height="422" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="245.54 982.16" style="animation: traceInner 14s linear 0s infinite;"/>
   <!-- High-Contrast Card Header -->
-  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.45"/>
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.32"/>
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="none" stroke="#5EEAD4" stroke-opacity="0.9" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="28.48 73.22" style="animation: traceIdx 3.4s linear 0s infinite;"/>
   <text x="45" y="40" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">02</text>
   <circle cx="76" cy="36" r="3" fill="#38BDF8"/>
   <text x="88" y="41" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">TECHNOLOGY SPECTRUM</text>
@@ -60,7 +73,8 @@
 
   <!-- 4x2 Language Grid -->
   <g>
-    <rect x="28" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="28" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="28" y="76" width="184" height="134" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear 0.0s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="44" y="76" width="152" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -80,7 +94,8 @@
     <rect x="44" y="188" width="54.05" height="5" rx="2.5" fill="url(#barG0)"/>
   </g>
   <g>
-    <rect x="228" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FB923C" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="228" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FB923C" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="228" y="76" width="184" height="134" rx="12" fill="none" stroke="#FB923C" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -0.6s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="244" y="76" width="152" height="3" rx="1.5" fill="#FB923C" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -100,7 +115,8 @@
     <rect x="244" y="188" width="28.67" height="5" rx="2.5" fill="url(#barG1)"/>
   </g>
   <g>
-    <rect x="428" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="428" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#C084FC" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="428" y="76" width="184" height="134" rx="12" fill="none" stroke="#C084FC" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -1.2s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="444" y="76" width="152" height="3" rx="1.5" fill="#C084FC" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -120,7 +136,8 @@
     <rect x="444" y="188" width="23.85" height="5" rx="2.5" fill="url(#barG2)"/>
   </g>
   <g>
-    <rect x="628" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDBA74" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="628" y="76" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDBA74" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="628" y="76" width="184" height="134" rx="12" fill="none" stroke="#FDBA74" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -1.8s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="644" y="76" width="152" height="3" rx="1.5" fill="#FDBA74" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -140,7 +157,8 @@
     <rect x="644" y="188" width="16.67" height="5" rx="2.5" fill="url(#barG3)"/>
   </g>
   <g>
-    <rect x="28" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="28" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#FDE047" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="28" y="226" width="184" height="134" rx="12" fill="none" stroke="#FDE047" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -2.4s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="44" y="226" width="152" height="3" rx="1.5" fill="#FDE047" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -160,7 +178,8 @@
     <rect x="44" y="338" width="11.84" height="5" rx="2.5" fill="url(#barG4)"/>
   </g>
   <g>
-    <rect x="228" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="228" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="228" y="226" width="184" height="134" rx="12" fill="none" stroke="#F59E0B" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -3.0s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="244" y="226" width="152" height="3" rx="1.5" fill="#F59E0B" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -180,7 +199,8 @@
     <rect x="244" y="338" width="8.44" height="5" rx="2.5" fill="url(#barG5)"/>
   </g>
   <g>
-    <rect x="428" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="428" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="428" y="226" width="184" height="134" rx="12" fill="none" stroke="#34D399" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -3.6s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="444" y="226" width="152" height="3" rx="1.5" fill="#34D399" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -200,7 +220,8 @@
     <rect x="444" y="338" width="8.00" height="5" rx="2.5" fill="url(#barG6)"/>
   </g>
   <g>
-    <rect x="628" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+    <rect x="628" y="226" width="184" height="134" rx="12" fill="#0B131E" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1.2"/>
+    <rect x="628" y="226" width="184" height="134" rx="12" fill="none" stroke="#60A5FA" stroke-opacity="0.92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="123.08 492.32" style="animation: traceTile 4.8s linear -4.2s infinite;"/>
     <!-- Colored Top Rim Accent -->
     <rect x="644" y="226" width="152" height="3" rx="1.5" fill="#60A5FA" fill-opacity="0.88"/>
     <!-- Icon Badge & Repo Count -->
@@ -222,6 +243,7 @@
 
   <!-- Live Distribution Summary Strip -->
   <rect x="28" y="370" width="784" height="40" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="28" y="370" width="784" height="40" rx="10" fill="none" stroke="#5EEAD4" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="228.32 587.10" style="animation: traceStrip 8s linear 0s infinite;"/>
   <text x="158" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#5EEAD4">T1</tspan> · TypeScript 35.6% · HTML 18.9%</text>
   <line x1="289" y1="380" x2="289" y2="400" stroke="#ffffff" stroke-opacity="0.09"/>
   <text x="420" y="394.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0"><tspan fill="#38BDF8">T2</tspan> · Kotlin 15.7% · Jupyter Notebook 11.0%</text>
