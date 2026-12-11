@@ -391,9 +391,22 @@ def circle_perim(r):
     return 2.0 * math.pi * r
 
 
+REVERSE_ANIMS = {
+    "traceInner", "traceStarRing", "traceStrip",
+    "traceOrbit2", "traceHub", "traceLegend", "tracePill1", "tracePill3",
+}
+
+
 def trace_keyframe(name, perim, reverse=False):
-    end = perim if reverse else -perim
-    return f"    @keyframes {name} {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: {end:.2f}; }} }}"
+    return ""
+
+
+def _fast_dur(duration):
+    try:
+        secs = float(str(duration).rstrip("s"))
+        return f"{max(2.2, secs * 0.62):.2f}s"
+    except Exception:
+        return duration
 
 
 def tracer_rect(x, y, w, h, rx, anim_name, color, duration="5s", delay="0s", stroke_width=1.6, dash_ratio=0.18, dual=False, opacity=0.92):
@@ -406,10 +419,17 @@ def tracer_rect(x, y, w, h, rx, anim_name, color, duration="5s", delay="0s", str
         beam = p * dash_ratio
         gap = p - beam
         dash = f"{beam:.2f} {gap:.2f}"
+    end = p if anim_name in REVERSE_ANIMS else -p
+    dur = _fast_dur(duration)
+    anim = f'<animate attributeName="stroke-dashoffset" from="0" to="{end:.2f}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+    sw = max(2.0, stroke_width + 0.4)
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" '
-        f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{stroke_width}" stroke-linecap="round" '
-        f'stroke-dasharray="{dash}" style="animation: {anim_name} {duration} linear {delay} infinite;"/>'
+        f'stroke="{color}" stroke-opacity="0.32" stroke-width="{sw + 2.4:.1f}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}">{anim}</rect>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" '
+        f'stroke="{color}" stroke-opacity="{max(0.95, opacity)}" stroke-width="{sw:.1f}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}">{anim}</rect>'
     )
 
 
@@ -423,18 +443,22 @@ def tracer_circle(cx, cy, r, anim_name, color, duration="6s", delay="0s", stroke
         beam = p * dash_ratio
         gap = p - beam
         dash = f"{beam:.2f} {gap:.2f}"
+    end = p if anim_name in REVERSE_ANIMS else -p
+    dur = _fast_dur(duration)
+    anim = f'<animate attributeName="stroke-dashoffset" from="0" to="{end:.2f}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+    sw = max(2.0, stroke_width + 0.4)
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
-        f'stroke="{color}" stroke-opacity="{opacity}" stroke-width="{stroke_width}" stroke-linecap="round" '
-        f'stroke-dasharray="{dash}" style="animation: {anim_name} {duration} linear {delay} infinite;"/>'
+        f'stroke="{color}" stroke-opacity="0.30" stroke-width="{sw + 2.2:.1f}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}">{anim}</circle>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
+        f'stroke="{color}" stroke-opacity="{max(0.92, opacity)}" stroke-width="{sw:.1f}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}">{anim}</circle>'
     )
 
 
 def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs="", extra_css=""):
-    """Luminous aurora-obsidian outer frame with active pure-CSS boundary tracers."""
-    outer_p = rect_perim(w - 1.5, h - 1.5, 16)
-    inner_p = rect_perim(w - 24, h - 24, 12)
-    idx_p = rect_perim(34, 22, 6)
+    """Luminous aurora-obsidian outer frame with active SMIL + CSS boundary tracers."""
     return f'''  <defs>
     <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#093835"/>
@@ -443,14 +467,14 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
       <stop offset="100%" stop-color="#070910"/>
     </linearGradient>
     <linearGradient id="{grad_id}Rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.12"/>
     </linearGradient>
     <linearGradient id="{grad_id}Beam" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5EEAD4"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#A78BFA"/>
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
     <radialGradient id="{grad_id}GlowA" cx="{glow_cx}" cy="{glow_cy}" r="55%">
       <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
@@ -464,8 +488,8 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
     </radialGradient>
     <linearGradient id="{grad_id}TopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#5EEAD4" stop-opacity="0.85"/>
-      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.75"/>
+      <stop offset="30%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.40"/>
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </linearGradient>{extra_defs}
   </defs>
@@ -473,31 +497,29 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
   <style>
     .sans {{ font-family: {FONT_SANS}; }}
     .mono {{ font-family: {FONT_MONO}; }}
-{trace_keyframe("traceOuter", outer_p, False)}
-{trace_keyframe("traceInner", inner_p, True)}
-{trace_keyframe("traceIdx", idx_p, False)}
-{extra_css}
+    @keyframes dotPulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
+    .live-dot {{ animation: dotPulse 2.4s ease-in-out infinite; }}
   </style>
 
   <!-- Outer Aurora-Obsidian Card & Active Dual Perimeter Beams -->
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{grad_id})" stroke="url(#{grad_id}Rim)" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowA)"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowB)"/>
-  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", f"url(#{grad_id}Beam)", "9s", "0s", 2.0, 0.14, True, 0.95)}
+  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", "#67E8F9", "8s", "0s", 2.2, 0.14, True, 0.98)}
   <!-- Top Specular Highlight Line -->
-  <line x1="36" y1="1.5" x2="{w-36}" y2="1.5" stroke="url(#{grad_id}TopSheen)" stroke-width="1.5"/>
+  <line x1="36" y1="1.5" x2="{w-36}" y2="1.5" stroke="url(#{grad_id}TopSheen)" stroke-width="1.2"/>
   <!-- Recessed Inner Glass Panel & Counter-Orbit Tracer -->
-  <rect x="12" y="12" width="{w-24}" height="{h-24}" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.08"/>
-  {tracer_rect(12, 12, w - 24, h - 24, 12, "traceInner", "#38BDF8", "14s", "0s", 1.1, 0.10, True, 0.42)}'''
+  <rect x="12" y="12" width="{w-24}" height="{h-24}" rx="12" fill="#070B13" fill-opacity="0.42" stroke="#ffffff" stroke-opacity="0.07"/>
+  {tracer_rect(12, 12, w - 24, h - 24, 12, "traceInner", "#5EEAD4", "12s", "0s", 1.3, 0.10, True, 0.72)}'''
 
 
 def card_header(w, index_num, title, right_label, accent="#5EEAD4"):
     """Bold, high-contrast section header with active index badge border."""
     return f'''  <!-- High-Contrast Card Header -->
-  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.32"/>
-  {tracer_rect(28, 25, 34, 22, 6, "traceIdx", "#5EEAD4", "3.4s", "0s", 1.3, 0.28, False, 0.90)}
+  <rect x="28" y="25" width="34" height="22" rx="6" fill="#0F2E32" stroke="#5EEAD4" stroke-opacity="0.25"/>
+  {tracer_rect(28, 25, 34, 22, 6, "traceIdx", "#5EEAD4", "3.4s", "0s", 1.4, 0.28, False, 0.95)}
   <text x="45" y="40" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5EEAD4">{index_num}</text>
-  <circle cx="76" cy="36" r="3" fill="{accent}"/>
+  <circle class="live-dot" cx="76" cy="36" r="3" fill="{accent}"/>
   <text x="88" y="41" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">{escape(title)}</text>
   <text x="{w-28}" y="40" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.8">{escape(right_label)}</text>
   <line x1="28" y1="59" x2="{w-28}" y2="59" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>'''
