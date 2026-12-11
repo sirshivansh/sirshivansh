@@ -115,7 +115,7 @@ I am building a structured cloud foundation through **Capgemini AWS Cloud Comput
 </p>
 
 <p align="center">
-  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>386</code> contributions · <code>59</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
+  <sub>Every isometric tower represents one calendar day across the trailing 52 weeks (<code>377</code> contributions · <code>62</code> active days · peak <code>33</code> on Sep 07, 2026).</sub>
 </p>
 
 <br />
@@ -139,5 +139,5 @@ I am building a structured cloud foundation through **Capgemini AWS Cloud Comput
   &nbsp;
   <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Live%20Site-0D9488?style=for-the-badge&amp;logo=vercel&amp;logoColor=5EEAD4&amp;labelColor=070B13" alt="Portfolio" /></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-12</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-11</code></sub>
 </p>
