@@ -71,7 +71,7 @@
 
   <!-- Unified Footer Metrics & Legend -->
   <rect x="28" y="226" width="586" height="56" rx="10" fill="#0B131E" stroke="#ffffff" stroke-opacity="0.09"/>
-  <text x="86" y="252" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#5EEAD4">387</text>
+  <text x="86" y="252" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#5EEAD4">377</text>
   <text x="86" y="270" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#94A3B8">CONTRIBS</text>
   <line x1="145" y1="236" x2="145" y2="272" stroke="#ffffff" stroke-opacity="0.08"/>
 
