@@ -1,79 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
   <defs>
-    <linearGradient id="specBg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="specBg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B101B"/>
       <stop offset="55%" stop-color="#080B12"/>
       <stop offset="100%" stop-color="#06080E"/>
     </linearGradient>
-    <pattern id="specBgDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="0.9" fill="#94A3B8" fill-opacity="0.11"/>
+    <pattern id="specBg_darkDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.95" fill="#94A3B8" fill-opacity="0.11"/>
     </pattern>
-    <linearGradient id="specBgRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+    <linearGradient id="specBg_darkRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
       <stop offset="50%" stop-color="#1E293B" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.30"/>
     </linearGradient>
-    <radialGradient id="specBgGlowA" cx="84%" cy="18%" r="56%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+    <radialGradient id="specBg_darkGlowA" cx="84%" cy="18%" r="56%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.13"/>
       <stop offset="55%" stop-color="#818CF8" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="specBgGlowB" cx="88%" cy="86%" r="52%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.10"/>
+    <radialGradient id="specBg_darkGlowB" cx="88%" cy="86%" r="52%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.11"/>
       <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="specBgTopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="specBg_darkTopSheen" x1="-60%" y1="0%" x2="40%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
-      <stop offset="52%" stop-color="#F8FAFC" stop-opacity="0.90"/>
-      <stop offset="74%" stop-color="#818CF8" stop-opacity="0.80"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F8FAFC" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#818CF8" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+      <animate attributeName="x1" values="-80%;110%" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="20%;210%" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="ribClip_dark">
+      <rect x="28" y="78" width="824" height="12" rx="6"/>
+    </clipPath>
+    <linearGradient id="ribGlint_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <style>
     .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
-    @keyframes borderShimmer {
-      0% { stroke-dashoffset: 1760; opacity: 0.35; }
-      50% { opacity: 0.90; }
-      100% { stroke-dashoffset: 0; opacity: 0.35; }
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
-    }
-    .top-shimmer {
-      stroke-dasharray: 220 880;
-      animation: borderShimmer 8s linear infinite;
-    }
-    .live-dot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: livePulse 2.8s ease-in-out infinite;
-    }
   </style>
 
-  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop (Clean Crisp Rim + Top Shimmer) -->
-  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="url(#specBg)" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgDots)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="url(#specBgRim)" stroke-width="1.1"/>
-  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowA)"/>
-  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowB)"/>
-  <line x1="28" y1="1.25" x2="852" y2="1.25" stroke="url(#specBgTopSheen)" stroke-width="1.8" stroke-linecap="round" class="top-shimmer"/>
+  <!-- Dual-Theme Editorial Bento Frame & SMIL Active Perimeter Beams -->
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="url(#specBg_dark)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBg_darkDots)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="url(#specBg_darkRim)" stroke-width="1.1"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBg_darkGlowA)"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBg_darkGlowB)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="268.24 951.03"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="8.06s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="268.24 951.03"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="8.06s" begin="0s" repeatCount="indefinite"/></rect>
+  <line x1="28" y1="1.25" x2="852" y2="1.25" stroke="url(#specBg_darkTopSheen)" stroke-width="1.8" stroke-linecap="round"/>
   <!-- Flagship Header (17px Title + 12.5px Metadata) -->
   <rect x="28" y="25" width="38" height="26" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
   <text x="47" y="42.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#38BDF8">03</text>
   <circle cx="80" cy="38" r="3.5" fill="#38BDF8"/>
   <text x="93" y="44" class="sans" font-size="17" font-weight="700" fill="#F8FAFC" letter-spacing="0.04em">TECHNOLOGY SPECTRUM</text>
-  <circle cx="734" cy="39" r="6.5" fill="#34D399" fill-opacity="0.22" class="live-dot"/><circle cx="734" cy="39" r="3.4" fill="#34D399" class="live-dot"/><text x="850" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
+  <circle cx="734" cy="39" r="3.4" fill="#34D399" fill-opacity="0.45"><animate attributeName="r" values="3.4;9.4;3.4" dur="2.4s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.65;0;0.65" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="734" cy="39" r="3.4" fill="#34D399"><animate attributeName="opacity" values="0.75;1;0.75" dur="2.4s" repeatCount="indefinite"/></circle><text x="850" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
   <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">26 OWNED REPOS · 6.19 MB</text>
   <line x1="28" y1="64" x2="852" y2="64" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- Proportional Stacked Language Bar -->
+  <!-- Proportional Stacked Language Bar + Moving SMIL Specular Glint -->
   <rect x="28" y="78" width="824" height="12" rx="6" fill="#1E293B"/>
-  <rect x="28.0" y="78" width="291.9" height="12" rx="6" fill="#38BDF8"/><rect x="319.9" y="78" width="154.9" height="12" fill="#FB923C"/><rect x="474.8" y="78" width="128.8" height="12" fill="#C084FC"/><rect x="603.6" y="78" width="90.0" height="12" fill="#FDBA74"/><rect x="693.6" y="78" width="64.0" height="12" fill="#FDE047"/><rect x="757.6" y="78" width="45.6" height="12" fill="#F59E0B"/><rect x="803.2" y="78" width="25.6" height="12" fill="#34D399"/><rect x="828.8" y="78" width="23.2" height="12" fill="#60A5FA"/>
+  <g clip-path="url(#ribClip_dark)">
+    <rect x="28.0" y="78" width="291.9" height="12" rx="6" fill="#38BDF8"/><rect x="319.9" y="78" width="154.9" height="12" fill="#FB923C"/><rect x="474.8" y="78" width="128.8" height="12" fill="#C084FC"/><rect x="603.6" y="78" width="90.0" height="12" fill="#FDBA74"/><rect x="693.6" y="78" width="64.0" height="12" fill="#FDE047"/><rect x="757.6" y="78" width="45.6" height="12" fill="#F59E0B"/><rect x="803.2" y="78" width="25.6" height="12" fill="#34D399"/><rect x="828.8" y="78" width="23.2" height="12" fill="#60A5FA"/>
+    <rect x="-120" y="78" width="140" height="12" fill="url(#ribGlint_dark)">
+      <animate attributeName="x" values="-140;880" dur="4.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- 2x4 Byte Telemetry Matrix -->
   <g>
@@ -83,8 +81,10 @@
     <text x="86" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">TypeScript</text>
     <text x="344" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">6r · 2.19 MB</text>
     <text x="418" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#38BDF8">35.4%</text>
-    <rect x="42" y="144" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="42" y="144" width="133.2" height="3" rx="1.5" fill="#38BDF8"/>
+    <rect x="42" y="144" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="42" y="144" width="133.2" height="3.5" rx="1.75" fill="#38BDF8">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.0s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="448" y="106" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -93,8 +93,10 @@
     <text x="506" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">HTML</text>
     <text x="764" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">12r · 1.16 MB</text>
     <text x="838" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FB923C">18.8%</text>
-    <rect x="462" y="144" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="462" y="144" width="70.7" height="3" rx="1.5" fill="#FB923C"/>
+    <rect x="462" y="144" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="462" y="144" width="70.7" height="3.5" rx="1.75" fill="#FB923C">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="28" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -103,8 +105,10 @@
     <text x="86" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Kotlin</text>
     <text x="344" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 991 KB</text>
     <text x="418" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#C084FC">15.6%</text>
-    <rect x="42" y="200" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="42" y="200" width="58.8" height="3" rx="1.5" fill="#C084FC"/>
+    <rect x="42" y="200" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="42" y="200" width="58.8" height="3.5" rx="1.75" fill="#C084FC">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="448" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -113,8 +117,10 @@
     <text x="506" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Jupyter Notebook</text>
     <text x="764" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 693 KB</text>
     <text x="838" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDBA74">10.9%</text>
-    <rect x="462" y="200" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="462" y="200" width="41.1" height="3" rx="1.5" fill="#FDBA74"/>
+    <rect x="462" y="200" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="462" y="200" width="41.1" height="3.5" rx="1.75" fill="#FDBA74">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="28" y="218" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -123,8 +129,10 @@
     <text x="86" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">JavaScript</text>
     <text x="344" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">12r · 492 KB</text>
     <text x="418" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDE047">7.8%</text>
-    <rect x="42" y="256" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="42" y="256" width="29.2" height="3" rx="1.5" fill="#FDE047"/>
+    <rect x="42" y="256" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="42" y="256" width="29.2" height="3.5" rx="1.75" fill="#FDE047">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.0s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="448" y="218" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -133,8 +141,10 @@
     <text x="506" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Java</text>
     <text x="764" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">4r · 351 KB</text>
     <text x="838" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#F59E0B">5.5%</text>
-    <rect x="462" y="256" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="462" y="256" width="20.8" height="3" rx="1.5" fill="#F59E0B"/>
+    <rect x="462" y="256" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="462" y="256" width="20.8" height="3.5" rx="1.75" fill="#F59E0B">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="28" y="274" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -143,8 +153,10 @@
     <text x="86" y="299.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Python</text>
     <text x="344" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">7r · 197 KB</text>
     <text x="418" y="300" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#34D399">3.1%</text>
-    <rect x="42" y="312" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="42" y="312" width="14.0" height="3" rx="1.5" fill="#34D399"/>
+    <rect x="42" y="312" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="42" y="312" width="14.0" height="3.5" rx="1.75" fill="#34D399">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
   </g>
   <g>
     <rect x="448" y="274" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -153,8 +165,10 @@
     <text x="506" y="299.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">CSS</text>
     <text x="764" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">11r · 171 KB</text>
     <text x="838" y="300" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#60A5FA">2.7%</text>
-    <rect x="462" y="312" width="376" height="3" rx="1.5" fill="#1E293B"/>
-    <rect x="462" y="312" width="14.0" height="3" rx="1.5" fill="#60A5FA"/>
+    <rect x="462" y="312" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
+    <rect x="462" y="312" width="14.0" height="3.5" rx="1.75" fill="#60A5FA">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
   <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE INDEX (PUBLIC REPOS)</text>

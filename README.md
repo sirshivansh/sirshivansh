@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=F1F5F9&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><source media="(prefers-color-scheme: dark)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" /></picture>
   &nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/INDIA%20(IST)-11%3A41%20PM%20IST%20%2826%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INDIA%20(IST)-11%3A50%20PM%20IST%20%2826%20Dec%29-0284C7?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INDIA%20(IST)-11%3A50%20PM%20IST%20%2826%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" /><img src="https://img.shields.io/badge/INDIA%20(IST)-11%3A50%20PM%20IST%20%2826%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" /></picture>
   &nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/INTL%20TIME-18%3A11%20UTC%20%C2%B7%2001%3A11%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INTL%20TIME-18%3A20%20UTC%20%C2%B7%2001%3A20%20PM%20EST-4F46E5?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INTL%20TIME-18%3A20%20UTC%20%C2%B7%2001%3A20%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" /><img src="https://img.shields.io/badge/INTL%20TIME-18%3A20%20UTC%20%C2%B7%2001%3A20%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" /></picture>
 </p>
 
 <p align="center">
@@ -17,14 +17,14 @@
 
 <a id="identity"></a>
 <p align="center">
-  <img src="./assets/hero-identity.svg" width="100%" alt="Shivansh Mishra (@sirshivansh) — Live GitHub Profile Identity" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/hero-identity.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/hero-identity.svg" /><img src="./assets/dark/hero-identity.svg" width="100%" alt="Shivansh Mishra (@sirshivansh) — Live GitHub Profile Identity" /></picture>
 </p>
 
 <br />
 
 <a id="about"></a>
 <p align="center">
-  <img src="./assets/about-bento.svg" width="100%" alt="About Shivansh Mishra — Engineering DNA &amp; Stack Spec" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/about-bento.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/about-bento.svg" /><img src="./assets/dark/about-bento.svg" width="100%" alt="About Shivansh Mishra — Engineering DNA &amp; Stack Spec" /></picture>
 </p>
 
 <br />
@@ -33,7 +33,7 @@
 <h2>Tech Stack</h2>
 
 <p align="center">
-  <img src="./assets/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/tech-spectrum.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/tech-spectrum.svg" /><img src="./assets/dark/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" /></picture>
 </p>
 
 <p align="center">
@@ -43,16 +43,16 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="36" height="36" alt="Python" title="Python" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="36" height="36" alt="Kotlin" title="Kotlin" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="36" height="36" alt="React" title="React" /> &nbsp;
-  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="36" height="36" alt="Next.js" title="Next.js" /> &nbsp;
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nextjs&amp;theme=light" /><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" /><img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="36" height="36" title="Next.js" alt="Next.js" /></picture> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="36" height="36" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="36" height="36" alt="Node.js" title="Node.js" /> &nbsp;
-  <img src="https://cdn.simpleicons.org/express/F8FAFC" width="34" height="34" alt="Express" title="Express" /> &nbsp;
-  <img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="34" height="34" alt="Fastify" title="Fastify" /> &nbsp;
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/express/0F172A" /><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/express/F8FAFC" /><img src="https://cdn.simpleicons.org/express/F8FAFC" width="34" height="34" title="Express" alt="Express" /></picture> &nbsp;
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/fastify/0F172A" /><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/fastify/F8FAFC" /><img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="34" height="34" title="Fastify" alt="Fastify" /></picture> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="36" height="36" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="36" height="36" alt="MySQL" title="MySQL" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="36" height="36" alt="MongoDB" title="MongoDB" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="36" height="36" alt="Redis" title="Redis" /> &nbsp;
-  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="36" height="36" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws&amp;theme=light" /><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws&amp;theme=dark" /><img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="36" height="36" title="AWS Cloud" alt="AWS Cloud" /></picture> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="36" height="36" alt="Docker" title="Docker" /> &nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="36" height="36" alt="Linux" title="Linux" />
 </p>
@@ -63,15 +63,15 @@
 <h2>Featured Projects</h2>
 
 <p align="center">
-  <img src="./assets/project-atlas.svg" width="100%" alt="Pinned Systems Atlas Summary" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/project-atlas.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/project-atlas.svg" /><img src="./assets/dark/project-atlas.svg" width="100%" alt="Pinned Systems Atlas Summary" /></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/sirshivansh/brain-byte"><img src="./assets/card-0.svg" width="49%" alt="brain-byte: AI SOC analyst co-pilot correlating firewall, server &amp; cloud logs via React &amp; spaCy NLP." /></a> <a href="https://github.com/sirshivansh/crowdsense-ai"><img src="./assets/card-1.svg" width="49%" alt="crowdsense-ai: Real-time crowd intelligence with live density heatmaps, AI alerts &amp; smart routing." /></a>
+  <a href="https://github.com/sirshivansh/brain-byte"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-0.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-0.svg" /><img src="./assets/dark/card-0.svg" width="49%" alt="brain-byte: AI SOC analyst co-pilot correlating firewall, server &amp; cloud logs via React &amp; spaCy NLP." /></picture></a> <a href="https://github.com/sirshivansh/crowdsense-ai"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-1.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-1.svg" /><img src="./assets/dark/card-1.svg" width="49%" alt="crowdsense-ai: Real-time crowd intelligence with live density heatmaps, AI alerts &amp; smart routing." /></picture></a>
   <br />
-  <a href="https://github.com/sirshivansh/vote-route"><img src="./assets/card-2.svg" width="49%" alt="vote-route: AI civic election dashboard turning ECI booth data into personalized voter roadmaps." /></a> <a href="https://github.com/sirshivansh/ExamAce"><img src="./assets/card-3.svg" width="49%" alt="ExamAce: Full-stack AI exam prep monorepo with Tesseract OCR, PDF parsing &amp; study planning." /></a>
+  <a href="https://github.com/sirshivansh/vote-route"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-2.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-2.svg" /><img src="./assets/dark/card-2.svg" width="49%" alt="vote-route: AI civic election dashboard turning ECI booth data into personalized voter roadmaps." /></picture></a> <a href="https://github.com/sirshivansh/ExamAce"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-3.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-3.svg" /><img src="./assets/dark/card-3.svg" width="49%" alt="ExamAce: Full-stack AI exam prep monorepo with Tesseract OCR, PDF parsing &amp; study planning." /></picture></a>
   <br />
-  <a href="https://github.com/sirshivansh/pomodoro-focus"><img src="./assets/card-4.svg" width="49%" alt="pomodoro-focus: Cloud-synced Pomodoro suite built with React, TypeScript, Express &amp; Neon PostgreSQL." /></a> <a href="https://github.com/sirshivansh/moocfiJava"><img src="./assets/card-5.svg" width="49%" alt="moocfiJava: Complete University of Helsinki MOOC.fi Java Programming I &amp; II OOP problem solutions." /></a>
+  <a href="https://github.com/sirshivansh/pomodoro-focus"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-4.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-4.svg" /><img src="./assets/dark/card-4.svg" width="49%" alt="pomodoro-focus: Cloud-synced Pomodoro suite built with React, TypeScript, Express &amp; Neon PostgreSQL." /></picture></a> <a href="https://github.com/sirshivansh/moocfiJava"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/card-5.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-5.svg" /><img src="./assets/dark/card-5.svg" width="49%" alt="moocfiJava: Complete University of Helsinki MOOC.fi Java Programming I &amp; II OOP problem solutions." /></picture></a>
 </p>
 
 <details>
@@ -90,7 +90,7 @@
 
 <a id="cloud"></a>
 <p align="center">
-  <img src="./assets/cloud-credentials.svg" width="100%" alt="Cloud &amp; Credentials — Capgemini AWS, Anudip DeepTech Java, MOOC.fi" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/cloud-credentials.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/cloud-credentials.svg" /><img src="./assets/dark/cloud-credentials.svg" width="100%" alt="Cloud &amp; Credentials — Capgemini AWS, Anudip DeepTech Java, MOOC.fi" /></picture>
 </p>
 
 <p align="center">
@@ -103,21 +103,21 @@
 <h2>Activity &amp; Momentum</h2>
 
 <p align="center">
-  <img src="./assets/contribution-city.svg" width="100%" alt="Unified 3D Isometric Contribution Skyline &amp; 52-Week Heatmap for @sirshivansh" />
+  <picture><source media="(prefers-color-scheme: light)" srcset="./assets/light/contribution-city.svg" /><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/contribution-city.svg" /><img src="./assets/dark/contribution-city.svg" width="100%" alt="Unified 3D Isometric Contribution Skyline &amp; 52-Week Heatmap for @sirshivansh" /></picture>
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>532</code> contributions · <code>84</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>533</code> contributions · <code>84</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
 
 <p align="center">
-  <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&amp;logo=vercel&amp;logoColor=38BDF8" alt="Portfolio" /></a>
+  <a href="https://personal-portfolio-shivansh.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Portfolio-E2E8F0?style=for-the-badge&amp;logo=vercel&amp;logoColor=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&amp;logo=vercel&amp;logoColor=38BDF8" /><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&amp;logo=vercel&amp;logoColor=38BDF8" alt="Portfolio" /></picture></a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/shivanshconnection/"><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&amp;logo=linkedin&amp;logoColor=818CF8" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/shivanshconnection/"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/LinkedIn-E2E8F0?style=for-the-badge&amp;logo=linkedin&amp;logoColor=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&amp;logo=linkedin&amp;logoColor=818CF8" /><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&amp;logo=linkedin&amp;logoColor=818CF8" alt="LinkedIn" /></picture></a>
   &nbsp;
-  <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></a>
+  <a href="mailto:shivanshconnection@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Email-E2E8F0?style=for-the-badge&amp;logo=gmail&amp;logoColor=059669" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" /><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></picture></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-26</code> &nbsp;·&nbsp; <code>Synced: 11:41 PM IST (26 Dec) | 18:11 UTC</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-26</code> &nbsp;·&nbsp; <code>Synced: 11:50 PM IST (26 Dec) | 18:20 UTC</code></sub>
 </p>

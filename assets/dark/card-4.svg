@@ -1,31 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="214" viewBox="0 0 432 214" role="img" aria-label="pomodoro-focus spotlight card">
   <defs>
-    <linearGradient id="cbg4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1322"/>
-      <stop offset="100%" stop-color="#07090F"/>
+    <linearGradient id="cbg4_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#06080E"/>
     </linearGradient>
-    <radialGradient id="cglow4" cx="15%" cy="12%" r="60%">
+    <radialGradient id="cglow4_dark" cx="15%" cy="12%" r="60%">
       <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
     .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
   </style>
-  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="url(#cbg4)" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="1.5" y="1.5" width="429" height="211" rx="13" fill="url(#cglow4)"/>
-  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#A78BFA" stroke-opacity="0.26" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="url(#cbg4_dark)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="429" height="211" rx="13" fill="url(#cglow4_dark)"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#A78BFA" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#A78BFA" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="2.8s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#A78BFA" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="2.8s" repeatCount="indefinite"/></rect>
   <rect x="22" y="1" width="68" height="3" rx="1.5" fill="#A78BFA"/>
 
   <!-- Category Pill & Metrics -->
-  <rect x="22" y="20" width="164" height="24" rx="6" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.40"/>
+  <rect x="22" y="20" width="164" height="24" rx="6" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.45"/>
   <text x="32" y="36.5" class="mono" font-size="12" font-weight="700" fill="#A78BFA">FOCUS · FULL STACK</text>
   <text x="410" y="36.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#94A3B8">★ 0  <tspan fill="#94A3B8">⑂ 0  <tspan fill="#A78BFA">↗</tspan></tspan></text>
 
-  <!-- Repo Title + Domain Micro-Diagram -->
+  <!-- Repo Title + Animated Domain Micro-Diagram -->
   <text x="22" y="80" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">pomodoro-focus</text>
-  <rect x="352" y="54" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/><circle cx="381" cy="72" r="11" fill="none" stroke="#1E293B" stroke-width="3"/><path d="M381 61 A11 11 0 1 1 371 77" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+  <rect x="352" y="54" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/><circle cx="381" cy="72" r="11" fill="none" stroke="#1E293B" stroke-width="3"/><path d="M381 61 A11 11 0 1 1 371 77" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 381 72" to="360 381 72" dur="6s" repeatCount="indefinite"/></path>
 
   <!-- Complete Brief Description -->
   <text x="22" y="114" class="sans" font-size="13.5" fill="#CBD5E1">Cloud-synced Pomodoro suite built with React,</text>

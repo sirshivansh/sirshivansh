@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="256" viewBox="0 0 880 256" role="img" aria-label="About Shivansh Mishra engineering spec">
+  <defs>
+    <linearGradient id="aboutBg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="55%" stop-color="#080B12"/>
+      <stop offset="100%" stop-color="#06080E"/>
+    </linearGradient>
+    <pattern id="aboutBg_darkDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.95" fill="#94A3B8" fill-opacity="0.11"/>
+    </pattern>
+    <linearGradient id="aboutBg_darkRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.30"/>
+    </linearGradient>
+    <radialGradient id="aboutBg_darkGlowA" cx="22%" cy="28%" r="56%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.13"/>
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aboutBg_darkGlowB" cx="88%" cy="86%" r="52%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aboutBg_darkTopSheen" x1="-60%" y1="0%" x2="40%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F8FAFC" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#818CF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+      <animate attributeName="x1" values="-80%;110%" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="20%;210%" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
+  </style>
+
+  <!-- Dual-Theme Editorial Bento Frame & SMIL Active Perimeter Beams -->
+  <rect x="0.75" y="0.75" width="878.5" height="254.5" rx="16" fill="url(#aboutBg_dark)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="877" height="253" rx="15" fill="url(#aboutBg_darkDots)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="254.5" rx="16" fill="none" stroke="url(#aboutBg_darkRim)" stroke-width="1.1"/>
+  <rect x="1.5" y="1.5" width="877" height="253" rx="15" fill="url(#aboutBg_darkGlowA)"/>
+  <rect x="1.5" y="1.5" width="877" height="253" rx="15" fill="url(#aboutBg_darkGlowB)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="254.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="246.24 873.03"><animate attributeName="stroke-dashoffset" from="0" to="-2238.53" dur="8.06s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="878.5" height="254.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="246.24 873.03"><animate attributeName="stroke-dashoffset" from="0" to="-2238.53" dur="8.06s" begin="0s" repeatCount="indefinite"/></rect>
+  <line x1="28" y1="1.25" x2="852" y2="1.25" stroke="url(#aboutBg_darkTopSheen)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Left Editorial Bio Bento -->
+  <rect x="24" y="24" width="408" height="208" rx="14" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+  <rect x="42" y="42" width="142" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.42"/>
+  <text x="52" y="58.5" class="mono" font-size="12" font-weight="700" fill="#38BDF8">02 · ABOUT &amp; DNA</text>
+  <text x="42" y="96" class="sans" font-size="20" font-weight="800" fill="#F8FAFC">Engineering &amp; Cloud Focus</text>
+
+  <circle cx="46" cy="130" r="3.4" fill="#38BDF8" fill-opacity="0.45"><animate attributeName="r" values="3.4;9.4;3.4" dur="2.8s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.65;0;0.65" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="46" cy="130" r="3.4" fill="#38BDF8"><animate attributeName="opacity" values="0.75;1;0.75" dur="2.8s" repeatCount="indefinite"/></circle>
+  <text x="58" y="134" class="sans" font-size="13.5" fill="#CBD5E1">Final-year <tspan font-weight="700" fill="#F8FAFC">CSE</tspan> · University of Mumbai.</text>
+
+  <circle cx="46" cy="164" r="3.4" fill="#818CF8" fill-opacity="0.45"><animate attributeName="r" values="3.4;9.4;3.4" dur="3.2s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.65;0;0.65" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="46" cy="164" r="3.4" fill="#818CF8"><animate attributeName="opacity" values="0.75;1;0.75" dur="3.2s" repeatCount="indefinite"/></circle>
+  <text x="58" y="168" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Java, SQL, React</tspan> &amp; Node.js apps.</text>
+
+  <circle cx="46" cy="198" r="3.4" fill="#34D399" fill-opacity="0.45"><animate attributeName="r" values="3.4;9.4;3.4" dur="3.6s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.65;0;0.65" dur="3.6s" repeatCount="indefinite"/></circle><circle cx="46" cy="198" r="3.4" fill="#34D399"><animate attributeName="opacity" values="0.75;1;0.75" dur="3.6s" repeatCount="indefinite"/></circle>
+  <text x="58" y="202" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Capgemini AWS</tspan> · Docker &amp; Hackathons.</text>
+
+  <!-- Right Terminal Spec Bento (stack.yaml with live blinking cursor) -->
+  <rect x="446" y="24" width="410" height="208" rx="14" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
+  <path d="M460 24 H842 Q856 24 856 38 V58 H446 V38 Q446 24 460 24 Z" fill="#07090F"/>
+  <line x1="446" y1="58" x2="856" y2="58" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="466" cy="41" r="4.5" fill="#F87171" fill-opacity="0.80"/>
+  <circle cx="482" cy="41" r="4.5" fill="#FBBF24" fill-opacity="0.80"/>
+  <circle cx="498" cy="41" r="4.5" fill="#34D399" fill-opacity="0.80"/>
+  <text x="838" y="45" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">~/sirshivansh/stack.yaml</text>
+
+  <text x="464" y="86" class="mono" font-size="12" fill="#818CF8">roles:    <tspan fill="#F8FAFC">[SDE, Java, Full-Stack, AWS]</tspan></text>
+  <text x="464" y="112" class="mono" font-size="12" fill="#818CF8">backend:  <tspan fill="#38BDF8">Java · Node · Express · Fastify</tspan></text>
+  <text x="464" y="138" class="mono" font-size="12" fill="#818CF8">frontend: <tspan fill="#38BDF8">React · Next.js · TypeScript</tspan></text>
+  <text x="464" y="164" class="mono" font-size="12" fill="#818CF8">data:     <tspan fill="#CBD5E1">Postgres · MySQL · Mongo · Redis</tspan></text>
+  <text x="464" y="190" class="mono" font-size="12" fill="#818CF8">cloud:    <tspan fill="#FBBF24">AWS (IAM, EC2, S3, VPC, Lambda)</tspan></text>
+  <text x="464" y="216" class="mono" font-size="12" fill="#818CF8">status:   <tspan fill="#34D399">shipping · open_to_internships</tspan></text>
+  <rect x="763" y="205" width="7" height="14" rx="1.5" fill="#34D399">
+    <animate attributeName="opacity" values="1;0;1" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
+</svg>

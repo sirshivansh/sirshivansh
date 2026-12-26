@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="214" viewBox="0 0 432 214" role="img" aria-label="moocfiJava spotlight card">
+  <defs>
+    <linearGradient id="cbg5_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#06080E"/>
+    </linearGradient>
+    <radialGradient id="cglow5_dark" cx="15%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
+  </style>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="url(#cbg5_dark)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="429" height="211" rx="13" fill="url(#cglow5_dark)"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#FBBF24" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#FBBF24" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="3.5s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#FBBF24" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="3.5s" repeatCount="indefinite"/></rect>
+  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="#FBBF24"/>
+
+  <!-- Category Pill & Metrics -->
+  <rect x="22" y="20" width="132" height="24" rx="6" fill="#0F172A" stroke="#FBBF24" stroke-opacity="0.45"/>
+  <text x="32" y="36.5" class="mono" font-size="12" font-weight="700" fill="#FBBF24">JAVA OOP · DSA</text>
+  <text x="410" y="36.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#FBBF24">★ 1  <tspan fill="#94A3B8">⑂ 0  <tspan fill="#FBBF24">↗</tspan></tspan></text>
+
+  <!-- Repo Title + Animated Domain Micro-Diagram -->
+  <text x="22" y="80" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">moocfiJava</text>
+  <rect x="352" y="54" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/><rect x="374" y="61" width="14" height="7" rx="2" fill="#FBBF24"/><line x1="381" y1="68" x2="381" y2="75" stroke="#64748B" stroke-width="1.4"/><line x1="367" y1="75" x2="395" y2="75" stroke="#64748B" stroke-width="1.4"/><rect x="361" y="76" width="12" height="7" rx="2" fill="#FBBF24"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite"/></rect><rect x="389" y="76" width="12" height="7" rx="2" fill="#FBBF24"><animate attributeName="opacity" values="1;0.5;1" dur="2.2s" repeatCount="indefinite"/></rect>
+
+  <!-- Complete Brief Description -->
+  <text x="22" y="114" class="sans" font-size="13.5" fill="#CBD5E1">Complete University of Helsinki MOOC.fi Java</text>
+  <text x="22" y="135" class="sans" font-size="13.5" fill="#94A3B8">Programming I &amp; II OOP problem solutions.</text>
+
+  <!-- Language Proportion Bar & Footer -->
+  <rect x="22" y="158" width="388.0" height="4" rx="2" fill="#1E293B"/>
+  <rect x="22.0" y="158" width="388.0" height="4" rx="2" fill="#F59E0B"/>
+  <circle cx="26" cy="183" r="3.5" fill="#F59E0B"/><text x="34" y="187" class="mono" font-size="12" font-weight="600" fill="#CBD5E1">Java <tspan fill="#94A3B8">100%</tspan></text>
+  <text x="410" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">JUL 2026</text>
+</svg>
