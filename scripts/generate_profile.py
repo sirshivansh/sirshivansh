@@ -561,33 +561,36 @@ def tracer_circle(cx, cy, r, anim_name, color, duration="6s", delay="0s", stroke
 
 
 def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs="", extra_css=""):
-    """Cyber-Slate (#090D16) glass frame with top-border gradient shimmer and subtle outer tracers."""
+    """Obsidian Editorial Bento shell (#07090F) with blueprint dot-matrix and top-border shimmer."""
     return f'''  <defs>
     <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="48%" stop-color="#090D16"/>
-      <stop offset="100%" stop-color="#070A12"/>
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="55%" stop-color="#080B12"/>
+      <stop offset="100%" stop-color="#06080E"/>
     </linearGradient>
+    <pattern id="{grad_id}Dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#94A3B8" fill-opacity="0.11"/>
+    </pattern>
     <linearGradient id="{grad_id}Rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
       <stop offset="50%" stop-color="#1E293B" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.26"/>
     </linearGradient>
     <radialGradient id="{grad_id}GlowA" cx="{glow_cx}" cy="{glow_cy}" r="56%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="{grad_id}GlowB" cx="88%" cy="86%" r="52%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.12"/>
-      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.10"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="{grad_id}TopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.85"/>
-      <stop offset="52%" stop-color="#F8FAFC" stop-opacity="0.95"/>
-      <stop offset="75%" stop-color="#818CF8" stop-opacity="0.85"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="52%" stop-color="#F8FAFC" stop-opacity="0.90"/>
+      <stop offset="74%" stop-color="#818CF8" stop-opacity="0.80"/>
       <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
     </linearGradient>{extra_defs}
   </defs>
@@ -597,7 +600,7 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
     .mono {{ font-family: {FONT_MONO}; letter-spacing: 0.02em; }}
     @keyframes borderShimmer {{
       0% {{ stroke-dashoffset: {w * 2}; opacity: 0.35; }}
-      50% {{ opacity: 0.95; }}
+      50% {{ opacity: 0.90; }}
       100% {{ stroke-dashoffset: 0; opacity: 0.35; }}
     }}
     @keyframes livePulse {{
@@ -615,16 +618,14 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
     }}{extra_css}
   </style>
 
-  <!-- Cyber-Slate Card Shell & Soft Inner Radial Glows -->
+  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop -->
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{grad_id})" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}Dots)"/>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="none" stroke="url(#{grad_id}Rim)" stroke-width="1"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowA)"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowB)"/>
-  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", "#38BDF8", "11s", "0s", 1.8, 0.13, True, 0.90)}
-  <!-- Top Gradient Shimmer Border (8s linear infinite) -->
-  <line x1="24" y1="1.25" x2="{w-24}" y2="1.25" stroke="url(#{grad_id}TopSheen)" stroke-width="1.8" stroke-linecap="round" class="top-shimmer"/>
-  <!-- Recessed Inner Glass Panel -->
-  <rect x="14" y="14" width="{w-28}" height="{h-28}" rx="12" fill="#0D1322" fill-opacity="0.58" stroke="#1E293B" stroke-width="1"/>'''
+  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", "#38BDF8", "12s", "0s", 1.6, 0.12, True, 0.85)}
+  <line x1="24" y1="1.25" x2="{w-24}" y2="1.25" stroke="url(#{grad_id}TopSheen)" stroke-width="1.6" stroke-linecap="round" class="top-shimmer"/>'''
 
 
 def card_header(w, index_num, title, right_label, accent="#38BDF8", show_live=False):
@@ -649,127 +650,183 @@ def card_header(w, index_num, title, right_label, accent="#38BDF8", show_live=Fa
 
 
 # ---------------------------------------------------------------------------
-# 1. hero-identity.svg (01 // IDENTITY BANNER — Flagship Cyber-Slate UI)
+# 1. hero-identity.svg (01 // ASYMMETRIC OBSIDIAN HERO BENTO)
 # ---------------------------------------------------------------------------
 def build_hero(ctx):
-    w, h = 880, 368
+    w, h = 880, 364
     total_bytes = sum(ctx["lang_bytes"].values()) or 1
     top4 = sorted(ctx["lang_bytes"].items(), key=lambda x: -x[1])[:4]
 
-    pill_x = 198
+    pill_x = 42
     pills_svg = []
-    for idx, (name, bcount) in enumerate(top4):
+    for name, bcount in top4:
         pct = (bcount / total_bytes) * 100.0
         label = "Jupyter" if name == "Jupyter Notebook" else name
         color = LANG_COLORS.get(name) or ctx["lang_colors_api"].get(name) or "#38BDF8"
-        pw = max(112, int(len(label) * 8.2 + 64))
+        pw = max(94, int(len(label) * 7.6 + 52))
         pills_svg.append(
-            f'<rect x="{pill_x}" y="192" width="{pw}" height="32" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>'
-            f'<rect x="{pill_x}" y="192" width="{pw}" height="32" rx="16" fill="none" stroke="{color}" stroke-opacity="0.38" stroke-width="1"/>'
-            f'<circle cx="{pill_x + 15}" cy="208" r="4" fill="{color}"/>'
-            f'<text x="{pill_x + 26}" y="212.5" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">{escape(label)} <tspan fill="{color}" font-weight="700">{pct:.0f}%</tspan></text>'
+            f'<rect x="{pill_x}" y="280" width="{pw}" height="32" rx="16" fill="#0D1322" stroke="{color}" stroke-opacity="0.38" stroke-width="1"/>'
+            f'<circle cx="{pill_x + 14}" cy="296" r="3.8" fill="{color}"/>'
+            f'<text x="{pill_x + 24}" y="300.5" class="mono" font-size="12" font-weight="600" fill="#F8FAFC">{escape(label)} <tspan fill="{color}" font-weight="700">{pct:.0f}%</tspan></text>'
         )
-        pill_x += pw + 10
+        pill_x += pw + 8
 
-    bio_lines = wrap_lines(ctx["bio"], max_chars=48, max_lines=2)
-    bio_l1 = bio_lines[0] if len(bio_lines) > 0 else ""
+    bio_lines = wrap_lines(ctx["bio"], max_chars=44, max_lines=2)
+    bio_l1 = bio_lines[0] if len(bio_lines) > 0 else "Computer Engineering Student · University of Mumbai"
     bio_l2 = bio_lines[1] if len(bio_lines) > 1 else ""
-    loc_text = f" · {escape(ctx['location'])}" if ctx["location"] else ""
+    loc_label = escape(ctx["location"] or "Mumbai, India")
 
-    if bio_l2:
-        bio_l2_svg = (
-            f'<path d="M203 151 L205 155.5 L209.5 157.5 L205 159.5 L203 164 L201 159.5 L196.5 157.5 L201 155.5 Z" fill="#38BDF8"/>'
-            f'<text x="216" y="162" class="sans" font-size="14" fill="#94A3B8">{escape(bio_l2)}<tspan class="mono" font-size="13" font-weight="600" fill="#38BDF8">{loc_text}</tspan></text>'
-        )
-    else:
-        bio_l2_svg = f'<text x="198" y="162" class="mono" font-size="13" font-weight="600" fill="#38BDF8">{escape(ctx["location"])}</text>'
+    # Weekly 16-week sparkline on right bento card (x=688..836, y=68..154)
+    recent_w = ctx["weeks"][-16:]
+    w_totals = [sum(d["contributionCount"] for d in wk["contributionDays"]) for wk in recent_w]
+    w_max = max(1, max(w_totals))
+    sx0, sx1 = 688.0, 836.0
+    sy_base, sy_top = 156.0, 74.0
+    step_x = (sx1 - sx0) / max(1, len(w_totals) - 1)
+    pts = []
+    for wi, val in enumerate(w_totals):
+        px = sx0 + wi * step_x
+        py = sy_base - (val / w_max) * (sy_base - sy_top)
+        pts.append((px, py))
+    line_pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    area_pts = f"{sx0:.1f},{sy_base:.1f} {line_pts} {sx1:.1f},{sy_base:.1f}"
+    last_px, last_py = pts[-1]
 
     extra_defs = '''
     <clipPath id="avatarClip">
-      <circle cx="108" cy="122" r="56"/>
+      <circle cx="94" cy="116" r="46"/>
     </clipPath>
     <radialGradient id="avatarHalo" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
       <stop offset="65%" stop-color="#818CF8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="sparkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="heroNumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
-      <stop offset="45%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
     </linearGradient>'''
 
-    stats = [
-        (str(ctx["owned_repo_count"]), "OWNED REPOS", "#F8FAFC", "#38BDF8"),
-        (str(ctx["total_repos"]), "PUBLIC REPOS", "#F8FAFC", "#818CF8"),
-        (str(ctx["total_contributions"]), "52W CONTRIBS", "#34D399", "#34D399"),
-        (str(ctx["active_days"]), "ACTIVE DAYS", "#38BDF8", "#38BDF8"),
-        (str(ctx["followers"]), "FOLLOWERS", "#F8FAFC", "#818CF8"),
+    micro_tiles = [
+        (546, 200, "PUBLIC REPOS", str(ctx["total_repos"]), f"{ctx['owned_repo_count']} owned", "#F8FAFC", "#38BDF8"),
+        (707, 200, "EARNED STARS", str(ctx["owned_stars"]), f"{ctx['total_stars']} total", "#FBBF24", "#FBBF24"),
+        (546, 274, "ACTIVE DAYS", str(ctx["active_days"]), f"peak {ctx['peak_day']['contributionCount']}/d", "#38BDF8", "#34D399"),
+        (707, 274, "FOLLOWERS", str(ctx["followers"]), f"{ctx['best_streak']}d streak", "#818CF8", "#818CF8"),
     ]
-    stat_cards = []
-    sw, sg = 156, 11
-    sx0 = 28
-    for i, (val, lbl, col, top_bar) in enumerate(stats):
-        sx = sx0 + i * (sw + sg)
-        stat_cards.append(
-            f'<rect x="{sx}" y="250" width="{sw}" height="88" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>'
-            f'<rect x="{sx + 56}" y="250" width="44" height="2.5" rx="1.25" fill="{top_bar}" fill-opacity="0.85"/>'
-            f'<text x="{sx + sw/2:.1f}" y="290" text-anchor="middle" class="sans" font-size="28" font-weight="800" fill="{col}">{val}</text>'
-            f'<text x="{sx + sw/2:.1f}" y="318" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">{lbl}</text>'
+    tiles_svg = []
+    for tx, ty, lbl, val, sub, val_col, bar_col in micro_tiles:
+        tiles_svg.append(
+            f'<rect x="{tx}" y="{ty}" width="149" height="66" rx="12" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>'
+            f'<rect x="{tx + 14}" y="{ty}" width="36" height="2.5" rx="1.25" fill="{bar_col}" fill-opacity="0.85"/>'
+            f'<text x="{tx + 14}" y="{ty + 24}" class="mono" font-size="12" font-weight="600" fill="#94A3B8">{lbl}</text>'
+            f'<text x="{tx + 14}" y="{ty + 52}" class="sans" font-size="23" font-weight="800" fill="{val_col}">{val}</text>'
+            f'<text x="{tx + 135}" y="{ty + 51}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">{escape(sub)}</text>'
         )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub profile header for {escape(ctx['login'])}">
-{card_shell(w, h, "heroBg", "14%", "20%", extra_defs)}
+{card_shell(w, h, "heroBg", "18%", "22%", extra_defs)}
 
-  <!-- Subtle Technical Arc -->
-  <path d="M190 62 Q400 22 610 64" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2"/>
+  <!-- Left Bento Identity Panel -->
+  <rect x="24" y="24" width="508" height="316" rx="14" fill="#0D1322" fill-opacity="0.82" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- Top Telemetry Eyebrow with Pulsing LIVE TELEMETRY Dot -->
-  <rect x="198" y="28" width="38" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="217" y="44.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#38BDF8">01</text>
-  <text x="248" y="44.5" class="mono" font-size="13" font-weight="700" fill="#F8FAFC">@{escape(ctx['login'].upper())}</text>
-  <circle cx="378" cy="40" r="6" fill="#34D399" fill-opacity="0.24" class="live-dot"/>
-  <circle cx="378" cy="40" r="3.4" fill="#34D399" class="live-dot"/>
-  <text x="390" y="44.5" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
+  <!-- Top Status Row inside Left Bento -->
+  <circle cx="48" cy="48" r="6" fill="#34D399" fill-opacity="0.24" class="live-dot"/>
+  <circle cx="48" cy="48" r="3.4" fill="#34D399" class="live-dot"/>
+  <text x="61" y="52.5" class="mono" font-size="12.5" font-weight="700" fill="#34D399">OPEN TO SDE · JAVA · FULL-STACK · AWS</text>
 
-  <!-- Right Star & Impact Crest -->
-  <circle cx="776" cy="116" r="70" fill="url(#avatarHalo)"/>
-  <circle cx="776" cy="116" r="64" fill="#0F172A" fill-opacity="0.92" stroke="#1E293B" stroke-width="1.2"/>
-  <circle cx="776" cy="116" r="56" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>
-  <text x="776" y="114" text-anchor="middle" class="sans" font-size="38" font-weight="800" fill="url(#starGrad)">{ctx['owned_stars']}</text>
-  <text x="776" y="138" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">OWNED STARS</text>
-  <text x="776" y="157" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#FBBF24">{ctx['total_stars']} TOTAL</text>
+  <!-- Avatar Portrait & Calm Orbital Ring -->
+  <circle cx="94" cy="126" r="62" fill="url(#avatarHalo)"/>
+  <circle cx="94" cy="126" r="52" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1.2"/>
+  {tracer_circle(94, 126, 52, "traceAvatarRing", "#38BDF8", "6.5s", "0s", 1.8, 0.18, True, 0.90)}
+  <circle cx="94" cy="126" r="48" fill="#07090F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,{ctx['avatar_b64']}" x="48" y="80" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 
-  <!-- Left Luminous Avatar Portrait (Active Orbital Ring Preserved) -->
-  <circle cx="108" cy="122" r="76" fill="url(#avatarHalo)"/>
-  <circle cx="108" cy="122" r="63" fill="none" stroke="#818CF8" stroke-opacity="0.26" stroke-width="1.2"/>
-  {tracer_circle(108, 122, 63, "traceAvatarRing", "#38BDF8", "6s", "0s", 1.8, 0.18, True, 0.92)}
-  <circle cx="108" cy="122" r="58" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="2"/>
-  <image href="data:image/jpeg;base64,{ctx['avatar_b64']}" x="52" y="66" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+  <!-- Big Editorial Display Wordmark -->
+  <text x="160" y="108" class="sans" font-size="35" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">{escape(ctx['name'])}</text>
+  <text x="160" y="133" class="mono" font-size="13" font-weight="600" fill="#38BDF8">@{escape(ctx['login'])} <tspan fill="#64748B">·</tspan> <tspan fill="#94A3B8">{loc_label}</tspan></text>
+  <text x="160" y="160" class="sans" font-size="13.5" font-weight="500" fill="#CBD5E1">{escape(bio_l1)}</text>
+  <text x="160" y="182" class="sans" font-size="13.5" font-weight="500" fill="#94A3B8">{escape(bio_l2)}</text>
 
-  <!-- Avatar Live Pill -->
-  <rect x="38" y="194" width="140" height="28" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <circle cx="54" cy="208" r="3.6" fill="#34D399" class="live-dot"/>
-  <text x="66" y="212.5" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">@{escape(ctx['login'][:11])}</text>
-
-  <!-- Big Display Identity -->
-  <text x="198" y="102" class="sans" font-size="38" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">{escape(ctx['name'])}</text>
-  <text x="198" y="135" class="sans" font-size="15" font-weight="600" fill="#CBD5E1">{escape(bio_l1)}</text>
-  {bio_l2_svg}
+  <!-- Subtle Horizontal Rule & Top 4 Languages -->
+  <line x1="42" y1="204" x2="514" y2="204" stroke="#1E293B" stroke-width="1"/>
+  <text x="42" y="229" class="mono" font-size="12" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES BY PUBLIC CODE VOLUME</text>
+  <text x="42" y="256" class="sans" font-size="14" font-weight="600" fill="#F8FAFC">University of Mumbai · Computer Engineering (Final Year)</text>
   {"".join(pills_svg)}
 
-  <!-- Bottom 5 Elevated Stat Cards -->
-  {"".join(stat_cards)}
+  <!-- Top-Right Bento Sparkline KPI Card -->
+  <rect x="546" y="24" width="310" height="164" rx="14" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+  <text x="566" y="52" class="mono" font-size="12.5" font-weight="700" fill="#38BDF8">52W OUTPUT</text>
+  <text x="836" y="52" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">16W TREND</text>
+  <text x="566" y="108" class="sans" font-size="44" font-weight="800" fill="url(#heroNumGrad)">{ctx['total_contributions']}</text>
+  <text x="566" y="132" class="sans" font-size="13" font-weight="500" fill="#94A3B8">total contributions</text>
+  <text x="566" y="164" class="mono" font-size="12" font-weight="600" fill="#34D399">ACTIVE STREAK: {ctx['cur_streak']}d</text>
+
+  <!-- Live 16-Week Sparkline Area -->
+  <polygon points="{area_pts}" fill="url(#sparkFill)"/>
+  <polyline points="{line_pts}" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{last_px:.1f}" cy="{last_py:.1f}" r="5" fill="#38BDF8" fill-opacity="0.28" class="live-dot"/>
+  <circle cx="{last_px:.1f}" cy="{last_py:.1f}" r="3" fill="#F8FAFC"/>
+
+  <!-- Bottom-Right 2x2 Asymmetric Micro-Tiles -->
+  {"".join(tiles_svg)}
 </svg>
 '''
     write_svg("hero-identity.svg", svg)
 
 
 # ---------------------------------------------------------------------------
-# 2. tech-spectrum.svg (02 // TECHNOLOGY SPECTRUM — Clean One-Per-Line Rows)
+# 2. about-bento.svg (02 // ENGINEERING DNA & TERMINAL SPEC)
+# ---------------------------------------------------------------------------
+def build_about_bento(ctx):
+    w, h = 880, 248
+    loc = escape(ctx["location"] or "Mumbai, Maharashtra")
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Shivansh Mishra engineering spec">
+{card_shell(w, h, "aboutBg", "22%", "28%")}
+
+  <!-- Left Editorial Bio Bento -->
+  <rect x="24" y="24" width="428" height="200" rx="14" fill="#0D1322" fill-opacity="0.86" stroke="#1E293B" stroke-width="1"/>
+  <rect x="42" y="42" width="142" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.40"/>
+  <text x="52" y="58.5" class="mono" font-size="12" font-weight="700" fill="#38BDF8">02 · ABOUT &amp; DNA</text>
+  <text x="42" y="96" class="sans" font-size="20" font-weight="800" fill="#F8FAFC">Code, Cloud &amp; Real Systems</text>
+
+  <circle cx="46" cy="128" r="3.5" fill="#38BDF8"/>
+  <text x="58" y="132" class="sans" font-size="13.5" fill="#CBD5E1">Final-year <tspan font-weight="700" fill="#F8FAFC">Computer Engineering</tspan> student in {loc}.</text>
+
+  <circle cx="46" cy="160" r="3.5" fill="#818CF8"/>
+  <text x="58" y="164" class="sans" font-size="13.5" fill="#CBD5E1">Builds <tspan font-weight="700" fill="#F8FAFC">Java + SQL</tspan> backends &amp; <tspan font-weight="700" fill="#F8FAFC">React / TypeScript</tspan> apps.</text>
+
+  <circle cx="46" cy="192" r="3.5" fill="#34D399"/>
+  <text x="58" y="196" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Capgemini AWS</tspan> trainee · Docker, CI/CD &amp; Hackathon builder.</text>
+
+  <!-- Right Terminal Spec Bento (stack.yaml) -->
+  <rect x="466" y="24" width="390" height="200" rx="14" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
+  <path d="M480 24 H842 Q856 24 856 38 V58 H466 V38 Q466 24 480 24 Z" fill="#0F172A"/>
+  <line x1="466" y1="58" x2="856" y2="58" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="486" cy="41" r="4.5" fill="#F87171" fill-opacity="0.75"/>
+  <circle cx="502" cy="41" r="4.5" fill="#FBBF24" fill-opacity="0.75"/>
+  <circle cx="518" cy="41" r="4.5" fill="#34D399" fill-opacity="0.75"/>
+  <text x="838" y="45" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">~/sirshivansh/stack.yaml</text>
+
+  <text x="484" y="84" class="mono" font-size="12.5" fill="#818CF8">roles:      <tspan fill="#F8FAFC">[SDE Intern, Java, Full-Stack, AWS]</tspan></text>
+  <text x="484" y="110" class="mono" font-size="12.5" fill="#818CF8">backend:    <tspan fill="#38BDF8">Java · Node.js · Express · Fastify</tspan></text>
+  <text x="484" y="136" class="mono" font-size="12.5" fill="#818CF8">frontend:   <tspan fill="#38BDF8">React · Next.js · TypeScript · Tailwind</tspan></text>
+  <text x="484" y="162" class="mono" font-size="12.5" fill="#818CF8">data:       <tspan fill="#CBD5E1">PostgreSQL · MySQL · MongoDB · Redis</tspan></text>
+  <text x="484" y="188" class="mono" font-size="12.5" fill="#818CF8">cloud_ops:  <tspan fill="#FBBF24">AWS (IAM, EC2, S3, VPC, Lambda, RDS)</tspan></text>
+  <text x="484" y="212" class="mono" font-size="12.5" fill="#818CF8">status:     <tspan fill="#34D399">shipping &amp; open_to_opportunities</tspan></text>
+</svg>
+'''
+    write_svg("about-bento.svg", svg)
+
+
+# ---------------------------------------------------------------------------
+# 3. tech-spectrum.svg (03 // COMPACT 2-COL ARCHITECTURE + PROPORTION RIBBON)
 # ---------------------------------------------------------------------------
 def build_tech_spectrum(ctx):
-    w, h = 880, 502
+    w, h = 880, 356
     lang_bytes = ctx["lang_bytes"]
     total_bytes = sum(lang_bytes.values()) or 1
     ranked = sorted(lang_bytes.items(), key=lambda x: -x[1])
@@ -777,246 +834,202 @@ def build_tech_spectrum(ctx):
     tail = ranked[8:10]
     tail_str = " · ".join(f"{escape(k.upper())} {(v / total_bytes) * 100:.2f}%" for k, v in tail) or "ALL INDEXED"
 
-    rows_svg = []
-    extra_defs = []
-    row_w, row_h = 824, 40
-    start_x, start_y = 28, 82
-    pitch = 47
-    track_x, track_w = 312, 286
-
+    # Full-width proportional stacked language ribbon (x=28..852, w=824, y=78, h=12)
+    rx0, rw_full = 28.0, 824.0
+    ribbon_segs = []
+    cx_pos = rx0
     for idx, (name, bcount) in enumerate(top_8):
-        ry = start_y + idx * pitch
+        color = LANG_COLORS.get(name) or ctx["lang_colors_api"].get(name) or "#38BDF8"
+        seg_w = max(8.0, (bcount / total_bytes) * rw_full)
+        if idx == len(top_8) - 1 or cx_pos + seg_w > rx0 + rw_full:
+            seg_w = max(4.0, (rx0 + rw_full) - cx_pos)
+        rx_a = ' rx="6"' if idx == 0 else ""
+        ribbon_segs.append(f'<rect x="{cx_pos:.1f}" y="78" width="{seg_w:.1f}" height="12"{rx_a} fill="{color}"/>')
+        cx_pos += seg_w
+
+    # 2x4 Grid (cols x=28 & x=448, w=404, h=48, pitch_y=56, start_y=106)
+    tiles_svg = []
+    col_xs = [28, 448]
+    tile_w, tile_h = 404, 48
+    for idx, (name, bcount) in enumerate(top_8):
+        row, col = divmod(idx, 2)
+        tx = col_xs[col]
+        ty = 106 + row * 56
         pct = (bcount / total_bytes) * 100.0
-        bar_w = max(10.0, (pct / 100.0) * track_w)
         color = LANG_COLORS.get(name) or ctx["lang_colors_api"].get(name) or "#38BDF8"
         badge = LANG_BADGES.get(name, escape(name[:2].upper()))
         kb_or_mb = f"{bcount / (1024*1024):.2f} MB" if bcount >= 1024 * 1024 else f"{bcount / 1024:.0f} KB"
         rcnt = ctx["lang_repo_counts"].get(name, 0)
-        rcnt_lbl = f"{rcnt} repo{'s' if rcnt != 1 else ''}"
+        rcnt_lbl = f"{rcnt}r · {kb_or_mb}"
+        bar_w = max(14.0, (pct / 100.0) * (tile_w - 28))
 
-        extra_defs.append(
-            f'\n    <linearGradient id="barG{idx}" x1="0%" y1="0%" x2="100%" y2="0%">'
-            f'<stop offset="0%" stop-color="{color}" stop-opacity="0.78"/>'
-            f'<stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/>'
-            f'</linearGradient>'
-        )
-
-        rows_svg.append(f'''  <g>
-    <rect x="{start_x}" y="{ry}" width="{row_w}" height="{row_h}" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="{start_x}" y="{ry+8}" width="3.5" height="24" rx="1.75" fill="{color}"/>
-    <text x="{start_x+18}" y="{ry+24.5}" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">0{idx+1}</text>
-    <rect x="{start_x+46}" y="{ry+8}" width="38" height="24" rx="6" fill="#090D16" stroke="{color}" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="{start_x+65}" y="{ry+24.5}" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{color}">{badge}</text>
-    <text x="{start_x+98}" y="{ry+25}" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">{escape(name)}</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="{track_x}" y="{ry+16}" width="{track_w}" height="8" rx="4" fill="#1E293B"/>
-    <rect x="{track_x}" y="{ry+16}" width="{bar_w:.2f}" height="8" rx="4" fill="url(#barG{idx})"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="{ry+24.5}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">{rcnt_lbl}</text>
-    <text x="762" y="{ry+24.5}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">{kb_or_mb}</text>
-    <text x="836" y="{ry+25}" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="{color}">{pct:.1f}%</text>
+        tiles_svg.append(f'''  <g>
+    <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="{tx+14}" y="{ty+10}" width="34" height="22" rx="6" fill="#07090F" stroke="{color}" stroke-opacity="0.45"/>
+    <text x="{tx+31}" y="{ty+25}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{color}">{badge}</text>
+    <text x="{tx+58}" y="{ty+25.5}" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">{escape(truncate_text(name, 14))}</text>
+    <text x="{tx+316}" y="{ty+25}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">{rcnt_lbl}</text>
+    <text x="{tx+tile_w-14}" y="{ty+26}" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="{color}">{pct:.1f}%</text>
+    <rect x="{tx+14}" y="{ty+38}" width="{tile_w-28}" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="{tx+14}" y="{ty+38}" width="{bar_w:.1f}" height="3" rx="1.5" fill="{color}"/>
   </g>''')
 
     total_mb = total_bytes / (1024 * 1024)
-
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Technology spectrum language breakdown for {escape(ctx['login'])}">
-{card_shell(w, h, "specBg", "84%", "18%", "".join(extra_defs))}
-{card_header(w, "02", "TECHNOLOGY SPECTRUM", f"{ctx['owned_repo_count']} OWNED REPOS · {total_mb:.2f} MB", "#38BDF8", show_live=True)}
+{card_shell(w, h, "specBg", "84%", "18%")}
+{card_header(w, "03", "TECHNOLOGY SPECTRUM", f"{ctx['owned_repo_count']} OWNED REPOS · {total_mb:.2f} MB", "#38BDF8", show_live=True)}
 
-  <!-- 8 One-Per-Line Language Telemetry Rows -->
-{chr(10).join(rows_svg)}
+  <!-- Proportional Stacked Language Bar -->
+  <rect x="28" y="78" width="824" height="12" rx="6" fill="#1E293B"/>
+  {"".join(ribbon_segs)}
 
-  <!-- Clean Footer -->
-  <text x="28" y="476" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">LIVE BYTE-WEIGHTED DISTRIBUTION</text>
-  <text x="852" y="476" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">TAIL: {tail_str}</text>
+  <!-- 2x4 Byte Telemetry Matrix -->
+{chr(10).join(tiles_svg)}
+
+  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE CODE INDEX (PUBLIC OWNED REPOS)</text>
+  <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: {tail_str}</text>
 </svg>
 '''
     write_svg("tech-spectrum.svg", svg)
 
 
 # ---------------------------------------------------------------------------
-# 3. project-constellation.svg (03 // A UNIVERSE OF WORK — Domain-Tailored Cards)
+# 4. project-atlas.svg (04 // COMPACT ENGINEERING ATLAS HEADER RIBBON)
 # ---------------------------------------------------------------------------
 PROJECT_CARD_META = {
     "brain-byte": {
         "tag": "SOC AI · SECURITY",
         "accent": "#F87171",
-        "desc": "AI SOC co-pilot correlating logs via React & spaCy NLP.",
-    },
-    "ExamAce": {
-        "tag": "EDTECH · OCR + AI",
-        "accent": "#818CF8",
-        "desc": "AI exam prep with Tesseract OCR, PDF parsing & plans.",
+        "desc": "AI SOC analyst co-pilot correlating firewall, server & cloud logs via React & spaCy NLP.",
+        "motif": "soc",
     },
     "crowdsense-ai": {
         "tag": "CROWD TELEMETRY",
         "accent": "#34D399",
-        "desc": "Live crowd heatmaps, AI alerts & congestion routing.",
-    },
-    "pomodoro-focus": {
-        "tag": "FOCUS · FULL STACK",
-        "accent": "#A78BFA",
-        "desc": "Cloud Pomodoro timer using Express, Drizzle & Neon PG.",
+        "desc": "Real-time crowd intelligence with live density heatmaps, AI alerts & smart routing.",
+        "motif": "heatmap",
     },
     "vote-route": {
         "tag": "CIVIC · ROUTING",
         "accent": "#38BDF8",
-        "desc": "AI voter roadmap with ECI data & booth traffic routes.",
+        "desc": "AI civic election dashboard turning ECI booth data into personalized voter roadmaps.",
+        "motif": "route",
+    },
+    "ExamAce": {
+        "tag": "EDTECH · OCR + AI",
+        "accent": "#818CF8",
+        "desc": "Full-stack AI exam prep monorepo with Tesseract OCR, PDF parsing & study planning.",
+        "motif": "ocr",
+    },
+    "pomodoro-focus": {
+        "tag": "FOCUS · FULL STACK",
+        "accent": "#A78BFA",
+        "desc": "Cloud-synced Pomodoro suite built with React, TypeScript, Express & Neon PostgreSQL.",
+        "motif": "focus",
     },
     "moocfiJava": {
         "tag": "JAVA OOP · DSA",
         "accent": "#FBBF24",
-        "desc": "Helsinki MOOC.fi Java I & II OOP & DSA exercises.",
+        "desc": "Complete University of Helsinki MOOC.fi Java Programming I & II OOP problem solutions.",
+        "motif": "java",
     },
 }
 
 
-def build_constellation(ctx):
-    w, h = 880, 658
-    cx, cy = 440, 324
-
-    # 3 concentric rings: r=74, r=118, r=164 (outermost edge x=276..604)
-    # Cards: 248x136px on left (x=22..270) and right (x=610..858)
-    slots = [
-        (336, 160, 22, 92, "left"),
-        (312, 324, 22, 256, "left"),
-        (336, 488, 22, 420, "left"),
-        (544, 160, 610, 92, "right"),
-        (568, 324, 610, 256, "right"),
-        (544, 488, 610, 420, "right"),
-    ]
-
+def build_project_atlas(ctx):
+    w, h = 880, 134
     nodes_svg = []
-    tethers_svg = []
-    card_w, card_h = 248, 136
-
-    for idx, (repo, (ox, oy, kx, ky, side)) in enumerate(zip(ctx["pinned"][:6], slots)):
+    # 6 pinned nodes spaced evenly across an architectural bus line (y=84)
+    node_xs = [182, 304, 426, 548, 670, 792]
+    for repo, nx in zip(ctx["pinned"][:6], node_xs):
         rname = repo["name"]
-        stars = repo["stargazerCount"]
-        forks = repo["forkCount"]
-        plang = repo.get("primaryLanguage") or {}
-        lang_name = plang.get("name") or "Code"
         meta = PROJECT_CARD_META.get(rname, {})
-        lcolor = meta.get("accent") or LANG_COLORS.get(lang_name) or plang.get("color") or "#38BDF8"
-        tag_lbl = meta.get("tag") or f"{lang_name.upper()} · SYSTEM"
-        brief = meta.get("desc") or (repo.get("description") or f"{lang_name} repository")
-        desc_lines = wrap_lines(brief, max_chars=29, max_lines=2)
-        d1 = desc_lines[0]
-        d2 = desc_lines[1] if len(desc_lines) > 1 else ""
-
-        card_edge_x = kx + card_w if side == "left" else kx
-        card_mid_y = ky + card_h / 2
-        delay_s = f"{idx * 0.6:.1f}s"
-
-        tethers_svg.append(
-            f'  <line x1="{cx}" y1="{cy}" x2="{ox}" y2="{oy}" stroke="{lcolor}" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="4 4"/>\n'
-            f'  <line x1="{ox}" y1="{oy}" x2="{card_edge_x}" y2="{card_mid_y:.0f}" stroke="{lcolor}" stroke-opacity="0.62" stroke-width="1.5"/>\n'
-            f'  <circle cx="{ox}" cy="{oy}" r="6.5" fill="#090D16" stroke="{lcolor}" stroke-width="1.8"/>\n'
-            f'  <circle cx="{ox}" cy="{oy}" r="2.8" fill="#F8FAFC"/>'
+        lcolor = meta.get("accent") or LANG_COLORS.get((repo.get("primaryLanguage") or {}).get("name"), "#38BDF8")
+        nodes_svg.append(
+            f'<circle cx="{nx}" cy="84" r="7" fill="#07090F" stroke="{lcolor}" stroke-width="2"/>'
+            f'<circle cx="{nx}" cy="84" r="2.8" fill="#F8FAFC"/>'
+            f'<text x="{nx}" y="110" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#CBD5E1">{escape(truncate_text(rname, 15))}</text>'
         )
 
-        star_col = "#FBBF24" if stars > 0 else "#94A3B8"
-        d2_svg = f'<text x="{kx+14}" y="{ky+94}" class="sans" font-size="12.5" fill="#CBD5E1">{escape(d2)}</text>' if d2 else ""
-        nodes_svg.append(f'''  <g>
-    <rect x="{kx}" y="{ky}" width="{card_w}" height="{card_h}" rx="12" fill="#0F172A" stroke="{lcolor}" stroke-opacity="0.34" stroke-width="1.1"/>
-    <path d="M{kx+12} {ky} H{kx+card_w-12} Q{kx+card_w} {ky} {kx+card_w} {ky+12} V{ky+36} H{kx} V{ky+12} Q{kx} {ky} {kx+12} {ky} Z" fill="{lcolor}" fill-opacity="0.10"/>
-    <rect x="{kx+14}" y="{ky}" width="54" height="3" rx="1.5" fill="{lcolor}"/>
-    <text x="{kx+14}" y="{ky+25}" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">{escape(truncate_text(rname, 16))}</text>
-    <rect x="{kx+card_w-60}" y="{ky+8}" width="46" height="22" rx="6" fill="#090D16" stroke="{lcolor}" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="{kx+card_w-37}" y="{ky+23}" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{star_col}">★ {stars}</text>
-    <text x="{kx+14}" y="{ky+53}" class="mono" font-size="12.5" font-weight="700" fill="{lcolor}">{escape(tag_lbl)}</text>
-    <text x="{kx+14}" y="{ky+75}" class="sans" font-size="12.5" fill="#F8FAFC">{escape(d1)}</text>
-    {d2_svg}
-    <line x1="{kx+14}" y1="{ky+106}" x2="{kx+card_w-14}" y2="{ky+106}" stroke="#1E293B" stroke-width="1"/>
-    <circle cx="{kx+20}" cy="{ky+121}" r="3.8" fill="{lcolor}"/>
-    <text x="{kx+30}" y="{ky+125}" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">{escape(truncate_text(lang_name, 14))}</text>
-    <text x="{kx+card_w-14}" y="{ky+125}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">⑂ {forks}</text>
-  </g>''')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Pinned project atlas summary ribbon">
+{card_shell(w, h, "atlasBg", "50%", "50%")}
+{card_header(w, "04", "PINNED SYSTEMS ATLAS", f"{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS", "#818CF8")}
 
-    extra_defs = '''
-    <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
-    </radialGradient>'''
-
-    extra_css = '''
-    @keyframes hubPulse {
-      0%, 100% { opacity: 0.40; transform: scale(0.96); }
-      50% { opacity: 0.92; transform: scale(1.04); }
-    }
-    .hub-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: hubPulse 4.5s ease-in-out infinite;
-    }'''
-
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Project constellation orbital map for {escape(ctx['login'])}">
-{card_shell(w, h, "spaceBg", "50%", "54%", extra_defs, extra_css)}
-{card_header(w, "03", "A UNIVERSE OF WORK", f"{len(ctx['pinned'][:6])} PINNED SYSTEMS · ORBITAL MAP", "#818CF8")}
-
-  <!-- Axes & 3 Luminous Concentric Rings -->
-  <line x1="{cx-174}" y1="{cy}" x2="{cx+174}" y2="{cy}" stroke="#1E293B" stroke-width="1"/>
-  <line x1="{cx}" y1="{cy-174}" x2="{cx}" y2="{cy+174}" stroke="#1E293B" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
-  <circle cx="{cx}" cy="{cy}" r="118" fill="none" stroke="#818CF8" stroke-opacity="0.20" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="164" fill="none" stroke="#1E293B" stroke-width="1.2"/>
-
-  <!-- Tethers & Breathing Connector Nodes -->
-{chr(10).join(tethers_svg)}
-
-  <!-- Illuminated Center Hub with 4s Hypnotic Orbital Pulse -->
-  <circle cx="{cx}" cy="{cy}" r="74" fill="url(#hubHalo)" class="hub-pulse"/>
-  <circle cx="{cx}" cy="{cy}" r="62" fill="none" stroke="#818CF8" stroke-width="1.2" class="hub-pulse"/>
-  <circle cx="{cx}" cy="{cy}" r="53" fill="none" stroke="#38BDF8" stroke-width="1.5" class="hub-pulse"/>
-  <circle cx="{cx}" cy="{cy}" r="48" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.5"/>
-  <circle cx="{cx}" cy="{cy-19}" r="3.4" fill="#34D399" class="live-dot"/>
-  <text x="{cx}" y="{cy+3}" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#F8FAFC">@{escape(ctx['login'][:11])}</text>
-  <text x="{cx}" y="{cy+22}" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">CORE HUB</text>
-
-  <!-- Orbiting Project Cards -->
-{chr(10).join(nodes_svg)}
-
-  <!-- Unified Footer Bar -->
-  <rect x="22" y="592" width="836" height="42" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <text x="42" y="617.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CONSTELLATION · {len(ctx['pinned'][:6])} PINNED SYSTEMS</text>
-  <text x="838" y="617.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS</text>
+  <!-- Horizontal Architecture Bus -->
+  <line x1="78" y1="84" x2="800" y2="84" stroke="#1E293B" stroke-width="2"/>
+  <rect x="28" y="69" width="96" height="30" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <circle cx="42" cy="84" r="3.4" fill="#34D399" class="live-dot"/>
+  <text x="52" y="88.5" class="mono" font-size="12" font-weight="700" fill="#F8FAFC">PINNED</text>
+  {"".join(nodes_svg)}
 </svg>
 '''
-    write_svg("project-constellation.svg", svg)
+    write_svg("project-atlas.svg", svg)
 
 
 # ---------------------------------------------------------------------------
-# 3b. card-*.svg (UP CLOSE — Clickable 49% Spotlight Cards)
+# 4b. card-*.svg (6 CLICKABLE 49% SPOTLIGHT CARDS WITH DOMAIN MICRO-DIAGRAMS)
 # ---------------------------------------------------------------------------
-UP_CLOSE_DESCS = {
-    "brain-byte": "AI SOC analyst co-pilot correlating firewall, server & cloud logs with React & spaCy NLP.",
-    "crowdsense-ai": "Real-time crowd intelligence with live density heatmaps, AI alerts & congestion routing.",
-    "vote-route": "AI-driven civic election dashboard turning ECI booth data into personalized voter roadmaps.",
-    "ExamAce": "Full-stack AI exam prep monorepo with Tesseract OCR, PDF parsing & study planning.",
-    "pomodoro-focus": "Cloud-synced Pomodoro workspace built with React, TypeScript, Express & Neon PostgreSQL.",
-    "moocfiJava": "Complete University of Helsinki MOOC.fi Java Programming I & II OOP problem solutions.",
-}
+def _domain_motif_svg(motif, x, y, color):
+    if motif == "soc":
+        return (
+            f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+            f'<polyline points="{x+7},{y+26} {x+17},{y+18} {x+27},{y+22} {x+39},{y+10} {x+51},{y+14}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{x+39}" cy="{y+10}" r="2.6" fill="#F8FAFC"/>'
+        )
+    if motif == "heatmap":
+        return (
+            f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+            f'<circle cx="{x+20}" cy="{y+19}" r="11" fill="{color}" fill-opacity="0.22"/>'
+            f'<circle cx="{x+20}" cy="{y+19}" r="5" fill="{color}"/>'
+            f'<circle cx="{x+41}" cy="{y+15}" r="7" fill="{color}" fill-opacity="0.35"/>'
+            f'<circle cx="{x+41}" cy="{y+15}" r="3" fill="#F8FAFC"/>'
+        )
+    if motif == "route":
+        return (
+            f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+            f'<path d="M{x+11} {y+26} Q{x+29} {y+8} {x+47} {y+14}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="3 3"/>'
+            f'<circle cx="{x+11}" cy="{y+26}" r="3.5" fill="#F8FAFC"/>'
+            f'<circle cx="{x+47}" cy="{y+14}" r="3.5" fill="{color}"/>'
+        )
+    if motif == "ocr":
+        return (
+            f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+            f'<line x1="{x+10}" y1="{y+11}" x2="{x+42}" y2="{y+11}" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>'
+            f'<line x1="{x+10}" y1="{y+18}" x2="{x+48}" y2="{y+18}" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>'
+            f'<line x1="{x+10}" y1="{y+25}" x2="{x+34}" y2="{y+25}" stroke="{color}" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>'
+        )
+    if motif == "focus":
+        return (
+            f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+            f'<circle cx="{x+29}" cy="{y+18}" r="11" fill="none" stroke="#1E293B" stroke-width="3"/>'
+            f'<path d="M{x+29} {y+7} A11 11 0 1 1 {x+19} {y+23}" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round"/>'
+        )
+    return (
+        f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/>'
+        f'<rect x="{x+22}" y="{y+7}" width="14" height="7" rx="2" fill="{color}"/>'
+        f'<line x1="{x+29}" y1="{y+14}" x2="{x+29}" y2="{y+21}" stroke="#64748B" stroke-width="1.4"/>'
+        f'<line x1="{x+15}" y1="{y+21}" x2="{x+43}" y2="{y+21}" stroke="#64748B" stroke-width="1.4"/>'
+        f'<rect x="{x+9}" y="{y+22}" width="12" height="7" rx="2" fill="{color}" fill-opacity="0.75"/>'
+        f'<rect x="{x+37}" y="{y+22}" width="12" height="7" rx="2" fill="{color}" fill-opacity="0.75"/>'
+    )
 
 
 def build_project_cards(ctx):
-    w, h = 432, 206
-    spotlight_order = ["brain-byte", "crowdsense-ai", "vote-route", "ExamAce"]
+    w, h = 432, 214
+    preferred = ["brain-byte", "crowdsense-ai", "vote-route", "ExamAce", "pomodoro-focus", "moocfiJava"]
     by_name = {r["name"]: r for r in ctx["pinned"] + ctx["owned_repos"]}
-    selected = [by_name[n] for n in spotlight_order if n in by_name]
-    if len(selected) < 4:
+    selected = [by_name[n] for n in preferred if n in by_name]
+    if len(selected) < 6:
         seen = {r["name"] for r in selected}
         for r in ctx["pinned"]:
             if r["name"] not in seen:
                 selected.append(r)
                 seen.add(r["name"])
-            if len(selected) == 4:
+            if len(selected) == 6:
                 break
 
     card_files = []
-    for idx, repo in enumerate(selected[:4]):
+    for idx, repo in enumerate(selected[:6]):
         rname = repo["name"]
         stars = repo["stargazerCount"]
         forks = repo["forkCount"]
@@ -1025,8 +1038,9 @@ def build_project_cards(ctx):
         meta = PROJECT_CARD_META.get(rname, {})
         accent = meta.get("accent") or LANG_COLORS.get(lang_name) or plang.get("color") or "#38BDF8"
         tag_lbl = meta.get("tag") or f"{lang_name.upper()} · SYSTEM"
-        brief = UP_CLOSE_DESCS.get(rname) or (repo.get("description") or f"{lang_name} repository")
-        lines = wrap_lines(brief, max_chars=46, max_lines=2)
+        motif = meta.get("motif") or "java"
+        brief = meta.get("desc") or (repo.get("description") or f"{lang_name} repository")
+        lines = wrap_lines(brief, max_chars=45, max_lines=2)
         d1 = lines[0]
         d2 = lines[1] if len(lines) > 1 else ""
 
@@ -1043,21 +1057,21 @@ def build_project_cards(ctx):
             if ei == len(edges[:3]) - 1 or bx + seg_w > 22.0 + bar_w:
                 seg_w = max(4.0, (22.0 + bar_w) - bx)
             rx_attr = ' rx="2"' if ei == 0 else ""
-            bar_segs.append(f'<rect x="{bx:.1f}" y="150" width="{seg_w:.1f}" height="4"{rx_attr} fill="{lcol}"/>')
+            bar_segs.append(f'<rect x="{bx:.1f}" y="158" width="{seg_w:.1f}" height="4"{rx_attr} fill="{lcol}"/>')
             bx += seg_w
             pct = (edge["size"] / tot_b) * 100.0
             short_l = "JS" if lname == "JavaScript" else ("TS" if lname == "TypeScript" else truncate_text(lname, 9))
             legend_items.append((short_l, pct, lcol))
         if not bar_segs:
-            bar_segs.append(f'<rect x="22" y="150" width="{bar_w}" height="4" rx="2" fill="{accent}"/>')
+            bar_segs.append(f'<rect x="22" y="158" width="{bar_w}" height="4" rx="2" fill="{accent}"/>')
             legend_items.append((truncate_text(lang_name, 10), 100.0, accent))
 
         leg_svg = []
         lx = 22
         for short_l, pct, lcol in legend_items:
             leg_svg.append(
-                f'<circle cx="{lx + 4}" cy="175" r="3.5" fill="{lcol}"/>'
-                f'<text x="{lx + 12}" y="179" class="mono" font-size="12.5" font-weight="600" fill="#CBD5E1">{escape(short_l)} <tspan fill="#94A3B8">{pct:.0f}%</tspan></text>'
+                f'<circle cx="{lx + 4}" cy="183" r="3.5" fill="{lcol}"/>'
+                f'<text x="{lx + 12}" y="187" class="mono" font-size="12" font-weight="600" fill="#CBD5E1">{escape(short_l)} <tspan fill="#94A3B8">{pct:.0f}%</tspan></text>'
             )
             lx += max(72, len(short_l) * 8 + 52)
 
@@ -1069,18 +1083,19 @@ def build_project_cards(ctx):
             except Exception:
                 upd_lbl = ""
 
-        d2_svg = f'<text x="22" y="128" class="sans" font-size="13.5" fill="#94A3B8">{escape(d2)}</text>' if d2 else ""
+        d2_svg = f'<text x="22" y="135" class="sans" font-size="13.5" fill="#94A3B8">{escape(d2)}</text>' if d2 else ""
         star_col = "#FBBF24" if stars > 0 else "#94A3B8"
+        motif_svg = _domain_motif_svg(motif, 352, 54, accent)
 
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(rname)} spotlight card">
   <defs>
     <linearGradient id="cbg{idx}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1424"/>
-      <stop offset="100%" stop-color="#090D16"/>
+      <stop offset="0%" stop-color="#0D1322"/>
+      <stop offset="100%" stop-color="#07090F"/>
     </linearGradient>
     <radialGradient id="cglow{idx}" cx="15%" cy="12%" r="60%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
@@ -1089,27 +1104,27 @@ def build_project_cards(ctx):
   </style>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="url(#cbg{idx})" stroke="#1E293B" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="13" fill="url(#cglow{idx})"/>
-  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="none" stroke="{accent}" stroke-opacity="0.26" stroke-width="1"/>
   <rect x="22" y="1" width="68" height="3" rx="1.5" fill="{accent}"/>
 
   <!-- Category Pill & Metrics -->
-  <rect x="22" y="22" width="{max(118, len(tag_lbl)*8 + 20)}" height="24" rx="6" fill="#0F172A" stroke="{accent}" stroke-opacity="0.40"/>
-  <text x="32" y="38.5" class="mono" font-size="12" font-weight="700" fill="{accent}">{escape(tag_lbl)}</text>
-  <text x="410" y="38.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="{star_col}">★ {stars}  <tspan fill="#94A3B8">⑂ {forks}</tspan></text>
+  <rect x="22" y="20" width="{max(118, len(tag_lbl)*8 + 20)}" height="24" rx="6" fill="#0F172A" stroke="{accent}" stroke-opacity="0.40"/>
+  <text x="32" y="36.5" class="mono" font-size="12" font-weight="700" fill="{accent}">{escape(tag_lbl)}</text>
+  <text x="410" y="36.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="{star_col}">★ {stars}  <tspan fill="#94A3B8">⑂ {forks}  <tspan fill="{accent}">↗</tspan></tspan></text>
 
-  <!-- Repo Title & External Indicator -->
-  <text x="22" y="76" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">{escape(rname)}</text>
-  <text x="410" y="75" text-anchor="end" class="mono" font-size="15" font-weight="700" fill="{accent}">↗</text>
+  <!-- Repo Title + Domain Micro-Diagram -->
+  <text x="22" y="80" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">{escape(rname)}</text>
+  {motif_svg}
 
   <!-- Complete Brief Description -->
-  <text x="22" y="106" class="sans" font-size="13.5" fill="#CBD5E1">{escape(d1)}</text>
+  <text x="22" y="114" class="sans" font-size="13.5" fill="#CBD5E1">{escape(d1)}</text>
   {d2_svg}
 
   <!-- Language Proportion Bar & Footer -->
-  <rect x="22" y="150" width="{bar_w}" height="4" rx="2" fill="#1E293B"/>
+  <rect x="22" y="158" width="{bar_w}" height="4" rx="2" fill="#1E293B"/>
   {"".join(bar_segs)}
   {"".join(leg_svg)}
-  <text x="410" y="179" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">{escape(upd_lbl)}</text>
+  <text x="410" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">{escape(upd_lbl)}</text>
 </svg>
 '''
         fname = f"card-{idx}.svg"
@@ -1119,12 +1134,12 @@ def build_project_cards(ctx):
 
 
 # ---------------------------------------------------------------------------
-# 4. contribution-city.svg (04 // CONTRIBUTION CITY — Glowing 3D Skyline)
+# 5. contribution-city.svg (05 // UNIFIED 3D SKYLINE + 52-WEEK MATRIX)
 # ---------------------------------------------------------------------------
 def build_contribution_city(ctx):
-    w, h = 880, 448
-    origin_x, origin_y = 382.0, 140.0
-    tw, th = 8.1, 4.1
+    w, h = 880, 534
+    origin_x, origin_y = 378.0, 126.0
+    tw, th = 8.0, 4.0
 
     cells = []
     for c_idx, week in enumerate(ctx["weeks"]):
@@ -1133,7 +1148,7 @@ def build_contribution_city(ctx):
     cells.sort(key=lambda item: (item[0] + item[1], item[0]))
 
     peak_count = max(1, ctx["peak_day"]["contributionCount"])
-    max_tower_px = 78.0
+    max_tower_px = 68.0
     scale_denom = (peak_count ** 0.72) or 1.0
 
     iso_polys = []
@@ -1149,20 +1164,17 @@ def build_contribution_city(ctx):
         if cnt == 0:
             pts = f"{top_x:.1f},{top_y:.1f} {right_x:.1f},{right_y:.1f} {bot_x:.1f},{bot_y:.1f} {left_x:.1f},{left_y:.1f}"
             iso_polys.append(
-                f'<polygon points="{pts}" fill="#0F172A" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.65"/>'
+                f'<polygon points="{pts}" fill="#0D1322" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.65"/>'
             )
         else:
-            bh = 8.0 + ((cnt ** 0.72) / scale_denom) * max_tower_px
+            bh = 7.0 + ((cnt ** 0.72) / scale_denom) * max_tower_px
             ratio = cnt / peak_count
             is_peak = ratio >= 0.45
             if is_peak:
-                # Electric Cyan glowing skyscrapers
                 c_top, c_left, c_right = "#E0F2FE", "#38BDF8", "#0284C7"
             elif ratio >= 0.18:
-                # Indigo midrises
                 c_top, c_left, c_right = "#C7D2FE", "#818CF8", "#4F46E5"
             else:
-                # Emerald lowrises
                 c_top, c_left, c_right = "#A7F3D0", "#34D399", "#059669"
 
             left_face = (
@@ -1188,24 +1200,58 @@ def build_contribution_city(ctx):
                 peak_idx += 1
                 iso_polys.append(
                     f'<g class="tower-peak" style="animation-delay:{delay_s}">'
-                    f'<polygon points="{left_face}" fill="{c_left}" stroke="#090D16" stroke-opacity="0.45" stroke-width="0.45"/>'
-                    f'<polygon points="{right_face}" fill="{c_right}" stroke="#090D16" stroke-opacity="0.45" stroke-width="0.45"/>'
+                    f'<polygon points="{left_face}" fill="{c_left}" stroke="#07090F" stroke-opacity="0.45" stroke-width="0.45"/>'
+                    f'<polygon points="{right_face}" fill="{c_right}" stroke="#07090F" stroke-opacity="0.45" stroke-width="0.45"/>'
                     f'<polygon points="{top_face}" fill="{c_top}" stroke="#F8FAFC" stroke-opacity="0.45" stroke-width="0.45"/>'
                     f'</g>'
                 )
             else:
                 iso_polys.append(
-                    f'<polygon points="{left_face}" fill="{c_left}" stroke="#090D16" stroke-opacity="0.45" stroke-width="0.45"/>'
-                    f'<polygon points="{right_face}" fill="{c_right}" stroke="#090D16" stroke-opacity="0.45" stroke-width="0.45"/>'
+                    f'<polygon points="{left_face}" fill="{c_left}" stroke="#07090F" stroke-opacity="0.45" stroke-width="0.45"/>'
+                    f'<polygon points="{right_face}" fill="{c_right}" stroke="#07090F" stroke-opacity="0.45" stroke-width="0.45"/>'
                     f'<polygon points="{top_face}" fill="{c_top}" stroke="#F8FAFC" stroke-opacity="0.30" stroke-width="0.45"/>'
                 )
 
+    # Embedded 52-week Heatmap Strip below skyline (start_x=86, start_y=396, pitch=14.4)
+    hm_x, hm_y = 86, 392
+    hm_cell, hm_gap = 11.4, 3.0
+    hm_pitch = hm_cell + hm_gap
+    level_colors = {
+        "NONE": "#090D16",
+        "FIRST_QUARTILE": "#1E3A5F",
+        "SECOND_QUARTILE": "#4F46E5",
+        "THIRD_QUARTILE": "#818CF8",
+        "FOURTH_QUARTILE": "#38BDF8",
+    }
+    month_labels = []
+    last_month = None
+    for c_idx, week in enumerate(ctx["weeks"]):
+        dt = datetime.strptime(week["contributionDays"][0]["date"], "%Y-%m-%d")
+        m_abbr = dt.strftime("%b")
+        if m_abbr != last_month and (c_idx == 0 or c_idx < 50):
+            if c_idx == 0 and dt.day > 20:
+                last_month = m_abbr
+                continue
+            mx = hm_x + c_idx * hm_pitch
+            month_labels.append(f'<text x="{mx:.1f}" y="381" class="mono" font-size="12" font-weight="600" fill="#94A3B8">{m_abbr}</text>')
+            last_month = m_abbr
+
+    hm_cells = []
+    for c_idx, week in enumerate(ctx["weeks"]):
+        for r_idx, day in enumerate(week["contributionDays"]):
+            cx_p = hm_x + c_idx * hm_pitch
+            cy_p = hm_y + r_idx * hm_pitch
+            lv = day["contributionLevel"]
+            fill = level_colors.get(lv, "#090D16")
+            stroke_attr = ' stroke="#1E293B" stroke-width="0.7"' if lv == "NONE" else ""
+            hm_cells.append(f'<rect x="{cx_p:.1f}" y="{cy_p:.1f}" width="{hm_cell}" height="{hm_cell}" rx="2.5" fill="{fill}"{stroke_attr}/>')
+
     density = (ctx["active_days"] / max(1, ctx["total_days"])) * 100.0
     extra_defs = '''
-    <radialGradient id="cityHorizon" cx="68%" cy="56%" r="48%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    <radialGradient id="cityHorizon" cx="68%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="bigNumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1222,152 +1268,63 @@ def build_contribution_city(ctx):
       animation: towerGlow 4.8s ease-in-out infinite;
     }'''
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="3D Isometric Contribution City for {escape(ctx['login'])}">
-{card_shell(w, h, "cityBg", "66%", "55%", extra_defs, extra_css)}
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Unified 3D Contribution City and 52-week heatmap for {escape(ctx['login'])}">
+{card_shell(w, h, "cityBg", "66%", "38%", extra_defs, extra_css)}
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#cityHorizon)"/>
-{card_header(w, "04", "CONTRIBUTION CITY", f"{escape(ctx['date_range_label'])} · 3D SKYLINE", "#38BDF8")}
+{card_header(w, "05", "CONTRIBUTION CITY & 52W MATRIX", f"{escape(ctx['date_range_label'])} · LIVE TELEMETRY", "#38BDF8")}
 
-  <!-- Left Elevated Telemetry Panel -->
-  <rect x="28" y="82" width="268" height="338" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
-  <text x="48" y="112" class="mono" font-size="12.5" font-weight="700" fill="#38BDF8">ANNUAL OUTPUT</text>
-  <text x="48" y="166" class="sans" font-size="52" font-weight="800" fill="url(#bigNumGrad)">{ctx['total_contributions']}</text>
-  <text x="48" y="190" class="sans" font-size="13.5" font-weight="500" fill="#94A3B8">contributions in the last year</text>
+  <!-- Left Telemetry Panel -->
+  <rect x="28" y="80" width="258" height="256" rx="12" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+  <text x="46" y="108" class="mono" font-size="12" font-weight="700" fill="#38BDF8">ANNUAL OUTPUT</text>
+  <text x="46" y="156" class="sans" font-size="46" font-weight="800" fill="url(#bigNumGrad)">{ctx['total_contributions']}</text>
+  <text x="46" y="178" class="sans" font-size="13" font-weight="500" fill="#94A3B8">contributions in 52 weeks</text>
 
-  <line x1="48" y1="210" x2="276" y2="210" stroke="#1E293B" stroke-width="1"/>
+  <line x1="46" y1="194" x2="268" y2="194" stroke="#1E293B" stroke-width="1"/>
 
-  <text x="48" y="236" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">ACTIVE DAYS</text>
-  <text x="276" y="236" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#F8FAFC">{ctx['active_days']} ({density:.1f}%)</text>
+  <text x="46" y="218" class="mono" font-size="12" font-weight="600" fill="#94A3B8">ACTIVE DAYS</text>
+  <text x="268" y="218" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#F8FAFC">{ctx['active_days']} ({density:.1f}%)</text>
 
-  <text x="48" y="264" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">BUSIEST DAY</text>
-  <text x="276" y="264" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FBBF24">{ctx['peak_day']['contributionCount']} / day</text>
+  <text x="46" y="244" class="mono" font-size="12" font-weight="600" fill="#94A3B8">BUSIEST DAY</text>
+  <text x="268" y="244" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#FBBF24">{ctx['peak_day']['contributionCount']} / day</text>
 
-  <text x="48" y="292" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">PEAK DATE</text>
-  <text x="276" y="292" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#F8FAFC">{ctx['peak_day']['date']}</text>
+  <text x="46" y="270" class="mono" font-size="12" font-weight="600" fill="#94A3B8">PEAK DATE</text>
+  <text x="268" y="270" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">{ctx['peak_day']['date']}</text>
 
-  <text x="48" y="320" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">STREAKS</text>
-  <text x="276" y="320" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#34D399">{ctx['cur_streak']}d cur · {ctx['best_streak']}d max</text>
+  <text x="46" y="296" class="mono" font-size="12" font-weight="600" fill="#94A3B8">STREAKS</text>
+  <text x="268" y="296" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#34D399">{ctx['cur_streak']}d cur · {ctx['best_streak']}d max</text>
 
-  <line x1="48" y1="338" x2="276" y2="338" stroke="#1E293B" stroke-width="1"/>
-  <text x="48" y="364" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">SCALE</text>
-  <rect x="116" y="353" width="13" height="12" rx="3" fill="#0F172A" stroke="#1E293B"/>
-  <rect x="135" y="353" width="13" height="12" rx="3" fill="#34D399"/>
-  <rect x="154" y="353" width="13" height="12" rx="3" fill="#818CF8"/>
-  <rect x="173" y="353" width="13" height="12" rx="3" fill="#38BDF8"/>
-  <text x="276" y="364" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">1–{ctx['peak_day']['contributionCount']}</text>
-
-  <text x="48" y="398" class="mono" font-size="13" font-weight="700" fill="#34D399">@{escape(ctx['login'])}</text>
-  <text x="276" y="398" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">{len(ctx['weeks'])}w × 7d</text>
+  <text x="46" y="322" class="mono" font-size="12" font-weight="700" fill="#34D399">@{escape(ctx['login'])}</text>
+  <text x="268" y="322" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">{len(ctx['weeks'])}w × 7d</text>
 
   <!-- 3D Isometric Skyline -->
   <g>
     {"".join(iso_polys)}
   </g>
+
+  <!-- Bottom Unified 52-Week Heatmap Panel -->
+  <rect x="28" y="352" width="824" height="156" rx="12" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+  {"".join(month_labels)}
+  <text x="44" y="{hm_y + 1*hm_pitch + 9:.1f}" class="mono" font-size="12" font-weight="600" fill="#94A3B8">Mon</text>
+  <text x="44" y="{hm_y + 3*hm_pitch + 9:.1f}" class="mono" font-size="12" font-weight="600" fill="#94A3B8">Wed</text>
+  <text x="44" y="{hm_y + 5*hm_pitch + 9:.1f}" class="mono" font-size="12" font-weight="600" fill="#94A3B8">Fri</text>
+  <g>
+    {"".join(hm_cells)}
+  </g>
+  <text x="44" y="499" class="mono" font-size="12" font-weight="600" fill="#64748B">52-WEEK CONTRIBUTION DENSITY</text>
+  <text x="720" y="499" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">LESS</text>
+  <rect x="728" y="489" width="11" height="11" rx="2.5" fill="#090D16" stroke="#1E293B"/>
+  <rect x="743" y="489" width="11" height="11" rx="2.5" fill="#1E3A5F"/>
+  <rect x="758" y="489" width="11" height="11" rx="2.5" fill="#4F46E5"/>
+  <rect x="773" y="489" width="11" height="11" rx="2.5" fill="#818CF8"/>
+  <rect x="788" y="489" width="11" height="11" rx="2.5" fill="#38BDF8"/>
+  <text x="807" y="499" class="mono" font-size="12" font-weight="600" fill="#94A3B8">MORE</text>
 </svg>
 '''
     write_svg("contribution-city.svg", svg)
 
 
 # ---------------------------------------------------------------------------
-# 5. energy-field.svg (05 // MOMENTUM & CONTRIBUTION TRAIL — Cyber-Slate Matrix)
-# ---------------------------------------------------------------------------
-def build_energy_field(ctx):
-    w, h = 880, 348
-    start_x, start_y = 74, 114
-    cell, gap = 11.8, 3.2
-    pitch = cell + gap
-
-    level_colors = {
-        "NONE": "#0F172A",
-        "FIRST_QUARTILE": "#1E3A5F",
-        "SECOND_QUARTILE": "#4F46E5",
-        "THIRD_QUARTILE": "#818CF8",
-        "FOURTH_QUARTILE": "#38BDF8",
-    }
-
-    month_labels = []
-    last_month = None
-    for c_idx, week in enumerate(ctx["weeks"]):
-        first_day = week["contributionDays"][0]["date"]
-        dt = datetime.strptime(first_day, "%Y-%m-%d")
-        m_abbr = dt.strftime("%b")
-        if m_abbr != last_month and (c_idx == 0 or c_idx < 50):
-            if c_idx == 0 and dt.day > 20:
-                last_month = m_abbr
-                continue
-            mx = start_x + c_idx * pitch
-            month_labels.append(f'<text x="{mx:.1f}" y="98" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">{m_abbr}</text>')
-            last_month = m_abbr
-
-    cells_svg = []
-    for c_idx, week in enumerate(ctx["weeks"]):
-        for r_idx, day in enumerate(week["contributionDays"]):
-            cx = start_x + c_idx * pitch
-            cy = start_y + r_idx * pitch
-            lv = day["contributionLevel"]
-            fill = level_colors.get(lv, "#0F172A")
-            if lv == "NONE":
-                cells_svg.append(
-                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}" stroke="#1E293B" stroke-width="0.7"/>'
-                )
-            else:
-                cells_svg.append(
-                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>'
-                )
-
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="52-week contribution energy field for {escape(ctx['login'])}">
-{card_shell(w, h, "energyBg", "78%", "52%")}
-{card_header(w, "05", "MOMENTUM & CONTRIBUTION TRAIL", f"{len(ctx['weeks'])}-WEEK MATRIX · {escape(ctx['date_range_label'])}", "#34D399")}
-
-  <!-- Month Axis -->
-  {"".join(month_labels)}
-
-  <!-- Weekday Axis -->
-  <text x="28" y="{start_y + 1*pitch + 10:.1f}" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">Mon</text>
-  <text x="28" y="{start_y + 3*pitch + 10:.1f}" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">Wed</text>
-  <text x="28" y="{start_y + 5*pitch + 10:.1f}" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">Fri</text>
-
-  <!-- 52x7 Contribution Matrix -->
-  <g>
-    {"".join(cells_svg)}
-  </g>
-
-  <!-- Unified Footer Metrics & Legend -->
-  <rect x="28" y="244" width="610" height="72" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <text x="89" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#34D399">{ctx['total_contributions']}</text>
-  <text x="89" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CONTRIBS</text>
-  <line x1="150" y1="256" x2="150" y2="304" stroke="#1E293B"/>
-
-  <text x="211" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">{ctx['active_days']}</text>
-  <text x="211" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">ACTIVE DAYS</text>
-  <line x1="272" y1="256" x2="272" y2="304" stroke="#1E293B"/>
-
-  <text x="333" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#818CF8">{ctx['cur_streak']}d</text>
-  <text x="333" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CURRENT</text>
-  <line x1="394" y1="256" x2="394" y2="304" stroke="#1E293B"/>
-
-  <text x="455" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#38BDF8">{ctx['best_streak']}d</text>
-  <text x="455" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">PEAK STREAK</text>
-  <line x1="516" y1="256" x2="516" y2="304" stroke="#1E293B"/>
-
-  <text x="577" y="276" text-anchor="middle" class="sans" font-size="22" font-weight="800" fill="#FBBF24">{ctx['peak_day']['contributionCount']}</text>
-  <text x="577" y="299" text-anchor="middle" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">BUSIEST DAY</text>
-
-  <!-- Intensity Legend Pill -->
-  <rect x="652" y="244" width="200" height="72" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <text x="698" y="284.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">LESS</text>
-  <rect x="706" y="273" width="13" height="13" rx="3" fill="#0F172A" stroke="#1E293B"/>
-  <rect x="724" y="273" width="13" height="13" rx="3" fill="#1E3A5F"/>
-  <rect x="742" y="273" width="13" height="13" rx="3" fill="#4F46E5"/>
-  <rect x="760" y="273" width="13" height="13" rx="3" fill="#818CF8"/>
-  <rect x="778" y="273" width="13" height="13" rx="3" fill="#38BDF8"/>
-  <text x="800" y="284.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">MORE</text>
-</svg>
-'''
-    write_svg("energy-field.svg", svg)
-
-
-# ---------------------------------------------------------------------------
-# 6. README.md
+# 6. README.md (OBSIDIAN EDITORIAL BENTO — ZERO DUPLICATION)
 # ---------------------------------------------------------------------------
 def build_readme(ctx, card_files):
     peak_dt = datetime.strptime(ctx["peak_day"]["date"], "%Y-%m-%d").strftime("%b %d, %Y")
@@ -1393,14 +1350,15 @@ def build_readme(ctx, card_files):
 </p>
 
 <p align="center">
+  <a href="#identity"><code>Identity</code></a> &nbsp;·&nbsp;
   <a href="#about"><code>About</code></a> &nbsp;·&nbsp;
   <a href="#stack"><code>Stack</code></a> &nbsp;·&nbsp;
   <a href="#projects"><code>Projects</code></a> &nbsp;·&nbsp;
-  <a href="#up-close"><code>Up Close</code></a> &nbsp;·&nbsp;
   <a href="#cloud"><code>Cloud &amp; Credentials</code></a> &nbsp;·&nbsp;
   <a href="#activity"><code>Activity</code></a>
 </p>
 
+<a id="identity"></a>
 <p align="center">
   <img src="./assets/hero-identity.svg" width="100%" alt="{ctx['name']} (@{ctx['login']}) — Live GitHub Profile Identity" />
 </p>
@@ -1408,27 +1366,9 @@ def build_readme(ctx, card_files):
 <br />
 
 <a id="about"></a>
-<h2>About Me</h2>
-
-<img align="right" width="225" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="Developer Workspace" />
-
-<h4>Computer Engineering · University of Mumbai ({ctx['location']})</h4>
-
-<p>
-  <strong>Target Roles:</strong> SDE Intern · Java Developer · Full Stack Engineer · AWS Cloud Engineer
+<p align="center">
+  <img src="./assets/about-bento.svg" width="100%" alt="About Shivansh Mishra — Engineering DNA &amp; Stack Spec" />
 </p>
-
-<p>
-  <strong>What I Build:</strong> Production-minded backends with <strong>Java</strong>, <strong>Node.js</strong>, and <strong>SQL/NoSQL</strong>, paired with responsive <strong>React</strong> &amp; <strong>TypeScript</strong> interfaces.
-</p>
-
-<p>
-  <strong>Cloud &amp; Hackathons:</strong> Training on core <strong>AWS Cloud</strong> architecture with <strong>Capgemini</strong> alongside <strong>Docker</strong>, <strong>GitHub Actions</strong>, and rapid hackathon builds.
-</p>
-
-<br clear="right" />
-
----
 
 <br />
 
@@ -1439,56 +1379,26 @@ def build_readme(ctx, card_files):
   <img src="./assets/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" />
 </p>
 
-<br />
-
-<h3 align="center"><strong>Languages</strong></h3>
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" width="42" height="42" alt="Java" title="Java" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="42" height="42" alt="TypeScript" title="TypeScript" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="42" height="42" alt="JavaScript" title="JavaScript" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="42" height="42" alt="Python" title="Python" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="42" height="42" alt="Kotlin" title="Kotlin" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="42" height="42" alt="SQL" title="SQL" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="42" height="42" alt="HTML5" title="HTML5" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="42" height="42" alt="CSS3" title="CSS3" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" width="36" height="36" alt="Java" title="Java" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="36" height="36" alt="TypeScript" title="TypeScript" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="36" height="36" alt="JavaScript" title="JavaScript" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="36" height="36" alt="Python" title="Python" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="36" height="36" alt="Kotlin" title="Kotlin" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="36" height="36" alt="React" title="React" /> &nbsp;
+  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="36" height="36" alt="Next.js" title="Next.js" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="36" height="36" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="36" height="36" alt="Node.js" title="Node.js" /> &nbsp;
+  <img src="https://cdn.simpleicons.org/express/F8FAFC" width="34" height="34" alt="Express" title="Express" /> &nbsp;
+  <img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="34" height="34" alt="Fastify" title="Fastify" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="36" height="36" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="36" height="36" alt="MySQL" title="MySQL" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="36" height="36" alt="MongoDB" title="MongoDB" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="36" height="36" alt="Redis" title="Redis" /> &nbsp;
+  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="36" height="36" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="36" height="36" alt="Docker" title="Docker" /> &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="36" height="36" alt="Linux" title="Linux" />
 </p>
-
-<h3 align="center"><strong>Frontend &amp; Mobile</strong></h3>
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="42" height="42" alt="React" title="React" /> &nbsp;&nbsp;
-  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="42" height="42" alt="Next.js" title="Next.js" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" width="42" height="42" alt="Vite" title="Vite" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="42" height="42" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" width="42" height="42" alt="Android / Jetpack Compose" title="Android / Jetpack Compose" />
-</p>
-
-<h3 align="center"><strong>Backend &amp; Data</strong></h3>
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="42" height="42" alt="Node.js" title="Node.js" /> &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/express/F8FAFC" width="40" height="40" alt="Express" title="Express" /> &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="40" height="40" alt="Fastify" title="Fastify" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="42" height="42" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="42" height="42" alt="MySQL" title="MySQL" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="42" height="42" alt="MongoDB" title="MongoDB" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="42" height="42" alt="Redis" title="Redis" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" width="42" height="42" alt="Cloud Firestore" title="Cloud Firestore" />
-</p>
-
-<h3 align="center"><strong>Cloud, DevOps &amp; AI</strong></h3>
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="42" height="42" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="42" height="42" alt="Docker" title="Docker" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="42" height="42" alt="Git" title="Git" /> &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/github/F8FAFC" width="40" height="40" alt="GitHub Actions" title="GitHub &amp; Actions" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="42" height="42" alt="Linux" title="Linux" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="42" height="42" alt="VS Code" title="VS Code" /> &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/googlegemini/38BDF8" width="40" height="40" alt="Gemini / Anthropic SDKs" title="Gemini / Anthropic SDKs" /> &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/huggingface/FBBF24" width="40" height="40" alt="Hugging Face" title="Hugging Face" />
-</p>
-
-<br />
-
----
 
 <br />
 
@@ -1496,50 +1406,34 @@ def build_readme(ctx, card_files):
 <h2>Featured Projects</h2>
 
 <p align="center">
-  <img src="./assets/project-constellation.svg" width="100%" alt="A Universe of Work — Live Pinned Repository Topology" />
+  <img src="./assets/project-atlas.svg" width="100%" alt="Pinned Systems Atlas Summary" />
 </p>
-
-<br />
-
-<a id="up-close"></a>
-<h3>Up close</h3>
 
 <p align="center">
   {up_close_html}
 </p>
 
-<br />
-
 <details>
-<summary><strong>More Engineering Builds (6 Additional Verified Repositories)</strong></summary>
+<summary><strong>Additional Systems &amp; Coursework (5 Verified Repositories)</strong></summary>
 <br />
 
-- <a href="https://github.com/sirshivansh/pomodoro-focus"><strong>pomodoro-focus</strong></a> — Cloud-synced Pomodoro workspace built with <code>React</code>, <code>TypeScript</code>, <code>Express</code>, and <code>Neon PostgreSQL</code>.
-- <a href="https://github.com/sirshivansh/moocfiJava"><strong>moocfiJava</strong></a> — University of Helsinki MOOC.fi <code>Java</code> Programming I &amp; II OOP and DSA coursework.
 - <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
 - <a href="https://github.com/sirshivansh/smart_library_system"><strong>smart_library_system</strong></a> — Java 11 MVC/DAO library management system backed by <code>MySQL</code>, <code>JDBC</code>, and <code>JUnit 4</code>.
 - <a href="https://github.com/sirshivansh/TwogetherApp"><strong>TwogetherApp</strong></a> — Offline-first native Android app built with <code>Kotlin</code>, <code>Jetpack Compose Material 3</code>, and <code>Cloud Firestore</code>.
 - <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> — Healthcare triage &amp; medical entity NLP prototype (<code>Python</code> · <code>Flask</code> · <code>spaCy</code>).
+- <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><strong>AnudipAssignmentsAndProject</strong></a> — Core Java, OOP, DSA, and SQL/JDBC engineering coursework.
 
 </details>
-
-<br />
-
----
 
 <br />
 
 <a id="cloud"></a>
 <h2>Cloud &amp; Credentials</h2>
 
-<h4>Verified Training &amp; Programs</h4>
-
 - **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS services across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
 - **DeepTech Java Training — Anudip Foundation**: Core Java, OOP, DSA, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
 - **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
 - **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
-
-<br />
 
 | AWS Domain | Capgemini Training Focus | Hands-On Applied Practice |
 | :--- | :--- | :--- |
@@ -1550,25 +1444,15 @@ def build_readme(ctx, card_files):
 
 <br />
 
----
-
-<br />
-
 <a id="activity"></a>
 <h2>Activity &amp; Momentum</h2>
 
 <p align="center">
-  <img src="./assets/contribution-city.svg" width="100%" alt="Contribution City — Live 3D Isometric Contribution Skyline for @{ctx['login']}" />
+  <img src="./assets/contribution-city.svg" width="100%" alt="Unified 3D Isometric Contribution Skyline &amp; 52-Week Heatmap for @{ctx['login']}" />
 </p>
 
 <p align="center">
   <sub>Trailing {len(ctx['weeks'])} weeks: <code>{ctx['total_contributions']}</code> contributions · <code>{ctx['active_days']}</code> active days · peak <code>{ctx['peak_day']['contributionCount']}</code> on {peak_dt}.</sub>
-</p>
-
-<br />
-
-<p align="center">
-  <img src="./assets/energy-field.svg" width="100%" alt="Momentum &amp; Contribution Trail — Live 52-Week Activity Matrix" />
 </p>
 
 <br />
@@ -1591,11 +1475,11 @@ def build_readme(ctx, card_files):
 def main():
     ctx = fetch_live_github_data()
     build_hero(ctx)
-    build_contribution_city(ctx)
+    build_about_bento(ctx)
     build_tech_spectrum(ctx)
-    build_constellation(ctx)
+    build_project_atlas(ctx)
     card_files = build_project_cards(ctx)
-    build_energy_field(ctx)
+    build_contribution_city(ctx)
     build_readme(ctx, card_files)
 
 

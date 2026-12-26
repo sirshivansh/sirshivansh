@@ -1,40 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="502" viewBox="0 0 880 502" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356" role="img" aria-label="Technology spectrum language breakdown for sirshivansh">
   <defs>
     <linearGradient id="specBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="48%" stop-color="#090D16"/>
-      <stop offset="100%" stop-color="#070A12"/>
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="55%" stop-color="#080B12"/>
+      <stop offset="100%" stop-color="#06080E"/>
     </linearGradient>
+    <pattern id="specBgDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#94A3B8" fill-opacity="0.11"/>
+    </pattern>
     <linearGradient id="specBgRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
       <stop offset="50%" stop-color="#1E293B" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.26"/>
     </linearGradient>
     <radialGradient id="specBgGlowA" cx="84%" cy="18%" r="56%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="specBgGlowB" cx="88%" cy="86%" r="52%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.12"/>
-      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.10"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="specBgTopSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.85"/>
-      <stop offset="52%" stop-color="#F8FAFC" stop-opacity="0.95"/>
-      <stop offset="75%" stop-color="#818CF8" stop-opacity="0.85"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="52%" stop-color="#F8FAFC" stop-opacity="0.90"/>
+      <stop offset="74%" stop-color="#818CF8" stop-opacity="0.80"/>
       <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="barG0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FB923C" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C084FC" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDBA74" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG4" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG5" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG6" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34D399" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
-    <linearGradient id="barG7" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60A5FA" stop-opacity="0.78"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.95"/></linearGradient>
   </defs>
 
   <style>
@@ -42,7 +37,7 @@
     .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
     @keyframes borderShimmer {
       0% { stroke-dashoffset: 1760; opacity: 0.35; }
-      50% { opacity: 0.95; }
+      50% { opacity: 0.90; }
       100% { stroke-dashoffset: 0; opacity: 0.35; }
     }
     @keyframes livePulse {
@@ -60,164 +55,109 @@
     }
   </style>
 
-  <!-- Cyber-Slate Card Shell & Soft Inner Radial Glows -->
-  <rect x="0.75" y="0.75" width="878.5" height="500.5" rx="16" fill="url(#specBg)" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="0.75" y="0.75" width="878.5" height="500.5" rx="16" fill="none" stroke="url(#specBgRim)" stroke-width="1"/>
-  <rect x="1.5" y="1.5" width="877" height="499" rx="15" fill="url(#specBgGlowA)"/>
-  <rect x="1.5" y="1.5" width="877" height="499" rx="15" fill="url(#specBgGlowB)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="500.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="354.97 1010.30"><animate attributeName="stroke-dashoffset" from="0" to="-2730.53" dur="6.82s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="878.5" height="500.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.95" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="354.97 1010.30"><animate attributeName="stroke-dashoffset" from="0" to="-2730.53" dur="6.82s" begin="0s" repeatCount="indefinite"/></rect>
-  <!-- Top Gradient Shimmer Border (8s linear infinite) -->
-  <line x1="24" y1="1.25" x2="856" y2="1.25" stroke="url(#specBgTopSheen)" stroke-width="1.8" stroke-linecap="round" class="top-shimmer"/>
-  <!-- Recessed Inner Glass Panel -->
-  <rect x="14" y="14" width="852" height="474" rx="12" fill="#0D1322" fill-opacity="0.58" stroke="#1E293B" stroke-width="1"/>
+  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop -->
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="url(#specBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgDots)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="url(#specBgRim)" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowA)"/>
+  <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowB)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="292.62 926.64"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="292.62 926.64"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect>
+  <line x1="24" y1="1.25" x2="856" y2="1.25" stroke="url(#specBgTopSheen)" stroke-width="1.6" stroke-linecap="round" class="top-shimmer"/>
   <!-- Flagship Header (17px Title + 12.5px Metadata) -->
   <rect x="28" y="25" width="38" height="26" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
-  <text x="47" y="42.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#38BDF8">02</text>
+  <text x="47" y="42.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#38BDF8">03</text>
   <circle cx="80" cy="38" r="3.5" fill="#38BDF8"/>
   <text x="93" y="44" class="sans" font-size="17" font-weight="700" fill="#F8FAFC" letter-spacing="0.04em">TECHNOLOGY SPECTRUM</text>
   <circle cx="734" cy="39" r="6.5" fill="#34D399" fill-opacity="0.22" class="live-dot"/><circle cx="734" cy="39" r="3.4" fill="#34D399" class="live-dot"/><text x="850" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
   <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">26 OWNED REPOS · 6.19 MB</text>
   <line x1="28" y1="64" x2="852" y2="64" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- 8 One-Per-Line Language Telemetry Rows -->
+  <!-- Proportional Stacked Language Bar -->
+  <rect x="28" y="78" width="824" height="12" rx="6" fill="#1E293B"/>
+  <rect x="28.0" y="78" width="291.9" height="12" rx="6" fill="#38BDF8"/><rect x="319.9" y="78" width="154.9" height="12" fill="#FB923C"/><rect x="474.8" y="78" width="128.8" height="12" fill="#C084FC"/><rect x="603.6" y="78" width="90.0" height="12" fill="#FDBA74"/><rect x="693.6" y="78" width="64.0" height="12" fill="#FDE047"/><rect x="757.6" y="78" width="45.6" height="12" fill="#F59E0B"/><rect x="803.2" y="78" width="25.6" height="12" fill="#34D399"/><rect x="828.8" y="78" width="23.2" height="12" fill="#60A5FA"/>
+
+  <!-- 2x4 Byte Telemetry Matrix -->
   <g>
-    <rect x="28" y="82" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="90" width="3.5" height="24" rx="1.75" fill="#38BDF8"/>
-    <text x="46" y="106.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">01</text>
-    <rect x="74" y="90" width="38" height="24" rx="6" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="106.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#38BDF8">TS</text>
-    <text x="126" y="107" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">TypeScript</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="98" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="98" width="101.32" height="8" rx="4" fill="url(#barG0)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="106.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">6 repos</text>
-    <text x="762" y="106.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">2.19 MB</text>
-    <text x="836" y="107" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#38BDF8">35.4%</text>
+    <rect x="28" y="106" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="42" y="116" width="34" height="22" rx="6" fill="#07090F" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="59" y="131" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">TS</text>
+    <text x="86" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">TypeScript</text>
+    <text x="344" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">6r · 2.19 MB</text>
+    <text x="418" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#38BDF8">35.4%</text>
+    <rect x="42" y="144" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="42" y="144" width="133.2" height="3" rx="1.5" fill="#38BDF8"/>
   </g>
   <g>
-    <rect x="28" y="129" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="137" width="3.5" height="24" rx="1.75" fill="#FB923C"/>
-    <text x="46" y="153.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">02</text>
-    <rect x="74" y="137" width="38" height="24" rx="6" fill="#090D16" stroke="#FB923C" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="153.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#FB923C">&lt;/&gt;</text>
-    <text x="126" y="154" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">HTML</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="145" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="145" width="53.75" height="8" rx="4" fill="url(#barG1)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="153.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">12 repos</text>
-    <text x="762" y="153.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">1.16 MB</text>
-    <text x="836" y="154" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#FB923C">18.8%</text>
+    <rect x="448" y="106" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="462" y="116" width="34" height="22" rx="6" fill="#07090F" stroke="#FB923C" stroke-opacity="0.45"/>
+    <text x="479" y="131" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FB923C">&lt;/&gt;</text>
+    <text x="506" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">HTML</text>
+    <text x="764" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">12r · 1.16 MB</text>
+    <text x="838" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FB923C">18.8%</text>
+    <rect x="462" y="144" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="462" y="144" width="70.7" height="3" rx="1.5" fill="#FB923C"/>
   </g>
   <g>
-    <rect x="28" y="176" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="184" width="3.5" height="24" rx="1.75" fill="#C084FC"/>
-    <text x="46" y="200.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">03</text>
-    <rect x="74" y="184" width="38" height="24" rx="6" fill="#090D16" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="200.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#C084FC">KT</text>
-    <text x="126" y="201" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Kotlin</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="192" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="192" width="44.71" height="8" rx="4" fill="url(#barG2)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="200.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">1 repo</text>
-    <text x="762" y="200.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">991 KB</text>
-    <text x="836" y="201" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#C084FC">15.6%</text>
+    <rect x="28" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="42" y="172" width="34" height="22" rx="6" fill="#07090F" stroke="#C084FC" stroke-opacity="0.45"/>
+    <text x="59" y="187" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#C084FC">KT</text>
+    <text x="86" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Kotlin</text>
+    <text x="344" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 991 KB</text>
+    <text x="418" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#C084FC">15.6%</text>
+    <rect x="42" y="200" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="42" y="200" width="58.8" height="3" rx="1.5" fill="#C084FC"/>
   </g>
   <g>
-    <rect x="28" y="223" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="231" width="3.5" height="24" rx="1.75" fill="#FDBA74"/>
-    <text x="46" y="247.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">04</text>
-    <rect x="74" y="231" width="38" height="24" rx="6" fill="#090D16" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="247.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#FDBA74">NB</text>
-    <text x="126" y="248" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Jupyter Notebook</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="239" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="239" width="31.25" height="8" rx="4" fill="url(#barG3)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="247.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">1 repo</text>
-    <text x="762" y="247.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">693 KB</text>
-    <text x="836" y="248" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#FDBA74">10.9%</text>
+    <rect x="448" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="462" y="172" width="34" height="22" rx="6" fill="#07090F" stroke="#FDBA74" stroke-opacity="0.45"/>
+    <text x="479" y="187" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDBA74">NB</text>
+    <text x="506" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Jupyter Noteb…</text>
+    <text x="764" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 693 KB</text>
+    <text x="838" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDBA74">10.9%</text>
+    <rect x="462" y="200" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="462" y="200" width="41.1" height="3" rx="1.5" fill="#FDBA74"/>
   </g>
   <g>
-    <rect x="28" y="270" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="278" width="3.5" height="24" rx="1.75" fill="#FDE047"/>
-    <text x="46" y="294.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">05</text>
-    <rect x="74" y="278" width="38" height="24" rx="6" fill="#090D16" stroke="#FDE047" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="294.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#FDE047">JS</text>
-    <text x="126" y="295" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">JavaScript</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="286" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="286" width="22.20" height="8" rx="4" fill="url(#barG4)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="294.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">12 repos</text>
-    <text x="762" y="294.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">492 KB</text>
-    <text x="836" y="295" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#FDE047">7.8%</text>
+    <rect x="28" y="218" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="42" y="228" width="34" height="22" rx="6" fill="#07090F" stroke="#FDE047" stroke-opacity="0.45"/>
+    <text x="59" y="243" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDE047">JS</text>
+    <text x="86" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">JavaScript</text>
+    <text x="344" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">12r · 492 KB</text>
+    <text x="418" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDE047">7.8%</text>
+    <rect x="42" y="256" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="42" y="256" width="29.2" height="3" rx="1.5" fill="#FDE047"/>
   </g>
   <g>
-    <rect x="28" y="317" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="325" width="3.5" height="24" rx="1.75" fill="#F59E0B"/>
-    <text x="46" y="341.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">06</text>
-    <rect x="74" y="325" width="38" height="24" rx="6" fill="#090D16" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="341.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#F59E0B">JV</text>
-    <text x="126" y="342" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Java</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="333" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="333" width="15.82" height="8" rx="4" fill="url(#barG5)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="341.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">4 repos</text>
-    <text x="762" y="341.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">351 KB</text>
-    <text x="836" y="342" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#F59E0B">5.5%</text>
+    <rect x="448" y="218" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="462" y="228" width="34" height="22" rx="6" fill="#07090F" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="479" y="243" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">JV</text>
+    <text x="506" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Java</text>
+    <text x="764" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">4r · 351 KB</text>
+    <text x="838" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#F59E0B">5.5%</text>
+    <rect x="462" y="256" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="462" y="256" width="20.8" height="3" rx="1.5" fill="#F59E0B"/>
   </g>
   <g>
-    <rect x="28" y="364" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="372" width="3.5" height="24" rx="1.75" fill="#34D399"/>
-    <text x="46" y="388.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">07</text>
-    <rect x="74" y="372" width="38" height="24" rx="6" fill="#090D16" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="388.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#34D399">PY</text>
-    <text x="126" y="389" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Python</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="380" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="380" width="10.00" height="8" rx="4" fill="url(#barG6)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="388.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">7 repos</text>
-    <text x="762" y="388.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">197 KB</text>
-    <text x="836" y="389" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#34D399">3.1%</text>
+    <rect x="28" y="274" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="42" y="284" width="34" height="22" rx="6" fill="#07090F" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="59" y="299" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34D399">PY</text>
+    <text x="86" y="299.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Python</text>
+    <text x="344" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">7r · 197 KB</text>
+    <text x="418" y="300" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#34D399">3.1%</text>
+    <rect x="42" y="312" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="42" y="312" width="14.0" height="3" rx="1.5" fill="#34D399"/>
   </g>
   <g>
-    <rect x="28" y="411" width="824" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="28" y="419" width="3.5" height="24" rx="1.75" fill="#60A5FA"/>
-    <text x="46" y="435.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">08</text>
-    <rect x="74" y="419" width="38" height="24" rx="6" fill="#090D16" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="93" y="435.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#60A5FA">#</text>
-    <text x="126" y="436" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">CSS</text>
-
-    <!-- Horizontal Progress Bar -->
-    <rect x="312" y="427" width="286" height="8" rx="4" fill="#1E293B"/>
-    <rect x="312" y="427" width="10.00" height="8" rx="4" fill="url(#barG7)"/>
-
-    <!-- Right-Aligned Metrics (12.5px-15px) -->
-    <text x="676" y="435.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">11 repos</text>
-    <text x="762" y="435.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">171 KB</text>
-    <text x="836" y="436" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#60A5FA">2.7%</text>
+    <rect x="448" y="274" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+    <rect x="462" y="284" width="34" height="22" rx="6" fill="#07090F" stroke="#60A5FA" stroke-opacity="0.45"/>
+    <text x="479" y="299" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#60A5FA">#</text>
+    <text x="506" y="299.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">CSS</text>
+    <text x="764" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">11r · 171 KB</text>
+    <text x="838" y="300" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#60A5FA">2.7%</text>
+    <rect x="462" y="312" width="376" height="3" rx="1.5" fill="#1E293B"/>
+    <rect x="462" y="312" width="14.0" height="3" rx="1.5" fill="#60A5FA"/>
   </g>
 
-  <!-- Clean Footer -->
-  <text x="28" y="476" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">LIVE BYTE-WEIGHTED DISTRIBUTION</text>
-  <text x="852" y="476" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">TAIL: SHELL 0.09% · DOCKERFILE 0.03%</text>
+  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE CODE INDEX (PUBLIC OWNED REPOS)</text>
+  <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: SHELL 0.09% · DOCKERFILE 0.03%</text>
 </svg>
