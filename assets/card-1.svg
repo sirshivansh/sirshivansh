@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="206" viewBox="0 0 432 206" role="img" aria-label="crowdsense-ai spotlight card">
+  <defs>
+    <linearGradient id="cbg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1424"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <radialGradient id="cglow1" cx="15%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.01em; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; letter-spacing: 0.02em; }
+  </style>
+  <rect x="0.75" y="0.75" width="430.5" height="204.5" rx="14" fill="url(#cbg1)" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="429" height="203" rx="13" fill="url(#cglow1)"/>
+  <rect x="0.75" y="0.75" width="430.5" height="204.5" rx="14" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="#34D399"/>
+
+  <!-- Category Pill & Metrics -->
+  <rect x="22" y="22" width="140" height="24" rx="6" fill="#0F172A" stroke="#34D399" stroke-opacity="0.40"/>
+  <text x="32" y="38.5" class="mono" font-size="12" font-weight="700" fill="#34D399">CROWD TELEMETRY</text>
+  <text x="410" y="38.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#94A3B8">★ 0  <tspan fill="#94A3B8">⑂ 0</tspan></text>
+
+  <!-- Repo Title & External Indicator -->
+  <text x="22" y="76" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">crowdsense-ai</text>
+  <text x="410" y="75" text-anchor="end" class="mono" font-size="15" font-weight="700" fill="#34D399">↗</text>
+
+  <!-- Complete Brief Description -->
+  <text x="22" y="106" class="sans" font-size="13.5" fill="#CBD5E1">Real-time crowd intelligence with live density</text>
+  <text x="22" y="128" class="sans" font-size="13.5" fill="#94A3B8">heatmaps, AI alerts &amp; congestion routing.</text>
+
+  <!-- Language Proportion Bar & Footer -->
+  <rect x="22" y="150" width="388.0" height="4" rx="2" fill="#1E293B"/>
+  <rect x="22.0" y="150" width="235.7" height="4" rx="2" fill="#FDE047"/><rect x="257.7" y="150" width="93.8" height="4" fill="#60A5FA"/><rect x="351.5" y="150" width="58.5" height="4" fill="#FB923C"/>
+  <circle cx="26" cy="175" r="3.5" fill="#FDE047"/><text x="34" y="179" class="mono" font-size="12.5" font-weight="600" fill="#CBD5E1">JS <tspan fill="#94A3B8">61%</tspan></text><circle cx="98" cy="175" r="3.5" fill="#60A5FA"/><text x="106" y="179" class="mono" font-size="12.5" font-weight="600" fill="#CBD5E1">CSS <tspan fill="#94A3B8">24%</tspan></text><circle cx="174" cy="175" r="3.5" fill="#FB923C"/><text x="182" y="179" class="mono" font-size="12.5" font-weight="600" fill="#CBD5E1">HTML <tspan fill="#94A3B8">15%</tspan></text>
+  <text x="410" y="179" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">DEC 2026</text>
+</svg>

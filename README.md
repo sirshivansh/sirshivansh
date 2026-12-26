@@ -1,15 +1,16 @@
 <p align="center">
   <img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" />
   &nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/INDIA%20(IST)-10%3A56%20PM%20IST%20%2826%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" />
+  <img src="https://img.shields.io/badge/INDIA%20(IST)-11%3A07%20PM%20IST%20%2826%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" />
   &nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/INTL%20TIME-17%3A26%20UTC%20%C2%B7%2012%3A26%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" />
+  <img src="https://img.shields.io/badge/INTL%20TIME-17%3A37%20UTC%20%C2%B7%2012%3A37%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" />
 </p>
 
 <p align="center">
   <a href="#about"><code>About</code></a> &nbsp;·&nbsp;
   <a href="#stack"><code>Stack</code></a> &nbsp;·&nbsp;
   <a href="#projects"><code>Projects</code></a> &nbsp;·&nbsp;
+  <a href="#up-close"><code>Up Close</code></a> &nbsp;·&nbsp;
   <a href="#cloud"><code>Cloud &amp; Credentials</code></a> &nbsp;·&nbsp;
   <a href="#activity"><code>Activity</code></a>
 </p>
@@ -56,45 +57,45 @@
 
 <h3 align="center"><strong>Languages</strong></h3>
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" width="44" height="44" alt="Java" title="Java" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="44" height="44" alt="TypeScript" title="TypeScript" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212257454-16e3712e-945a-4ca2-b238-408ad0bf87e6.gif" width="44" height="44" alt="JavaScript" title="JavaScript" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212257472-08e52665-c503-4bd9-aa20-f5a4dae769b5.gif" width="44" height="44" alt="Python" title="Python" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="44" height="44" alt="Kotlin" title="Kotlin" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="44" height="44" alt="SQL" title="SQL" /> &nbsp;&nbsp;
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/29fd6286-4e7b-4d6c-818f-c4765d5e39a9" width="44" height="44" alt="HTML5" title="HTML5" /> &nbsp;&nbsp;
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/67f477ed-6624-42da-99f0-1a7b1a16eecb" width="44" height="44" alt="CSS3" title="CSS3" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" width="42" height="42" alt="Java" title="Java" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="42" height="42" alt="TypeScript" title="TypeScript" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="42" height="42" alt="JavaScript" title="JavaScript" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="42" height="42" alt="Python" title="Python" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="42" height="42" alt="Kotlin" title="Kotlin" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="42" height="42" alt="SQL" title="SQL" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="42" height="42" alt="HTML5" title="HTML5" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="42" height="42" alt="CSS3" title="CSS3" />
 </p>
 
 <h3 align="center"><strong>Frontend &amp; Mobile</strong></h3>
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif" width="44" height="44" alt="React" title="React" /> &nbsp;&nbsp;
-  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="44" height="44" alt="Next.js" title="Next.js" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" width="44" height="44" alt="Vite" title="Vite" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="44" height="44" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212281763-e6ecd7ef-c4aa-45b6-a97c-f33f6bb592bd.gif" width="44" height="44" alt="Android / Jetpack Compose" title="Android / Jetpack Compose" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="42" height="42" alt="React" title="React" /> &nbsp;&nbsp;
+  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="42" height="42" alt="Next.js" title="Next.js" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" width="42" height="42" alt="Vite" title="Vite" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="42" height="42" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" width="42" height="42" alt="Android / Jetpack Compose" title="Android / Jetpack Compose" />
 </p>
 
 <h3 align="center"><strong>Backend &amp; Data</strong></h3>
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212257460-738ff738-247f-4445-a718-cdd0ca76e2db.gif" width="44" height="44" alt="Node.js" title="Node.js" /> &nbsp;&nbsp;
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/1a797f46-efe4-41e6-9e75-5303e1bbcbfa" width="48" height="44" alt="Express" title="Express" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" width="42" height="42" alt="Node.js" title="Node.js" /> &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/express/F8FAFC" width="40" height="40" alt="Express" title="Express" /> &nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="40" height="40" alt="Fastify" title="Fastify" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="44" height="44" alt="MySQL" title="MySQL" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="44" height="44" alt="MongoDB" title="MongoDB" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="44" height="44" alt="Redis" title="Redis" /> &nbsp;&nbsp;
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/3c16d4f2-b757-4c70-8f42-43d5dddd2c36" width="44" height="44" alt="Cloud Firestore" title="Cloud Firestore" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="42" height="42" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="42" height="42" alt="MySQL" title="MySQL" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="42" height="42" alt="MongoDB" title="MongoDB" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="42" height="42" alt="Redis" title="Redis" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" width="42" height="42" alt="Cloud Firestore" title="Cloud Firestore" />
 </p>
 
 <h3 align="center"><strong>Cloud, DevOps &amp; AI</strong></h3>
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="44" height="44" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="44" height="44" alt="Docker" title="Docker" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212281775-b468df30-4edc-4bf8-a4ee-f52e1aaddc86.gif" width="44" height="44" alt="Git" title="Git" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212257468-1e9a91f1-b626-4baa-b15d-5c385dfa7ed2.gif" width="44" height="44" alt="GitHub Actions" title="GitHub &amp; Actions" /> &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="44" height="44" alt="Linux" title="Linux" /> &nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212257465-7ce8d493-cac5-494e-982a-5a9deb852c4b.gif" width="44" height="44" alt="VS Code" title="VS Code" /> &nbsp;&nbsp;
+  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="42" height="42" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="42" height="42" alt="Docker" title="Docker" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="42" height="42" alt="Git" title="Git" /> &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/github/F8FAFC" width="40" height="40" alt="GitHub Actions" title="GitHub &amp; Actions" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="42" height="42" alt="Linux" title="Linux" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="42" height="42" alt="VS Code" title="VS Code" /> &nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/googlegemini/38BDF8" width="40" height="40" alt="Gemini / Anthropic SDKs" title="Gemini / Anthropic SDKs" /> &nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/huggingface/FBBF24" width="40" height="40" alt="Hugging Face" title="Hugging Face" />
 </p>
@@ -114,10 +115,23 @@
 
 <br />
 
-<details>
-<summary><strong>More Engineering Builds (4 Additional Verified Systems)</strong></summary>
+<a id="up-close"></a>
+<h3>Up close</h3>
+
+<p align="center">
+  <a href="https://github.com/sirshivansh/brain-byte"><img src="./assets/card-0.svg" width="49%" alt="brain-byte: AI SOC analyst co-pilot correlating firewall, server &amp; cloud logs with React &amp; spaCy NLP." /></a> <a href="https://github.com/sirshivansh/crowdsense-ai"><img src="./assets/card-1.svg" width="49%" alt="crowdsense-ai: Real-time crowd intelligence with live density heatmaps, AI alerts &amp; congestion routing." /></a>
+  <br />
+  <a href="https://github.com/sirshivansh/vote-route"><img src="./assets/card-2.svg" width="49%" alt="vote-route: AI-driven civic election dashboard turning ECI booth data into personalized voter roadmaps." /></a> <a href="https://github.com/sirshivansh/ExamAce"><img src="./assets/card-3.svg" width="49%" alt="ExamAce: Full-stack AI exam prep monorepo with Tesseract OCR, PDF parsing &amp; study planning." /></a>
+</p>
+
 <br />
 
+<details>
+<summary><strong>More Engineering Builds (6 Additional Verified Repositories)</strong></summary>
+<br />
+
+- <a href="https://github.com/sirshivansh/pomodoro-focus"><strong>pomodoro-focus</strong></a> — Cloud-synced Pomodoro workspace built with <code>React</code>, <code>TypeScript</code>, <code>Express</code>, and <code>Neon PostgreSQL</code>.
+- <a href="https://github.com/sirshivansh/moocfiJava"><strong>moocfiJava</strong></a> — University of Helsinki MOOC.fi <code>Java</code> Programming I &amp; II OOP and DSA coursework.
 - <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
 - <a href="https://github.com/sirshivansh/smart_library_system"><strong>smart_library_system</strong></a> — Java 11 MVC/DAO library management system backed by <code>MySQL</code>, <code>JDBC</code>, and <code>JUnit 4</code>.
 - <a href="https://github.com/sirshivansh/TwogetherApp"><strong>TwogetherApp</strong></a> — Offline-first native Android app built with <code>Kotlin</code>, <code>Jetpack Compose Material 3</code>, and <code>Cloud Firestore</code>.
@@ -134,8 +148,6 @@
 <a id="cloud"></a>
 <h2>Cloud &amp; Credentials</h2>
 
-<img align="right" width="185" src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" alt="Night Coding Scene" />
-
 <h4>Verified Training &amp; Programs</h4>
 
 - **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS services across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
@@ -143,7 +155,7 @@
 - **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
 - **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
 
-<br clear="right" />
+<br />
 
 | AWS Domain | Capgemini Training Focus | Hands-On Applied Practice |
 | :--- | :--- | :--- |
@@ -166,7 +178,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>529</code> contributions · <code>83</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>530</code> contributions · <code>84</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
@@ -175,9 +187,7 @@
   <img src="./assets/energy-field.svg" width="100%" alt="Momentum &amp; Contribution Trail — Live 52-Week Activity Matrix" />
 </p>
 
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/213866269-5d00981c-7c98-46d7-8a8e-16f462f15227.gif" width="96" alt="Campfire Sign-off" />
-</p>
+<br />
 
 <p align="center">
   <a href="https://personal-portfolio-shivansh.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&amp;logo=vercel&amp;logoColor=38BDF8" alt="Portfolio" /></a>
@@ -186,5 +196,5 @@
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-26</code> &nbsp;·&nbsp; <code>Synced: 10:56 PM IST (26 Dec) | 17:26 UTC</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-26</code> &nbsp;·&nbsp; <code>Synced: 11:07 PM IST (26 Dec) | 17:37 UTC</code></sub>
 </p>
