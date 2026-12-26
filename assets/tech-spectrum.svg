@@ -55,14 +55,13 @@
     }
   </style>
 
-  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop -->
+  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop (Clean Crisp Rim + Top Shimmer) -->
   <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="url(#specBg)" stroke="#1E293B" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgDots)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="url(#specBgRim)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="url(#specBgRim)" stroke-width="1.1"/>
   <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowA)"/>
   <rect x="1.5" y="1.5" width="877" height="353" rx="15" fill="url(#specBgGlowB)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="292.62 926.64"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="878.5" height="354.5" rx="16" fill="none" stroke="#38BDF8" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="292.62 926.64"><animate attributeName="stroke-dashoffset" from="0" to="-2438.53" dur="7.44s" begin="0s" repeatCount="indefinite"/></rect>
-  <line x1="24" y1="1.25" x2="856" y2="1.25" stroke="url(#specBgTopSheen)" stroke-width="1.6" stroke-linecap="round" class="top-shimmer"/>
+  <line x1="28" y1="1.25" x2="852" y2="1.25" stroke="url(#specBgTopSheen)" stroke-width="1.8" stroke-linecap="round" class="top-shimmer"/>
   <!-- Flagship Header (17px Title + 12.5px Metadata) -->
   <rect x="28" y="25" width="38" height="26" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
   <text x="47" y="42.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#38BDF8">03</text>
@@ -111,7 +110,7 @@
     <rect x="448" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
     <rect x="462" y="172" width="34" height="22" rx="6" fill="#07090F" stroke="#FDBA74" stroke-opacity="0.45"/>
     <text x="479" y="187" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDBA74">NB</text>
-    <text x="506" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Jupyter Noteb…</text>
+    <text x="506" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Jupyter Notebook</text>
     <text x="764" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 693 KB</text>
     <text x="838" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDBA74">10.9%</text>
     <rect x="462" y="200" width="376" height="3" rx="1.5" fill="#1E293B"/>
@@ -158,6 +157,6 @@
     <rect x="462" y="312" width="14.0" height="3" rx="1.5" fill="#60A5FA"/>
   </g>
 
-  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE CODE INDEX (PUBLIC OWNED REPOS)</text>
+  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE INDEX (PUBLIC REPOS)</text>
   <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: SHELL 0.09% · DOCKERFILE 0.03%</text>
 </svg>

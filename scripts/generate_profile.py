@@ -618,14 +618,13 @@ def card_shell(w, h, grad_id="cardBg", glow_cx="18%", glow_cy="16%", extra_defs=
     }}{extra_css}
   </style>
 
-  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop -->
+  <!-- Obsidian Editorial Bento Frame & Dot-Matrix Backdrop (Clean Crisp Rim + Top Shimmer) -->
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{grad_id})" stroke="#1E293B" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}Dots)"/>
-  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="none" stroke="url(#{grad_id}Rim)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="none" stroke="url(#{grad_id}Rim)" stroke-width="1.1"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowA)"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{grad_id}GlowB)"/>
-  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", "#38BDF8", "12s", "0s", 1.6, 0.12, True, 0.85)}
-  <line x1="24" y1="1.25" x2="{w-24}" y2="1.25" stroke="url(#{grad_id}TopSheen)" stroke-width="1.6" stroke-linecap="round" class="top-shimmer"/>'''
+  <line x1="28" y1="1.25" x2="{w-28}" y2="1.25" stroke="url(#{grad_id}TopSheen)" stroke-width="1.8" stroke-linecap="round" class="top-shimmer"/>'''
 
 
 def card_header(w, index_num, title, right_label, accent="#38BDF8", show_live=False):
@@ -671,17 +670,23 @@ def build_hero(ctx):
         )
         pill_x += pw + 8
 
-    bio_lines = wrap_lines(ctx["bio"], max_chars=44, max_lines=2)
-    bio_l1 = bio_lines[0] if len(bio_lines) > 0 else "Computer Engineering Student · University of Mumbai"
-    bio_l2 = bio_lines[1] if len(bio_lines) > 1 else ""
+    raw_bio = strip_non_ascii_emoji(ctx["bio"])
+    if "|" in raw_bio:
+        parts = [p.strip() for p in raw_bio.split("|") if p.strip()]
+        bio_l1 = " · ".join(parts[:2])[:46]
+        bio_l2 = " · ".join(parts[2:])[:46]
+    else:
+        bio_lines = wrap_lines(raw_bio, max_chars=44, max_lines=2)
+        bio_l1 = bio_lines[0] if len(bio_lines) > 0 else "Computer Engineering · University of Mumbai"
+        bio_l2 = bio_lines[1] if len(bio_lines) > 1 else ""
     loc_label = escape(ctx["location"] or "Mumbai, India")
 
-    # Weekly 16-week sparkline on right bento card (x=688..836, y=68..154)
+    # Weekly 16-week sparkline on right bento card (x=706..836, y=78..154)
     recent_w = ctx["weeks"][-16:]
     w_totals = [sum(d["contributionCount"] for d in wk["contributionDays"]) for wk in recent_w]
     w_max = max(1, max(w_totals))
-    sx0, sx1 = 688.0, 836.0
-    sy_base, sy_top = 156.0, 74.0
+    sx0, sx1 = 706.0, 836.0
+    sy_base, sy_top = 154.0, 80.0
     step_x = (sx1 - sx0) / max(1, len(w_totals) - 1)
     pts = []
     for wi, val in enumerate(w_totals):
@@ -740,21 +745,21 @@ def build_hero(ctx):
 
   <!-- Avatar Portrait & Calm Orbital Ring -->
   <circle cx="94" cy="126" r="62" fill="url(#avatarHalo)"/>
-  <circle cx="94" cy="126" r="52" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1.2"/>
-  {tracer_circle(94, 126, 52, "traceAvatarRing", "#38BDF8", "6.5s", "0s", 1.8, 0.18, True, 0.90)}
-  <circle cx="94" cy="126" r="48" fill="#07090F" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="2"/>
+  <circle cx="94" cy="126" r="52" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1.1"/>
+  {tracer_circle(94, 126, 52, "traceAvatarRing", "#38BDF8", "7.5s", "0s", 1.3, 0.16, True, 0.80)}
+  <circle cx="94" cy="126" r="48" fill="#07090F" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.6"/>
   <image href="data:image/jpeg;base64,{ctx['avatar_b64']}" x="48" y="80" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 
   <!-- Big Editorial Display Wordmark -->
   <text x="160" y="108" class="sans" font-size="35" font-weight="800" fill="#F8FAFC" letter-spacing="-0.02em">{escape(ctx['name'])}</text>
   <text x="160" y="133" class="mono" font-size="13" font-weight="600" fill="#38BDF8">@{escape(ctx['login'])} <tspan fill="#64748B">·</tspan> <tspan fill="#94A3B8">{loc_label}</tspan></text>
-  <text x="160" y="160" class="sans" font-size="13.5" font-weight="500" fill="#CBD5E1">{escape(bio_l1)}</text>
-  <text x="160" y="182" class="sans" font-size="13.5" font-weight="500" fill="#94A3B8">{escape(bio_l2)}</text>
+  <text x="160" y="160" class="sans" font-size="13" font-weight="500" fill="#CBD5E1">{escape(bio_l1)}</text>
+  <text x="160" y="181" class="sans" font-size="13" font-weight="500" fill="#94A3B8">{escape(bio_l2)}</text>
 
   <!-- Subtle Horizontal Rule & Top 4 Languages -->
   <line x1="42" y1="204" x2="514" y2="204" stroke="#1E293B" stroke-width="1"/>
-  <text x="42" y="229" class="mono" font-size="12" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES BY PUBLIC CODE VOLUME</text>
-  <text x="42" y="256" class="sans" font-size="14" font-weight="600" fill="#F8FAFC">University of Mumbai · Computer Engineering (Final Year)</text>
+  <text x="42" y="229" class="mono" font-size="12" font-weight="600" fill="#94A3B8">PRIMARY LANGUAGES BY PUBLIC CODE</text>
+  <text x="42" y="256" class="sans" font-size="14" font-weight="600" fill="#F8FAFC">University of Mumbai · Computer Engineering</text>
   {"".join(pills_svg)}
 
   <!-- Top-Right Bento Sparkline KPI Card -->
@@ -765,11 +770,13 @@ def build_hero(ctx):
   <text x="566" y="132" class="sans" font-size="13" font-weight="500" fill="#94A3B8">total contributions</text>
   <text x="566" y="164" class="mono" font-size="12" font-weight="600" fill="#34D399">ACTIVE STREAK: {ctx['cur_streak']}d</text>
 
-  <!-- Live 16-Week Sparkline Area -->
+  <!-- Subtle Sparkline Guide & Live 16-Week Area -->
+  <line x1="706" y1="117" x2="836" y2="117" stroke="#1E293B" stroke-dasharray="3 3" stroke-width="1"/>
+  <line x1="706" y1="154" x2="836" y2="154" stroke="#1E293B" stroke-width="1"/>
   <polygon points="{area_pts}" fill="url(#sparkFill)"/>
-  <polyline points="{line_pts}" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="{line_pts}" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="{last_px:.1f}" cy="{last_py:.1f}" r="5" fill="#38BDF8" fill-opacity="0.28" class="live-dot"/>
-  <circle cx="{last_px:.1f}" cy="{last_py:.1f}" r="3" fill="#F8FAFC"/>
+  <circle cx="{last_px:.1f}" cy="{last_py:.1f}" r="2.8" fill="#F8FAFC"/>
 
   <!-- Bottom-Right 2x2 Asymmetric Micro-Tiles -->
   {"".join(tiles_svg)}
@@ -779,44 +786,43 @@ def build_hero(ctx):
 
 
 # ---------------------------------------------------------------------------
-# 2. about-bento.svg (02 // ENGINEERING DNA & TERMINAL SPEC)
+# 2. about-bento.svg (02 // ENGINEERING DNA & TERMINAL SPEC — Zero Overflow)
 # ---------------------------------------------------------------------------
 def build_about_bento(ctx):
-    w, h = 880, 248
-    loc = escape(ctx["location"] or "Mumbai, Maharashtra")
+    w, h = 880, 256
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Shivansh Mishra engineering spec">
 {card_shell(w, h, "aboutBg", "22%", "28%")}
 
-  <!-- Left Editorial Bio Bento -->
-  <rect x="24" y="24" width="428" height="200" rx="14" fill="#0D1322" fill-opacity="0.86" stroke="#1E293B" stroke-width="1"/>
+  <!-- Left Editorial Bio Bento (x=24..432, w=408) -->
+  <rect x="24" y="24" width="408" height="208" rx="14" fill="#0D1322" fill-opacity="0.86" stroke="#1E293B" stroke-width="1"/>
   <rect x="42" y="42" width="142" height="24" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.40"/>
   <text x="52" y="58.5" class="mono" font-size="12" font-weight="700" fill="#38BDF8">02 · ABOUT &amp; DNA</text>
-  <text x="42" y="96" class="sans" font-size="20" font-weight="800" fill="#F8FAFC">Code, Cloud &amp; Real Systems</text>
+  <text x="42" y="96" class="sans" font-size="20" font-weight="800" fill="#F8FAFC">Engineering &amp; Cloud Focus</text>
 
-  <circle cx="46" cy="128" r="3.5" fill="#38BDF8"/>
-  <text x="58" y="132" class="sans" font-size="13.5" fill="#CBD5E1">Final-year <tspan font-weight="700" fill="#F8FAFC">Computer Engineering</tspan> student in {loc}.</text>
+  <circle cx="46" cy="130" r="3.5" fill="#38BDF8"/>
+  <text x="58" y="134" class="sans" font-size="13.5" fill="#CBD5E1">Final-year <tspan font-weight="700" fill="#F8FAFC">CSE</tspan> · University of Mumbai.</text>
 
-  <circle cx="46" cy="160" r="3.5" fill="#818CF8"/>
-  <text x="58" y="164" class="sans" font-size="13.5" fill="#CBD5E1">Builds <tspan font-weight="700" fill="#F8FAFC">Java + SQL</tspan> backends &amp; <tspan font-weight="700" fill="#F8FAFC">React / TypeScript</tspan> apps.</text>
+  <circle cx="46" cy="164" r="3.5" fill="#818CF8"/>
+  <text x="58" y="168" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Java, SQL, React</tspan> &amp; Node.js apps.</text>
 
-  <circle cx="46" cy="192" r="3.5" fill="#34D399"/>
-  <text x="58" y="196" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Capgemini AWS</tspan> trainee · Docker, CI/CD &amp; Hackathon builder.</text>
+  <circle cx="46" cy="198" r="3.5" fill="#34D399"/>
+  <text x="58" y="202" class="sans" font-size="13.5" fill="#CBD5E1"><tspan font-weight="700" fill="#F8FAFC">Capgemini AWS</tspan> · Docker &amp; Hackathons.</text>
 
-  <!-- Right Terminal Spec Bento (stack.yaml) -->
-  <rect x="466" y="24" width="390" height="200" rx="14" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
-  <path d="M480 24 H842 Q856 24 856 38 V58 H466 V38 Q466 24 480 24 Z" fill="#0F172A"/>
-  <line x1="466" y1="58" x2="856" y2="58" stroke="#1E293B" stroke-width="1"/>
-  <circle cx="486" cy="41" r="4.5" fill="#F87171" fill-opacity="0.75"/>
-  <circle cx="502" cy="41" r="4.5" fill="#FBBF24" fill-opacity="0.75"/>
-  <circle cx="518" cy="41" r="4.5" fill="#34D399" fill-opacity="0.75"/>
+  <!-- Right Terminal Spec Bento (x=446..856, w=410) -->
+  <rect x="446" y="24" width="410" height="208" rx="14" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
+  <path d="M460 24 H842 Q856 24 856 38 V58 H446 V38 Q446 24 460 24 Z" fill="#0F172A"/>
+  <line x1="446" y1="58" x2="856" y2="58" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="466" cy="41" r="4.5" fill="#F87171" fill-opacity="0.75"/>
+  <circle cx="482" cy="41" r="4.5" fill="#FBBF24" fill-opacity="0.75"/>
+  <circle cx="498" cy="41" r="4.5" fill="#34D399" fill-opacity="0.75"/>
   <text x="838" y="45" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">~/sirshivansh/stack.yaml</text>
 
-  <text x="484" y="84" class="mono" font-size="12.5" fill="#818CF8">roles:      <tspan fill="#F8FAFC">[SDE Intern, Java, Full-Stack, AWS]</tspan></text>
-  <text x="484" y="110" class="mono" font-size="12.5" fill="#818CF8">backend:    <tspan fill="#38BDF8">Java · Node.js · Express · Fastify</tspan></text>
-  <text x="484" y="136" class="mono" font-size="12.5" fill="#818CF8">frontend:   <tspan fill="#38BDF8">React · Next.js · TypeScript · Tailwind</tspan></text>
-  <text x="484" y="162" class="mono" font-size="12.5" fill="#818CF8">data:       <tspan fill="#CBD5E1">PostgreSQL · MySQL · MongoDB · Redis</tspan></text>
-  <text x="484" y="188" class="mono" font-size="12.5" fill="#818CF8">cloud_ops:  <tspan fill="#FBBF24">AWS (IAM, EC2, S3, VPC, Lambda, RDS)</tspan></text>
-  <text x="484" y="212" class="mono" font-size="12.5" fill="#818CF8">status:     <tspan fill="#34D399">shipping &amp; open_to_opportunities</tspan></text>
+  <text x="464" y="86" class="mono" font-size="12" fill="#818CF8">roles:    <tspan fill="#F8FAFC">[SDE, Java, Full-Stack, AWS]</tspan></text>
+  <text x="464" y="112" class="mono" font-size="12" fill="#818CF8">backend:  <tspan fill="#38BDF8">Java · Node · Express · Fastify</tspan></text>
+  <text x="464" y="138" class="mono" font-size="12" fill="#818CF8">frontend: <tspan fill="#38BDF8">React · Next.js · TypeScript</tspan></text>
+  <text x="464" y="164" class="mono" font-size="12" fill="#818CF8">data:     <tspan fill="#CBD5E1">Postgres · MySQL · Mongo · Redis</tspan></text>
+  <text x="464" y="190" class="mono" font-size="12" fill="#818CF8">cloud:    <tspan fill="#FBBF24">AWS (IAM, EC2, S3, VPC, Lambda)</tspan></text>
+  <text x="464" y="216" class="mono" font-size="12" fill="#818CF8">status:   <tspan fill="#34D399">shipping · open_to_internships</tspan></text>
 </svg>
 '''
     write_svg("about-bento.svg", svg)
@@ -867,7 +873,7 @@ def build_tech_spectrum(ctx):
     <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
     <rect x="{tx+14}" y="{ty+10}" width="34" height="22" rx="6" fill="#07090F" stroke="{color}" stroke-opacity="0.45"/>
     <text x="{tx+31}" y="{ty+25}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{color}">{badge}</text>
-    <text x="{tx+58}" y="{ty+25.5}" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">{escape(truncate_text(name, 14))}</text>
+    <text x="{tx+58}" y="{ty+25.5}" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">{escape(truncate_text(name, 17))}</text>
     <text x="{tx+316}" y="{ty+25}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">{rcnt_lbl}</text>
     <text x="{tx+tile_w-14}" y="{ty+26}" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="{color}">{pct:.1f}%</text>
     <rect x="{tx+14}" y="{ty+38}" width="{tile_w-28}" height="3" rx="1.5" fill="#1E293B"/>
@@ -886,7 +892,7 @@ def build_tech_spectrum(ctx):
   <!-- 2x4 Byte Telemetry Matrix -->
 {chr(10).join(tiles_svg)}
 
-  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE CODE INDEX (PUBLIC OWNED REPOS)</text>
+  <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE INDEX (PUBLIC REPOS)</text>
   <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: {tail_str}</text>
 </svg>
 '''
@@ -1134,7 +1140,61 @@ def build_project_cards(ctx):
 
 
 # ---------------------------------------------------------------------------
-# 5. contribution-city.svg (05 // UNIFIED 3D SKYLINE + 52-WEEK MATRIX)
+# 5. cloud-credentials.svg (05 // CLOUD & CREDENTIALS BENTO)
+# ---------------------------------------------------------------------------
+def build_cloud_credentials(ctx):
+    w, h = 880, 456
+    programs = [
+        ("#FBBF24", "CAPGEMINI · IN PROGRESS", "AWS Cloud Computing", "IAM, EC2, S3, VPC, Lambda &amp; RDS"),
+        ("#38BDF8", "ANUDIP FOUNDATION", "DeepTech Java Training", "Java, OOP, DSA, SQL, JDBC &amp; JUnit"),
+        ("#34D399", "UNIV. OF HELSINKI", "Java Programming I &amp; II", "MOOC.fi OOP &amp; problem solving"),
+        ("#818CF8", "HACKATHONS · SPRINTS", "End-to-End Shipped Apps", "CrowdSense, VoteRoute, BrainByte"),
+    ]
+    left_cards = []
+    for i, (col, tag, title, desc) in enumerate(programs):
+        py = 82 + i * 88
+        left_cards.append(
+            f'<rect x="28" y="{py}" width="340" height="78" rx="11" fill="#0D1322" fill-opacity="0.90" stroke="#1E293B"/>'
+            f'<rect x="28" y="{py+14}" width="3.5" height="50" rx="1.75" fill="{col}"/>'
+            f'<text x="44" y="{py+24}" class="mono" font-size="12" font-weight="700" fill="{col}">{tag}</text>'
+            f'<text x="44" y="{py+46}" class="sans" font-size="15.5" font-weight="800" fill="#F8FAFC">{title}</text>'
+            f'<text x="44" y="{py+65}" class="sans" font-size="12.5" fill="#94A3B8">{desc}</text>'
+        )
+
+    aws_rows = [
+        ("#FBBF24", "IAM", "Identity &amp; Security", "Roles, least-privilege policies, MFA", "firestore.rules, JWT auth, Helmet"),
+        ("#38BDF8", "EC2 · LAMBDA", "Compute &amp; Serverless", "EC2 lifecycle, AMIs, event Lambda", "Multi-stage Docker, Cloud Functions"),
+        ("#818CF8", "S3 · CF · RDS", "Storage, CDN &amp; Data", "S3 policies, CloudFront OAC, RDS", "Neon Postgres, Redis 7, MySQL JDBC"),
+        ("#34D399", "VPC · CW", "Networking &amp; Ops", "Subnets, IGW/NAT, CloudWatch logs", "Compose networks, Pino, GH Actions"),
+    ]
+    right_cards = []
+    for i, (col, badge, domain, train, built) in enumerate(aws_rows):
+        py = 82 + i * 88
+        right_cards.append(
+            f'<rect x="382" y="{py}" width="470" height="78" rx="11" fill="#0D1322" fill-opacity="0.90" stroke="#1E293B"/>'
+            f'<rect x="396" y="{py+10}" width="102" height="22" rx="6" fill="#07090F" stroke="{col}" stroke-opacity="0.42"/>'
+            f'<text x="447" y="{py+25}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{col}">{badge}</text>'
+            f'<text x="510" y="{py+25}" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">{domain}</text>'
+            f'<text x="396" y="{py+48}" class="mono" font-size="12" fill="#94A3B8"><tspan fill="#64748B">TRAIN:</tspan> {train}</text>'
+            f'<text x="396" y="{py+67}" class="mono" font-size="12" fill="#CBD5E1"><tspan fill="#34D399">BUILT:</tspan> {built}</text>'
+        )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Cloud and Credentials summary for {escape(ctx['login'])}">
+{card_shell(w, h, "cloudBg", "76%", "28%")}
+{card_header(w, "05", "CLOUD & CREDENTIALS", "CAPGEMINI AWS · ANUDIP · MOOC.FI", "#FBBF24")}
+
+  <!-- Left: Verified Programs & Training -->
+{chr(10).join(left_cards)}
+
+  <!-- Right: Capgemini AWS Training vs Hands-On Engineering -->
+{chr(10).join(right_cards)}
+</svg>
+'''
+    write_svg("cloud-credentials.svg", svg)
+
+
+# ---------------------------------------------------------------------------
+# 6. contribution-city.svg (06 // UNIFIED 3D SKYLINE + 52-WEEK MATRIX)
 # ---------------------------------------------------------------------------
 def build_contribution_city(ctx):
     w, h = 880, 534
@@ -1271,7 +1331,7 @@ def build_contribution_city(ctx):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Unified 3D Contribution City and 52-week heatmap for {escape(ctx['login'])}">
 {card_shell(w, h, "cityBg", "66%", "38%", extra_defs, extra_css)}
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#cityHorizon)"/>
-{card_header(w, "05", "CONTRIBUTION CITY & 52W MATRIX", f"{escape(ctx['date_range_label'])} · LIVE TELEMETRY", "#38BDF8")}
+{card_header(w, "06", "CONTRIBUTION CITY & 52W MATRIX", f"{escape(ctx['date_range_label'])} · LIVE TELEMETRY", "#38BDF8")}
 
   <!-- Left Telemetry Panel -->
   <rect x="28" y="80" width="258" height="256" rx="12" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -1428,19 +1488,13 @@ def build_readme(ctx, card_files):
 <br />
 
 <a id="cloud"></a>
-<h2>Cloud &amp; Credentials</h2>
+<p align="center">
+  <img src="./assets/cloud-credentials.svg" width="100%" alt="Cloud &amp; Credentials — Capgemini AWS, Anudip DeepTech Java, MOOC.fi" />
+</p>
 
-- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS services across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
-- **DeepTech Java Training — Anudip Foundation**: Core Java, OOP, DSA, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
-- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
-- **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
-
-| AWS Domain | Capgemini Training Focus | Hands-On Applied Practice |
-| :--- | :--- | :--- |
-| **Identity &amp; Security (`IAM`)** | Least-privilege roles, policies, groups, MFA, service permissions | Role-based `firestore.rules`, JWT auth, Helmet rate-limiting |
-| **Compute &amp; Serverless (`EC2`, `Lambda`)** | EC2 lifecycle, AMIs, security groups, event-driven Lambda flows | Multi-stage `Dockerfile` builds, Linux envs, serverless Cloud Functions |
-| **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | S3 policies/lifecycle, CloudFront edge caching/OAC, managed RDS | Managed PostgreSQL (`Neon`), Redis 7 caching, MySQL JDBC schemas |
-| **Networking &amp; Ops (`VPC`, `CloudWatch`)** | Public/private subnets, route tables, IGW/NAT, logs &amp; alarms | Docker Compose multi-container networking, Pino logs, GitHub Actions |
+<p align="center">
+  <sub>Coursework &amp; Hackathons: <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><code>AnudipAssignmentsAndProject</code></a> · <a href="https://github.com/sirshivansh/smart_library_system"><code>smart_library_system</code></a> · <a href="https://github.com/sirshivansh/moocfiJava"><code>moocfiJava</code></a> · <a href="https://github.com/sirshivansh/footprint-lens"><code>footprint-lens</code></a> · <a href="https://github.com/sirshivansh/AuraHealth-AI"><code>AuraHealth-AI</code></a></sub>
+</p>
 
 <br />
 
@@ -1479,6 +1533,7 @@ def main():
     build_tech_spectrum(ctx)
     build_project_atlas(ctx)
     card_files = build_project_cards(ctx)
+    build_cloud_credentials(ctx)
     build_contribution_city(ctx)
     build_readme(ctx, card_files)
 
