@@ -15,6 +15,7 @@ import os
 import re
 import socket
 import subprocess
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
@@ -397,6 +398,10 @@ def fetch_live_github_data():
         default=days_52[-1]["date"],
     )
 
+    ist_now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    utc_now = datetime.now(timezone.utc)
+    est_now = utc_now - timedelta(hours=5)
+
     return {
         "login": user_payload["login"],
         "name": user_payload.get("name") or user_payload["login"],
@@ -424,6 +429,9 @@ def fetch_live_github_data():
         "owned_repos": owned_nodes,
         "pinned": pinned[:6],
         "last_active_date": last_active_date,
+        "ist_time": ist_now.strftime("%I:%M %p IST (%d %b)"),
+        "utc_time": utc_now.strftime("%H:%M UTC"),
+        "est_time": est_now.strftime("%I:%M %p EST"),
     }
 
 
@@ -828,26 +836,60 @@ def build_tech_spectrum(ctx):
 
 
 # ---------------------------------------------------------------------------
-# 3. project-constellation.svg (03 // A UNIVERSE OF WORK — Orbital Pulse Map)
+# 3. project-constellation.svg (03 // A UNIVERSE OF WORK — Domain-Tailored Cards)
 # ---------------------------------------------------------------------------
+PROJECT_CARD_META = {
+    "brain-byte": {
+        "tag": "SOC AI · SECURITY",
+        "accent": "#F87171",
+        "desc": "AI SOC co-pilot correlating logs via React & spaCy NLP.",
+    },
+    "ExamAce": {
+        "tag": "EDTECH · OCR + AI",
+        "accent": "#818CF8",
+        "desc": "AI exam prep with Tesseract OCR, PDF parsing & plans.",
+    },
+    "crowdsense-ai": {
+        "tag": "CROWD TELEMETRY",
+        "accent": "#34D399",
+        "desc": "Live crowd heatmaps, AI alerts & congestion routing.",
+    },
+    "pomodoro-focus": {
+        "tag": "FOCUS · FULL STACK",
+        "accent": "#A78BFA",
+        "desc": "Cloud Pomodoro timer using Express, Drizzle & Neon PG.",
+    },
+    "vote-route": {
+        "tag": "CIVIC · ROUTING",
+        "accent": "#38BDF8",
+        "desc": "AI voter roadmap with ECI data & booth traffic routes.",
+    },
+    "moocfiJava": {
+        "tag": "JAVA OOP · DSA",
+        "accent": "#FBBF24",
+        "desc": "Helsinki MOOC.fi Java I & II OOP & DSA exercises.",
+    },
+}
+
+
 def build_constellation(ctx):
-    w, h = 880, 624
+    w, h = 880, 658
     cx, cy = 440, 324
 
-    # 3 concentric rings: r=78, r=130, r=182
-    # Cards: 236x108px on left (x=24..260) and right (x=620..856)
+    # 3 concentric rings: r=74, r=118, r=164 (outermost edge x=276..604)
+    # Cards: 248x136px on left (x=22..270) and right (x=610..858)
     slots = [
-        (334, 158, 24, 104, "left"),
-        (308, 324, 24, 270, "left"),
-        (334, 490, 24, 436, "left"),
-        (546, 158, 620, 104, "right"),
-        (572, 324, 620, 270, "right"),
-        (546, 490, 620, 436, "right"),
+        (336, 160, 22, 92, "left"),
+        (312, 324, 22, 256, "left"),
+        (336, 488, 22, 420, "left"),
+        (544, 160, 610, 92, "right"),
+        (568, 324, 610, 256, "right"),
+        (544, 488, 610, 420, "right"),
     ]
 
     nodes_svg = []
     tethers_svg = []
-    card_w, card_h = 236, 108
+    card_w, card_h = 248, 136
 
     for idx, (repo, (ox, oy, kx, ky, side)) in enumerate(zip(ctx["pinned"][:6], slots)):
         rname = repo["name"]
@@ -855,8 +897,11 @@ def build_constellation(ctx):
         forks = repo["forkCount"]
         plang = repo.get("primaryLanguage") or {}
         lang_name = plang.get("name") or "Code"
-        lcolor = LANG_COLORS.get(lang_name) or plang.get("color") or "#38BDF8"
-        desc_lines = wrap_lines(repo.get("description") or f"{lang_name} repository", max_chars=27, max_lines=2)
+        meta = PROJECT_CARD_META.get(rname, {})
+        lcolor = meta.get("accent") or LANG_COLORS.get(lang_name) or plang.get("color") or "#38BDF8"
+        tag_lbl = meta.get("tag") or f"{lang_name.upper()} · SYSTEM"
+        brief = meta.get("desc") or (repo.get("description") or f"{lang_name} repository")
+        desc_lines = wrap_lines(brief, max_chars=29, max_lines=2)
         d1 = desc_lines[0]
         d2 = desc_lines[1] if len(desc_lines) > 1 else ""
 
@@ -865,25 +910,28 @@ def build_constellation(ctx):
         delay_s = f"{idx * 0.6:.1f}s"
 
         tethers_svg.append(
-            f'  <line x1="{cx}" y1="{cy}" x2="{ox}" y2="{oy}" stroke="{lcolor}" stroke-opacity="0.45" stroke-width="1.4" class="dash-flow"/>\n'
-            f'  <line x1="{ox}" y1="{oy}" x2="{card_edge_x}" y2="{card_mid_y:.0f}" stroke="{lcolor}" stroke-opacity="0.72" stroke-width="1.6" class="dash-flow-fast"/>\n'
+            f'  <line x1="{cx}" y1="{cy}" x2="{ox}" y2="{oy}" stroke="{lcolor}" stroke-opacity="0.48" stroke-width="1.4" class="dash-flow"/>\n'
+            f'  <line x1="{ox}" y1="{oy}" x2="{card_edge_x}" y2="{card_mid_y:.0f}" stroke="{lcolor}" stroke-opacity="0.76" stroke-width="1.6" class="dash-flow-fast"/>\n'
             f'  <circle cx="{ox}" cy="{oy}" r="7" fill="#090D16" stroke="{lcolor}" stroke-width="1.8" class="node-breathe" style="animation-delay:{delay_s}"/>\n'
             f'  <circle cx="{ox}" cy="{oy}" r="3.2" fill="#F8FAFC" class="node-breathe" style="animation-delay:{delay_s}"/>'
         )
 
         star_col = "#FBBF24" if stars > 0 else "#94A3B8"
-        d2_svg = f'<text x="{kx+14}" y="{ky+72}" class="sans" font-size="12.5" fill="#94A3B8">{escape(d2)}</text>' if d2 else ""
+        d2_svg = f'<text x="{kx+14}" y="{ky+94}" class="sans" font-size="12.5" fill="#CBD5E1">{escape(d2)}</text>' if d2 else ""
         nodes_svg.append(f'''  <g>
-    <rect x="{kx}" y="{ky}" width="{card_w}" height="{card_h}" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <rect x="{kx+14}" y="{ky}" width="48" height="3" rx="1.5" fill="{lcolor}"/>
-    <text x="{kx+14}" y="{ky+27}" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">{escape(truncate_text(rname, 16))}</text>
-    <rect x="{kx+card_w-62}" y="{ky+11}" width="48" height="22" rx="6" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
-    <text x="{kx+card_w-38}" y="{ky+26}" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{star_col}">★ {stars}</text>
-    <text x="{kx+14}" y="{ky+52}" class="sans" font-size="12.5" fill="#CBD5E1">{escape(d1)}</text>
+    <rect x="{kx}" y="{ky}" width="{card_w}" height="{card_h}" rx="12" fill="#0F172A" stroke="{lcolor}" stroke-opacity="0.34" stroke-width="1.1"/>
+    <path d="M{kx+12} {ky} H{kx+card_w-12} Q{kx+card_w} {ky} {kx+card_w} {ky+12} V{ky+36} H{kx} V{ky+12} Q{kx} {ky} {kx+12} {ky} Z" fill="{lcolor}" fill-opacity="0.10"/>
+    <rect x="{kx+14}" y="{ky}" width="54" height="3" rx="1.5" fill="{lcolor}"/>
+    <text x="{kx+14}" y="{ky+25}" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">{escape(truncate_text(rname, 16))}</text>
+    <rect x="{kx+card_w-60}" y="{ky+8}" width="46" height="22" rx="6" fill="#090D16" stroke="{lcolor}" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="{kx+card_w-37}" y="{ky+23}" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{star_col}">★ {stars}</text>
+    <text x="{kx+14}" y="{ky+53}" class="mono" font-size="12.5" font-weight="700" fill="{lcolor}">{escape(tag_lbl)}</text>
+    <text x="{kx+14}" y="{ky+75}" class="sans" font-size="12.5" fill="#F8FAFC">{escape(d1)}</text>
     {d2_svg}
-    <circle cx="{kx+20}" cy="{ky+92}" r="3.8" fill="{lcolor}"/>
-    <text x="{kx+30}" y="{ky+96}" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">{escape(truncate_text(lang_name, 13))}</text>
-    <text x="{kx+card_w-14}" y="{ky+96}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">⑂ {forks}</text>
+    <line x1="{kx+14}" y1="{ky+106}" x2="{kx+card_w-14}" y2="{ky+106}" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="{kx+20}" cy="{ky+121}" r="3.8" fill="{lcolor}"/>
+    <text x="{kx+30}" y="{ky+125}" class="mono" font-size="12.5" font-weight="600" fill="#F8FAFC">{escape(truncate_text(lang_name, 14))}</text>
+    <text x="{kx+card_w-14}" y="{ky+125}" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">⑂ {forks}</text>
   </g>''')
 
     extra_defs = '''
@@ -927,11 +975,11 @@ def build_constellation(ctx):
 {card_header(w, "03", "A UNIVERSE OF WORK", f"{len(ctx['pinned'][:6])} PINNED SYSTEMS · ORBITAL MAP", "#818CF8")}
 
   <!-- Axes & 3 Luminous Concentric Rings -->
-  <line x1="{cx-190}" y1="{cy}" x2="{cx+190}" y2="{cy}" stroke="#1E293B" stroke-width="1"/>
-  <line x1="{cx}" y1="{cy-190}" x2="{cx}" y2="{cy+190}" stroke="#1E293B" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="78" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
-  <circle cx="{cx}" cy="{cy}" r="130" fill="none" stroke="#818CF8" stroke-opacity="0.20" stroke-width="1"/>
-  <circle cx="{cx}" cy="{cy}" r="182" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+  <line x1="{cx-174}" y1="{cy}" x2="{cx+174}" y2="{cy}" stroke="#1E293B" stroke-width="1"/>
+  <line x1="{cx}" y1="{cy-174}" x2="{cx}" y2="{cy+174}" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+  <circle cx="{cx}" cy="{cy}" r="118" fill="none" stroke="#818CF8" stroke-opacity="0.20" stroke-width="1"/>
+  <circle cx="{cx}" cy="{cy}" r="164" fill="none" stroke="#1E293B" stroke-width="1.2"/>
 
   <!-- Tethers & Breathing Connector Nodes -->
 {chr(10).join(tethers_svg)}
@@ -949,9 +997,9 @@ def build_constellation(ctx):
 {chr(10).join(nodes_svg)}
 
   <!-- Unified Footer Bar -->
-  <rect x="24" y="564" width="832" height="40" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-  <text x="42" y="588.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CONSTELLATION · {len(ctx['pinned'][:6])} PINNED SYSTEMS</text>
-  <text x="838" y="588.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS</text>
+  <rect x="22" y="592" width="836" height="42" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <text x="42" y="617.5" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">CONSTELLATION · {len(ctx['pinned'][:6])} PINNED SYSTEMS</text>
+  <text x="838" y="617.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS</text>
 </svg>
 '''
     write_svg("project-constellation.svg", svg)
@@ -1226,16 +1274,22 @@ def build_energy_field(ctx):
 # ---------------------------------------------------------------------------
 def build_readme(ctx):
     peak_dt = datetime.strptime(ctx["peak_day"]["date"], "%Y-%m-%d").strftime("%b %d, %Y")
+    ist_enc = urllib.parse.quote(ctx["ist_time"], safe="")
+    utc_enc = urllib.parse.quote(f"{ctx['utc_time']} · {ctx['est_time']}", safe="")
 
     readme = f'''<p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id={ctx['login']}.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=090D16&amp;right_color=0284C7" alt="Profile Views" />
+  <img src="https://visitor-badge.laobi.icu/badge?page_id={ctx['login']}.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" />
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/INDIA%20(IST)-{ist_enc}-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" />
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/INTL%20TIME-{utc_enc}-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" />
 </p>
 
 <p align="center">
   <a href="#about"><code>About</code></a> &nbsp;·&nbsp;
   <a href="#stack"><code>Stack</code></a> &nbsp;·&nbsp;
   <a href="#projects"><code>Projects</code></a> &nbsp;·&nbsp;
-  <a href="#cloud"><code>Cloud</code></a> &nbsp;·&nbsp;
+  <a href="#cloud"><code>Cloud &amp; Credentials</code></a> &nbsp;·&nbsp;
   <a href="#activity"><code>Activity</code></a>
 </p>
 
@@ -1246,13 +1300,23 @@ def build_readme(ctx):
 <br />
 
 <a id="about"></a>
-<h3>About</h3>
+<h2>About Me</h2>
 
-<img align="right" width="210" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="Developer Workspace" />
+<img align="right" width="225" src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="Developer Workspace" />
 
-- **Core Engineering:** Final-year Computer Engineering student at the **University of Mumbai** (`{ctx['location']}`), building full-stack web apps and backend services with **Java, SQL, React, TypeScript, and Node.js**.
-- **Cloud &amp; Architecture:** Developing AWS cloud engineering fundamentals through **Capgemini training** (`IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `RDS`) alongside `Docker` and `GitHub Actions` workflows.
-- **Product Execution:** Hackathon builder shipping end-to-end systems across AI workflows, civic crowd routing, OCR exam prep, and developer telemetry.
+<h4>Computer Engineering · University of Mumbai ({ctx['location']})</h4>
+
+<p>
+  <strong>Target Roles:</strong> SDE Intern · Java Developer · Full Stack Engineer · AWS Cloud Engineer
+</p>
+
+<p>
+  <strong>What I Build:</strong> Production-minded backends with <strong>Java</strong>, <strong>Node.js</strong>, and <strong>SQL/NoSQL</strong>, paired with responsive <strong>React</strong> &amp; <strong>TypeScript</strong> interfaces.
+</p>
+
+<p>
+  <strong>Cloud &amp; Hackathons:</strong> Training on core <strong>AWS Cloud</strong> architecture with <strong>Capgemini</strong> alongside <strong>Docker</strong>, <strong>GitHub Actions</strong>, and rapid hackathon builds.
+</p>
 
 <br clear="right" />
 
@@ -1261,7 +1325,7 @@ def build_readme(ctx):
 <br />
 
 <a id="stack"></a>
-<h3>Tech Stack</h3>
+<h2>Tech Stack</h2>
 
 <p align="center">
   <img src="./assets/tech-spectrum.svg" width="100%" alt="Technology Spectrum — Live Byte-Weighted Language Telemetry" />
@@ -1269,47 +1333,49 @@ def build_readme(ctx):
 
 <br />
 
+<h3 align="center"><strong>Languages</strong></h3>
 <p align="center">
-  <strong>Languages</strong><br /><br />
-  <img src="https://img.shields.io/badge/Java-0F172A?style=for-the-badge&amp;logo=openjdk&amp;logoColor=38BDF8" alt="Java" />
-  <img src="https://img.shields.io/badge/TypeScript-0F172A?style=for-the-badge&amp;logo=typescript&amp;logoColor=38BDF8" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-0F172A?style=for-the-badge&amp;logo=javascript&amp;logoColor=818CF8" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/SQL-0F172A?style=for-the-badge&amp;logo=mysql&amp;logoColor=38BDF8" alt="SQL" />
-  <img src="https://img.shields.io/badge/Python-0F172A?style=for-the-badge&amp;logo=python&amp;logoColor=34D399" alt="Python" />
-  <img src="https://img.shields.io/badge/Kotlin-0F172A?style=for-the-badge&amp;logo=kotlin&amp;logoColor=818CF8" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/HTML5-0F172A?style=for-the-badge&amp;logo=html5&amp;logoColor=38BDF8" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-0F172A?style=for-the-badge&amp;logo=css3&amp;logoColor=818CF8" alt="CSS3" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" width="44" height="44" alt="Java" title="Java" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="44" height="44" alt="TypeScript" title="TypeScript" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212257454-16e3712e-945a-4ca2-b238-408ad0bf87e6.gif" width="44" height="44" alt="JavaScript" title="JavaScript" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212257472-08e52665-c503-4bd9-aa20-f5a4dae769b5.gif" width="44" height="44" alt="Python" title="Python" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" width="44" height="44" alt="Kotlin" title="Kotlin" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="44" height="44" alt="SQL" title="SQL" /> &nbsp;&nbsp;
+  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/29fd6286-4e7b-4d6c-818f-c4765d5e39a9" width="44" height="44" alt="HTML5" title="HTML5" /> &nbsp;&nbsp;
+  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/67f477ed-6624-42da-99f0-1a7b1a16eecb" width="44" height="44" alt="CSS3" title="CSS3" />
 </p>
 
+<h3 align="center"><strong>Frontend &amp; Mobile</strong></h3>
 <p align="center">
-  <strong>Frontend &amp; Mobile</strong><br /><br />
-  <img src="https://img.shields.io/badge/React-0F172A?style=for-the-badge&amp;logo=react&amp;logoColor=38BDF8" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-0F172A?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=F8FAFC" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Vite-0F172A?style=for-the-badge&amp;logo=vite&amp;logoColor=818CF8" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=38BDF8" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Jetpack_Compose-0F172A?style=for-the-badge&amp;logo=jetpackcompose&amp;logoColor=34D399" alt="Jetpack Compose" />
+  <img src="https://user-images.githubusercontent.com/74038190/212257467-871d32b7-e401-42e8-a166-fcfd7baa4c6b.gif" width="44" height="44" alt="React" title="React" /> &nbsp;&nbsp;
+  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="44" height="44" alt="Next.js" title="Next.js" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" width="44" height="44" alt="Vite" title="Vite" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="44" height="44" alt="Tailwind CSS" title="Tailwind CSS" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212281763-e6ecd7ef-c4aa-45b6-a97c-f33f6bb592bd.gif" width="44" height="44" alt="Android / Jetpack Compose" title="Android / Jetpack Compose" />
 </p>
 
+<h3 align="center"><strong>Backend &amp; Data</strong></h3>
 <p align="center">
-  <strong>Backend &amp; Data</strong><br /><br />
-  <img src="https://img.shields.io/badge/Node.js-0F172A?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=34D399" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express-0F172A?style=for-the-badge&amp;logo=express&amp;logoColor=F8FAFC" alt="Express" />
-  <img src="https://img.shields.io/badge/Fastify-0F172A?style=for-the-badge&amp;logo=fastify&amp;logoColor=38BDF8" alt="Fastify" />
-  <img src="https://img.shields.io/badge/PostgreSQL-0F172A?style=for-the-badge&amp;logo=postgresql&amp;logoColor=38BDF8" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/MySQL-0F172A?style=for-the-badge&amp;logo=mysql&amp;logoColor=818CF8" alt="MySQL" />
-  <img src="https://img.shields.io/badge/MongoDB-0F172A?style=for-the-badge&amp;logo=mongodb&amp;logoColor=34D399" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Redis-0F172A?style=for-the-badge&amp;logo=redis&amp;logoColor=818CF8" alt="Redis" />
-  <img src="https://img.shields.io/badge/Cloud_Firestore-0F172A?style=for-the-badge&amp;logo=firebase&amp;logoColor=38BDF8" alt="Cloud Firestore" />
+  <img src="https://user-images.githubusercontent.com/74038190/212257460-738ff738-247f-4445-a718-cdd0ca76e2db.gif" width="44" height="44" alt="Node.js" title="Node.js" /> &nbsp;&nbsp;
+  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/1a797f46-efe4-41e6-9e75-5303e1bbcbfa" width="48" height="44" alt="Express" title="Express" /> &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/fastify/F8FAFC" width="40" height="40" alt="Fastify" title="Fastify" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" width="44" height="44" alt="MySQL" title="MySQL" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" width="44" height="44" alt="MongoDB" title="MongoDB" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" width="44" height="44" alt="Redis" title="Redis" /> &nbsp;&nbsp;
+  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/3c16d4f2-b757-4c70-8f42-43d5dddd2c36" width="44" height="44" alt="Cloud Firestore" title="Cloud Firestore" />
 </p>
 
+<h3 align="center"><strong>Cloud, DevOps &amp; AI</strong></h3>
 <p align="center">
-  <strong>Cloud, DevOps &amp; AI</strong><br /><br />
-  <img src="https://img.shields.io/badge/AWS_Cloud-0F172A?style=for-the-badge&amp;logo=amazonwebservices&amp;logoColor=38BDF8" alt="AWS Cloud" />
-  <img src="https://img.shields.io/badge/Docker-0F172A?style=for-the-badge&amp;logo=docker&amp;logoColor=38BDF8" alt="Docker" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-0F172A?style=for-the-badge&amp;logo=githubactions&amp;logoColor=818CF8" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/Linux-0F172A?style=for-the-badge&amp;logo=linux&amp;logoColor=F8FAFC" alt="Linux" />
-  <img src="https://img.shields.io/badge/Gemini_/_Anthropic-0F172A?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=38BDF8" alt="Gemini and Anthropic SDKs" />
-  <img src="https://img.shields.io/badge/Hugging_Face-0F172A?style=for-the-badge&amp;logo=huggingface&amp;logoColor=818CF8" alt="Hugging Face" />
+  <img src="https://skillicons.dev/icons?i=aws&amp;theme=dark" width="44" height="44" alt="AWS Cloud" title="AWS Cloud" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="44" height="44" alt="Docker" title="Docker" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212281775-b468df30-4edc-4bf8-a4ee-f52e1aaddc86.gif" width="44" height="44" alt="Git" title="Git" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212257468-1e9a91f1-b626-4baa-b15d-5c385dfa7ed2.gif" width="44" height="44" alt="GitHub Actions" title="GitHub &amp; Actions" /> &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="44" height="44" alt="Linux" title="Linux" /> &nbsp;&nbsp;
+  <img src="https://user-images.githubusercontent.com/74038190/212257465-7ce8d493-cac5-494e-982a-5a9deb852c4b.gif" width="44" height="44" alt="VS Code" title="VS Code" /> &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/googlegemini/38BDF8" width="40" height="40" alt="Gemini / Anthropic SDKs" title="Gemini / Anthropic SDKs" /> &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/huggingface/FBBF24" width="40" height="40" alt="Hugging Face" title="Hugging Face" />
 </p>
 
 <br />
@@ -1319,7 +1385,7 @@ def build_readme(ctx):
 <br />
 
 <a id="projects"></a>
-<h3>Featured Projects</h3>
+<h2>Featured Projects</h2>
 
 <p align="center">
   <img src="./assets/project-constellation.svg" width="100%" alt="A Universe of Work — Live Pinned Repository Topology" />
@@ -1328,7 +1394,7 @@ def build_readme(ctx):
 <br />
 
 <details>
-<summary><strong>More Engineering Builds</strong></summary>
+<summary><strong>More Engineering Builds (4 Additional Verified Systems)</strong></summary>
 <br />
 
 - <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
@@ -1345,42 +1411,34 @@ def build_readme(ctx):
 <br />
 
 <a id="cloud"></a>
-<h3>Cloud &amp; Credentials</h3>
+<h2>Cloud &amp; Credentials</h2>
 
-<img align="right" width="160" src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" alt="Night Coding Scene" />
+<img align="right" width="185" src="https://user-images.githubusercontent.com/74038190/212748830-4c709398-a386-4761-84d7-9e10b98fbe6e.gif" alt="Night Coding Scene" />
 
-<details>
-<summary><strong>AWS Capgemini Training Breakdown</strong></summary>
-<br />
+<h4>Verified Training &amp; Programs</h4>
 
-| Focus Area | Capgemini AWS Training Scope | Applied Engineering Practice |
+- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS services across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
+- **DeepTech Java Training — Anudip Foundation**: Core Java, OOP, DSA, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
+- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
+- **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
+
+<br clear="right" />
+
+| AWS Domain | Capgemini Training Focus | Hands-On Applied Practice |
 | :--- | :--- | :--- |
 | **Identity &amp; Security (`IAM`)** | Least-privilege roles, policies, groups, MFA, service permissions | Role-based `firestore.rules`, JWT auth, Helmet rate-limiting |
 | **Compute &amp; Serverless (`EC2`, `Lambda`)** | EC2 lifecycle, AMIs, security groups, event-driven Lambda flows | Multi-stage `Dockerfile` builds, Linux envs, serverless Cloud Functions |
 | **Storage, CDN &amp; Data (`S3`, `CloudFront`, `RDS`)** | S3 policies/lifecycle, CloudFront edge caching/OAC, managed RDS | Managed PostgreSQL (`Neon`), Redis 7 caching, MySQL JDBC schemas |
 | **Networking &amp; Ops (`VPC`, `CloudWatch`)** | Public/private subnets, route tables, IGW/NAT, logs &amp; alarms | Docker Compose multi-container networking, Pino logs, GitHub Actions |
 
-</details>
-
-<details>
-<summary><strong>Certifications &amp; Hackathons</strong></summary>
 <br />
-
-- **AWS Cloud Computing Training — Capgemini** *(In Progress)*: Core AWS architecture across `IAM`, `EC2`, `S3`, `VPC`, `Lambda`, `CloudFront`, `RDS`, and `CloudWatch`.
-- **DeepTech Java Training Program — Anudip Foundation**: Core Java, OOP, DSA, MySQL, JDBC, and JUnit testing ([`AnudipAssignmentsAndProject`](https://github.com/sirshivansh/AnudipAssignmentsAndProject), [`smart_library_system`](https://github.com/sirshivansh/smart_library_system)).
-- **Java Programming I &amp; II — University of Helsinki (MOOC.fi)**: Object-oriented problem solving in Java ([`moocfiJava`](https://github.com/sirshivansh/moocfiJava)).
-- **Hackathons &amp; Build Sprints**: End-to-end systems shipped for [`crowdsense-ai`](https://github.com/sirshivansh/crowdsense-ai), [`vote-route`](https://github.com/sirshivansh/vote-route), [`brain-byte`](https://github.com/sirshivansh/brain-byte), [`AuraHealth-AI`](https://github.com/sirshivansh/AuraHealth-AI), and [`footprint-lens`](https://github.com/sirshivansh/footprint-lens).
-
-</details>
-
-<br clear="right" />
 
 ---
 
 <br />
 
 <a id="activity"></a>
-<h3>Activity &amp; Momentum</h3>
+<h2>Activity &amp; Momentum</h2>
 
 <p align="center">
   <img src="./assets/contribution-city.svg" width="100%" alt="Contribution City — Live 3D Isometric Contribution Skyline for @{ctx['login']}" />
@@ -1407,7 +1465,7 @@ def build_readme(ctx):
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></a>
   <br /><br />
-  <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Latest Activity: {ctx['last_active_date']}</code></sub>
+  <sub><code>{ctx['location']}</code> &nbsp;·&nbsp; <code>Latest Activity: {ctx['last_active_date']}</code> &nbsp;·&nbsp; <code>Synced: {ctx['ist_time']} | {ctx['utc_time']}</code></sub>
 </p>
 '''
     with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
