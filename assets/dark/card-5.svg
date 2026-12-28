@@ -36,5 +36,5 @@
   <rect x="22" y="158" width="388.0" height="4" rx="2" fill="#1E293B"/>
   <rect x="22.0" y="158" width="388.0" height="4" rx="2" fill="#F59E0B"/>
   <circle cx="26" cy="183" r="3.5" fill="#F59E0B"/><text x="34" y="187" class="mono" font-size="12" font-weight="600" fill="#CBD5E1">Java <tspan fill="#94A3B8">100%</tspan></text>
-  <text x="410" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">JUL 2026</text>
+  <text x="410" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">DEC 2026</text>
 </svg>
