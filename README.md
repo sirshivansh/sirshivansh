@@ -1,9 +1,9 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: light)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=F1F5F9&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><source media="(prefers-color-scheme: dark)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" /></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INDIA%20(IST)-04%3A24%20PM%20IST%20%2828%20Dec%29-0284C7?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INDIA%20(IST)-04%3A24%20PM%20IST%20%2828%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" /><img src="https://img.shields.io/badge/INDIA%20(IST)-04%3A24%20PM%20IST%20%2828%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" /></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INDIA%20(IST)-11%3A38%20PM%20IST%20%2828%20Dec%29-0284C7?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INDIA%20(IST)-11%3A38%20PM%20IST%20%2828%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" /><img src="https://img.shields.io/badge/INDIA%20(IST)-11%3A38%20PM%20IST%20%2828%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" /></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INTL%20TIME-10%3A54%20UTC%20%C2%B7%2005%3A54%20AM%20EST-4F46E5?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INTL%20TIME-10%3A54%20UTC%20%C2%B7%2005%3A54%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" /><img src="https://img.shields.io/badge/INTL%20TIME-10%3A54%20UTC%20%C2%B7%2005%3A54%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" /></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INTL%20TIME-18%3A08%20UTC%20%C2%B7%2001%3A08%20PM%20EST-4F46E5?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INTL%20TIME-18%3A08%20UTC%20%C2%B7%2001%3A08%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" /><img src="https://img.shields.io/badge/INTL%20TIME-18%3A08%20UTC%20%C2%B7%2001%3A08%20PM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" /></picture>
 </p>
 
 <p align="center">
@@ -75,14 +75,19 @@
 </p>
 
 <details>
-<summary><strong>Additional Systems &amp; Coursework (5 Verified Repositories)</strong></summary>
+<summary><strong>Live Demos &amp; Additional Public Systems</strong></summary>
 <br />
 
-- <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
+- <a href="https://github.com/sirshivansh/FitPal"><strong>FitPal</strong></a> — Offline-first Android fitness &amp; AI nutrition app showcase (privacy-focused UI, adaptive macros, barcode scanning).
+- <a href="https://github.com/sirshivansh/crowdsense-ai"><strong>crowdsense-ai</strong></a> (<a href="https://crowdsense-ai-e3jr.onrender.com/">Live Demo ↗</a>) — Real-time crowd intelligence platform with density heatmaps &amp; smart routing.
+- <a href="https://github.com/sirshivansh/vote-route"><strong>vote-route</strong></a> (<a href="https://vote-route.onrender.com/">Live Demo ↗</a>) — AI civic election dashboard built with TanStack Start, React 19 &amp; Gemini 2.0 Flash.
+- <a href="https://github.com/sirshivansh/dialogpt-chatbot"><strong>dialogpt-chatbot</strong></a> (<a href="https://ai-chatbot-groq-gemini.onrender.com">Live Demo ↗</a>) — Fast multi-turn AI chatbot with Gradio UI powered by Groq (<code>openai/gpt-oss-120b</code>) &amp; Gemini 2.0 Flash.
+- <a href="https://github.com/sirshivansh/footprint-lens"><strong>footprint-lens</strong></a> (<a href="https://footprint-lens.vercel.app">Live Demo ↗</a>) — Personal carbon intelligence platform (<code>Next.js</code> · <code>TypeScript</code> · <code>Drizzle ORM</code>).
+- <a href="https://github.com/sirshivansh/pomodoro-focus"><strong>pomodoro-focus</strong></a> (<a href="https://pomodoro-focus.onrender.com">Live Demo ↗</a>) — Cloud-synced Pomodoro focus suite (<code>React</code> · <code>TypeScript</code> · <code>Neon PostgreSQL</code>).
+- <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Docker</code>).
 - <a href="https://github.com/sirshivansh/smart_library_system"><strong>smart_library_system</strong></a> — Java 11 MVC/DAO library management system backed by <code>MySQL</code>, <code>JDBC</code>, and <code>JUnit 4</code>.
 - <a href="https://github.com/sirshivansh/TwogetherApp"><strong>TwogetherApp</strong></a> — Offline-first native Android app built with <code>Kotlin</code>, <code>Jetpack Compose Material 3</code>, and <code>Cloud Firestore</code>.
-- <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> — Healthcare triage &amp; medical entity NLP prototype (<code>Python</code> · <code>Flask</code> · <code>spaCy</code>).
-- <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><strong>AnudipAssignmentsAndProject</strong></a> — Core Java, OOP, DSA, and SQL/JDBC engineering coursework.
+- <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> (<a href="https://aurahealth-ai-jr6w.onrender.com/">Live Demo ↗</a>) — AI symptom checker &amp; wellness platform powered by Groq Llama 3.1.
 
 </details>
 
@@ -94,7 +99,7 @@
 </p>
 
 <p align="center">
-  <sub>Coursework &amp; Hackathons: <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><code>AnudipAssignmentsAndProject</code></a> · <a href="https://github.com/sirshivansh/smart_library_system"><code>smart_library_system</code></a> · <a href="https://github.com/sirshivansh/moocfiJava"><code>moocfiJava</code></a> · <a href="https://github.com/sirshivansh/footprint-lens"><code>footprint-lens</code></a> · <a href="https://github.com/sirshivansh/AuraHealth-AI"><code>AuraHealth-AI</code></a></sub>
+  <sub>Highlights: <a href="https://github.com/sirshivansh/FitPal"><code>FitPal</code></a> · <a href="https://github.com/sirshivansh/smart_library_system"><code>smart_library_system</code></a> · <a href="https://github.com/sirshivansh/moocfiJava"><code>moocfiJava</code></a> · <a href="https://github.com/sirshivansh/footprint-lens"><code>footprint-lens</code></a> · <a href="https://github.com/sirshivansh/dialogpt-chatbot"><code>dialogpt-chatbot</code></a> · <a href="https://github.com/sirshivansh/AuraHealth-AI"><code>AuraHealth-AI</code></a></sub>
 </p>
 
 <br />
@@ -107,7 +112,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>569</code> contributions · <code>90</code> active days · peak <code>33</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>600</code> contributions · <code>90</code> active days · peak <code>49</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
@@ -119,5 +124,5 @@
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Email-E2E8F0?style=for-the-badge&amp;logo=gmail&amp;logoColor=059669" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" /><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></picture></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-28</code> &nbsp;·&nbsp; <code>Synced: 04:24 PM IST (28 Dec) | 10:54 UTC</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-28</code> &nbsp;·&nbsp; <code>Synced: 11:38 PM IST (28 Dec) | 18:08 UTC</code></sub>
 </p>

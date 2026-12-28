@@ -15,9 +15,8 @@
   </style>
   <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="url(#cbg0_dark)" stroke="#1E293B" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="429" height="211" rx="13" fill="url(#cglow0_dark)"/>
-  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#F87171" stroke-opacity="0.30" stroke-width="1"/>
-  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#F87171" stroke-opacity="0.32" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#F87171" stroke-opacity="0.95" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="176.68 454.31"><animate attributeName="stroke-dashoffset" from="0" to="-1261.96" dur="5.89s" begin="0.0s" repeatCount="indefinite"/></rect>
-  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="#F87171"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="14" fill="none" stroke="#F87171" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="#F87171" fill-opacity="0.9"/>
 
   <!-- Category Pill & Metrics -->
   <rect x="22" y="20" width="156" height="24" rx="6" fill="#0F172A" stroke="#F87171" stroke-opacity="0.45"/>
@@ -26,7 +25,7 @@
 
   <!-- Repo Title + Animated Domain Micro-Diagram -->
   <text x="22" y="80" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">brain-byte</text>
-  <rect x="352" y="54" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/><polyline points="359,80 369,72 379,76 391,64 403,68" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="391" cy="64" r="2.6" fill="#F87171" fill-opacity="0.45"><animate attributeName="r" values="2.6;8.6;2.6" dur="2.0s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.65;0;0.65" dur="2.0s" repeatCount="indefinite"/></circle><circle cx="391" cy="64" r="2.6" fill="#F87171"><animate attributeName="opacity" values="0.75;1;0.75" dur="2.0s" repeatCount="indefinite"/></circle>
+  <rect x="352" y="54" width="58" height="36" rx="7" fill="#07090F" stroke="#1E293B"/><polyline points="359,80 369,72 379,76 391,64 403,68" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="391" cy="64" r="2.5" fill="#F87171" fill-opacity="0.30"><animate attributeName="r" values="2.5;6.7;2.5" dur="4.2s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.42;0;0.42" dur="4.2s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/></circle><circle cx="391" cy="64" r="2.5" fill="#F87171"><animate attributeName="opacity" values="0.82;1;0.82" dur="4.2s" repeatCount="indefinite"/></circle>
 
   <!-- Complete Brief Description -->
   <text x="22" y="114" class="sans" font-size="13.5" fill="#CBD5E1">AI SOC analyst co-pilot correlating firewall,</text>
