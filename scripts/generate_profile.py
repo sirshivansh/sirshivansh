@@ -544,16 +544,24 @@ def write_svg(filename, content, subdir=None):
     print(f"Wrote {path} ({len(content)} bytes)")
 
 
-def live_radar_dot(cx, cy, color, r=3.4, dur="2.5s"):
-    """Pure SMIL pulsing radar beacon (works natively inside GitHub <img> tags)."""
+def live_radar_dot(cx, cy, color, r=3.2, dur="3.8s"):
+    """Calm, breathing SMIL status beacon (works natively inside GitHub <img> tags)."""
     return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}" fill-opacity="0.45">'
-        f'<animate attributeName="r" values="{r};{r + 6:.1f};{r}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="fill-opacity" values="0.65;0;0.65" dur="{dur}" repeatCount="indefinite"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}" fill-opacity="0.30">'
+        f'<animate attributeName="r" values="{r};{r + 4.2:.1f};{r}" dur="{dur}" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
+        f'<animate attributeName="fill-opacity" values="0.42;0;0.42" dur="{dur}" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
         f'</circle>'
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}">'
-        f'<animate attributeName="opacity" values="0.75;1;0.75" dur="{dur}" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0.82;1;0.82" dur="{dur}" repeatCount="indefinite"/>'
         f'</circle>'
+    )
+
+
+def static_dot(cx, cy, color, r=3.2):
+    """Crisp soft-glow status dot with zero distracting motion."""
+    return (
+        f'<circle cx="{cx}" cy="{cy}" r="{r + 2.6:.1f}" fill="{color}" fill-opacity="0.16"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}"/>'
     )
 
 
@@ -575,58 +583,43 @@ def trace_keyframe(name, perim, reverse=False):
     return ""
 
 
-def _fast_dur(duration):
+def _calm_dur(duration):
     try:
         secs = float(str(duration).rstrip("s"))
-        return f"{max(2.2, secs * 0.62):.2f}s"
+        return f"{max(10.0, secs * 1.45):.2f}s"
     except Exception:
-        return duration
+        return "16s"
 
 
-def tracer_rect(x, y, w, h, rx, anim_name, color, duration="5s", delay="0s", stroke_width=1.6, dash_ratio=0.18, dual=False, opacity=0.92):
+def tracer_rect(x, y, w, h, rx, anim_name, color, duration="14s", delay="0s", stroke_width=1.0, dash_ratio=0.10, dual=False, opacity=0.42):
     p = rect_perim(w, h, rx)
-    if dual:
-        beam = p * dash_ratio
-        gap = p * (0.5 - dash_ratio)
-        dash = f"{beam:.2f} {gap:.2f}"
-    else:
-        beam = p * dash_ratio
-        gap = p - beam
-        dash = f"{beam:.2f} {gap:.2f}"
+    beam = p * dash_ratio
+    gap = p * (0.5 - dash_ratio) if dual else (p - beam)
+    dash = f"{beam:.2f} {gap:.2f}"
     end = p if anim_name in REVERSE_ANIMS else -p
-    dur = _fast_dur(duration)
+    dur = _calm_dur(duration)
     anim = f'<animate attributeName="stroke-dashoffset" from="0" to="{end:.2f}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
-    sw = max(2.0, stroke_width + 0.4)
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" '
-        f'stroke="{color}" stroke-opacity="0.32" stroke-width="{sw + 2.4:.1f}" stroke-linecap="round" '
-        f'stroke-dasharray="{dash}">{anim}</rect>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" '
-        f'stroke="{color}" stroke-opacity="{max(0.95, opacity)}" stroke-width="{sw:.1f}" stroke-linecap="round" '
+        f'stroke="{color}" stroke-opacity="{opacity:.2f}" stroke-width="{stroke_width:.1f}" stroke-linecap="round" '
         f'stroke-dasharray="{dash}">{anim}</rect>'
     )
 
 
-def tracer_circle(cx, cy, r, anim_name, color, duration="6s", delay="0s", stroke_width=1.6, dash_ratio=0.20, dual=False, opacity=0.88):
+def tracer_circle(cx, cy, r, anim_name, color, duration="20s", delay="0s", stroke_width=1.1, dash_ratio=0.16, dual=False, opacity=0.58):
     p = circle_perim(r)
-    if dual:
-        beam = p * dash_ratio
-        gap = p * (0.5 - dash_ratio)
-        dash = f"{beam:.2f} {gap:.2f}"
-    else:
-        beam = p * dash_ratio
-        gap = p - beam
-        dash = f"{beam:.2f} {gap:.2f}"
+    beam = p * dash_ratio
+    gap = p * (0.5 - dash_ratio) if dual else (p - beam)
+    dash = f"{beam:.2f} {gap:.2f}"
     end = p if anim_name in REVERSE_ANIMS else -p
-    dur = _fast_dur(duration)
+    dur = duration
     anim = f'<animate attributeName="stroke-dashoffset" from="0" to="{end:.2f}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
-    sw = max(2.0, stroke_width + 0.4)
     return (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
-        f'stroke="{color}" stroke-opacity="0.30" stroke-width="{sw + 2.2:.1f}" stroke-linecap="round" '
+        f'stroke="{color}" stroke-opacity="{opacity * 0.28:.2f}" stroke-width="{stroke_width + 1.6:.1f}" stroke-linecap="round" '
         f'stroke-dasharray="{dash}">{anim}</circle>'
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
-        f'stroke="{color}" stroke-opacity="{max(0.92, opacity)}" stroke-width="{sw:.1f}" stroke-linecap="round" '
+        f'stroke="{color}" stroke-opacity="{opacity:.2f}" stroke-width="{stroke_width:.1f}" stroke-linecap="round" '
         f'stroke-dasharray="{dash}">{anim}</circle>'
     )
 
@@ -635,6 +628,18 @@ def card_shell(w, h, theme_name="dark", grad_id="cardBg", glow_cx="18%", glow_cy
     """Dual-theme Editorial Bento shell with dot-matrix grid and native SMIL border motion."""
     t = THEMES[theme_name]
     gid = f"{grad_id}_{theme_name}"
+    top_sheen_def = ""
+    if grad_id == "heroBg":
+        top_sheen_def = f'''
+    <linearGradient id="{gid}TopSheen" x1="-60%" y1="0%" x2="40%" y2="0%">
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0"/>
+      <stop offset="35%" stop-color="{t['cyan']}" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="{t['sheen_mid']}" stop-opacity="0.68"/>
+      <stop offset="65%" stop-color="{t['indigo']}" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0"/>
+      <animate attributeName="x1" values="-80%;110%" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="20%;210%" dur="12s" repeatCount="indefinite"/>
+    </linearGradient>'''
     return f'''  <defs>
     <linearGradient id="{gid}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg_a']}"/>
@@ -658,16 +663,7 @@ def card_shell(w, h, theme_name="dark", grad_id="cardBg", glow_cx="18%", glow_cy
       <stop offset="0%" stop-color="{t['indigo']}" stop-opacity="{0.11 if theme_name == 'dark' else 0.06}"/>
       <stop offset="60%" stop-color="{t['cyan']}" stop-opacity="{0.03 if theme_name == 'dark' else 0.02}"/>
       <stop offset="100%" stop-color="{t['bg_b']}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="{gid}TopSheen" x1="-60%" y1="0%" x2="40%" y2="0%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0"/>
-      <stop offset="35%" stop-color="{t['cyan']}" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="{t['sheen_mid']}" stop-opacity="0.95"/>
-      <stop offset="65%" stop-color="{t['indigo']}" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0"/>
-      <animate attributeName="x1" values="-80%;110%" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="20%;210%" dur="6s" repeatCount="indefinite"/>
-    </linearGradient>{extra_defs}
+    </radialGradient>{top_sheen_def}{extra_defs}
   </defs>
 
   <style>
@@ -675,14 +671,13 @@ def card_shell(w, h, theme_name="dark", grad_id="cardBg", glow_cx="18%", glow_cy
     .mono {{ font-family: {FONT_MONO}; letter-spacing: 0.02em; }}{extra_css}
   </style>
 
-  <!-- Dual-Theme Editorial Bento Frame & SMIL Active Perimeter Beams -->
+  <!-- Dual-Theme Editorial Bento Frame (calm motion — top sheen on hero only) -->
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="url(#{gid})" stroke="{t['border']}" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{gid}Dots)"/>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" fill="none" stroke="url(#{gid}Rim)" stroke-width="1.1"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{gid}GlowA)"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="15" fill="url(#{gid}GlowB)"/>
-  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 16, "traceOuter", t["tracer"], "13s", "0s", 1.2, 0.11, True, 0.78)}
-  <line x1="28" y1="1.25" x2="{w-28}" y2="1.25" stroke="url(#{gid}TopSheen)" stroke-width="1.8" stroke-linecap="round"/>'''
+  {f'<line x1="28" y1="1.25" x2="{w-28}" y2="1.25" stroke="url(#{gid}TopSheen)" stroke-width="1.4" stroke-linecap="round"/>' if grad_id == "heroBg" else ''}'''
 
 
 def card_header(w, index_num, title, right_label, theme_name="dark", accent=None, show_live=False):
@@ -693,7 +688,7 @@ def card_header(w, index_num, title, right_label, theme_name="dark", accent=None
     right_x = w - 30
     if show_live:
         live_svg = (
-            live_radar_dot(w - 146, 39, t["emerald"], 3.4, "2.4s")
+            static_dot(w - 146, 39, t["emerald"], 3.2)
             + f'<text x="{w - 30}" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="{t["emerald"]}">LIVE TELEMETRY</text>'
         )
         right_x = w - 170
@@ -798,15 +793,14 @@ def build_hero(ctx, theme_name="dark"):
   <rect x="24" y="24" width="508" height="316" rx="14" fill="{t['panel']}" fill-opacity="{t['panel_op']}" stroke="{t['border']}" stroke-width="1"/>
 
   <!-- Top Status Row with SMIL Sonar Radar -->
-  {live_radar_dot(48, 48, t["emerald"], 3.5, "2.3s")}
+  {live_radar_dot(48, 48, t["emerald"], 3.2, "3.8s")}
   <text x="61" y="52.5" class="mono" font-size="12.5" font-weight="700" fill="{t['emerald']}">OPEN TO SDE · JAVA · FULL-STACK · AWS</text>
 
-  <!-- Avatar Portrait & Dual Counter-Rotating SMIL Orbital Rings -->
+  <!-- Avatar Portrait & Single Slow Orbital Arc (calm wow factor) -->
   <circle cx="94" cy="126" r="62" fill="url(#avatarHalo_{theme_name})"/>
-  <circle cx="94" cy="126" r="53" fill="none" stroke="{t['indigo']}" stroke-opacity="0.30" stroke-width="1.2"/>
-  {tracer_circle(94, 126, 53, "traceAvatarRing", t["cyan"], "6.5s", "0s", 1.5, 0.18, True, 0.88)}
-  {tracer_circle(94, 126, 57, "traceInner", t["indigo"], "9.5s", "0s", 1.1, 0.12, True, 0.65)}
-  <circle cx="94" cy="126" r="48" fill="{t['well']}" stroke="{t['cyan']}" stroke-opacity="0.78" stroke-width="1.8"/>
+  <circle cx="94" cy="126" r="54" fill="none" stroke="{t['indigo']}" stroke-opacity="0.22" stroke-width="1"/>
+  {tracer_circle(94, 126, 54, "traceAvatarRing", t["cyan"], "22s", "0s", 1.2, 0.16, True, 0.62)}
+  <circle cx="94" cy="126" r="48" fill="{t['well']}" stroke="{t['cyan']}" stroke-opacity="0.62" stroke-width="1.4"/>
   <image href="data:image/jpeg;base64,{ctx['avatar_b64']}" x="48" y="80" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip_{theme_name})"/>
 
   <!-- Big Editorial Display Wordmark -->
@@ -834,10 +828,10 @@ def build_hero(ctx, theme_name="dark"):
   <line x1="706" y1="154" x2="836" y2="154" stroke="{t['border']}" stroke-width="1"/>
   <polygon points="{area_pts}" fill="url(#sparkFill_{theme_name})"/>
   <polyline points="{line_pts}" fill="none" stroke="{t['cyan']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="{line_pts}" fill="none" stroke="{t['text_hi']}" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-dasharray="28 240">
-    <animate attributeName="stroke-dashoffset" from="268" to="-268" dur="4s" repeatCount="indefinite"/>
+  <polyline points="{line_pts}" fill="none" stroke="{t['text_hi']}" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="22 246">
+    <animate attributeName="stroke-dashoffset" from="268" to="-268" dur="7.5s" repeatCount="indefinite"/>
   </polyline>
-  {live_radar_dot(round(last_px, 1), round(last_py, 1), t["cyan"], 3.0, "2.2s")}
+  {live_radar_dot(round(last_px, 1), round(last_py, 1), t["cyan"], 2.8, "3.6s")}
 
   <!-- Bottom-Right 2x2 Asymmetric Micro-Tiles -->
   {"".join(tiles_svg)}
@@ -861,13 +855,13 @@ def build_about_bento(ctx, theme_name="dark"):
   <text x="52" y="58.5" class="mono" font-size="12" font-weight="700" fill="{t['cyan']}">02 · ABOUT &amp; DNA</text>
   <text x="42" y="96" class="sans" font-size="20" font-weight="800" fill="{t['text_hi']}">Engineering &amp; Cloud Focus</text>
 
-  {live_radar_dot(46, 130, t["cyan"], 3.4, "2.8s")}
+  {static_dot(46, 130, t["cyan"], 3.2)}
   <text x="58" y="134" class="sans" font-size="13.5" fill="{t['text_body']}">Final-year <tspan font-weight="700" fill="{t['text_hi']}">CSE</tspan> · University of Mumbai.</text>
 
-  {live_radar_dot(46, 164, t["indigo"], 3.4, "3.2s")}
+  {static_dot(46, 164, t["indigo"], 3.2)}
   <text x="58" y="168" class="sans" font-size="13.5" fill="{t['text_body']}"><tspan font-weight="700" fill="{t['text_hi']}">Java, SQL, React</tspan> &amp; Node.js apps.</text>
 
-  {live_radar_dot(46, 198, t["emerald"], 3.4, "3.6s")}
+  {static_dot(46, 198, t["emerald"], 3.2)}
   <text x="58" y="202" class="sans" font-size="13.5" fill="{t['text_body']}"><tspan font-weight="700" fill="{t['text_hi']}">Capgemini AWS</tspan> · Docker &amp; Hackathons.</text>
 
   <!-- Right Terminal Spec Bento (stack.yaml with live blinking cursor) -->
@@ -886,7 +880,7 @@ def build_about_bento(ctx, theme_name="dark"):
   <text x="464" y="190" class="mono" font-size="12" fill="{t['indigo']}">cloud:    <tspan fill="{t['amber']}">AWS (IAM, EC2, S3, VPC, Lambda)</tspan></text>
   <text x="464" y="216" class="mono" font-size="12" fill="{t['indigo']}">status:   <tspan fill="{t['emerald']}">shipping · open_to_internships</tspan></text>
   <rect x="763" y="205" width="7" height="14" rx="1.5" fill="{t['emerald']}">
-    <animate attributeName="opacity" values="1;0;1" dur="1.05s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.95;0.15;0.95" dur="1.4s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>
   </rect>
 </svg>
 '''
@@ -941,9 +935,7 @@ def build_tech_spectrum(ctx, theme_name="dark"):
     <text x="{tx+316}" y="{ty+25}" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="{t['text_mid']}">{rcnt_lbl}</text>
     <text x="{tx+tile_w-14}" y="{ty+26}" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="{color}">{pct:.1f}%</text>
     <rect x="{tx+14}" y="{ty+38}" width="{tile_w-28}" height="3.5" rx="1.75" fill="{t['border']}"/>
-    <rect x="{tx+14}" y="{ty+38}" width="{bar_w:.1f}" height="3.5" rx="1.75" fill="{color}">
-      <animate attributeName="opacity" values="0.72;1;0.72" dur="{3.0 + (idx % 4) * 0.4:.1f}s" repeatCount="indefinite"/>
-    </rect>
+    <rect x="{tx+14}" y="{ty+38}" width="{bar_w:.1f}" height="3.5" rx="1.75" fill="{color}"/>
   </g>''')
 
     extra_defs = f'''
@@ -952,7 +944,7 @@ def build_tech_spectrum(ctx, theme_name="dark"):
     </clipPath>
     <linearGradient id="ribGlint_{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="{0.38 if theme_name == 'dark' else 0.55}"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="{0.24 if theme_name == 'dark' else 0.36}"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>'''
 
@@ -966,7 +958,7 @@ def build_tech_spectrum(ctx, theme_name="dark"):
   <g clip-path="url(#ribClip_{theme_name})">
     {"".join(ribbon_segs)}
     <rect x="-120" y="78" width="140" height="12" fill="url(#ribGlint_{theme_name})">
-      <animate attributeName="x" values="-140;880" dur="4.6s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="-160;900" dur="9.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 
@@ -1033,12 +1025,9 @@ def build_project_atlas(ctx, theme_name="dark"):
         meta = PROJECT_CARD_META.get(rname, {})
         lcolor = meta.get(f"accent_{theme_name}") or theme_lang_color(theme_name, (repo.get("primaryLanguage") or {}).get("name"))
         nodes_svg.append(
-            f'<circle cx="{nx}" cy="84" r="9.5" fill="none" stroke="{lcolor}" stroke-opacity="0.35" stroke-width="1">'
-            f'<animate attributeName="r" values="7;12;7" dur="{3.2 + (idx % 3) * 0.6:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="0.6;0.1;0.6" dur="{3.2 + (idx % 3) * 0.6:.1f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-            f'<circle cx="{nx}" cy="84" r="7" fill="{t["well"]}" stroke="{lcolor}" stroke-width="2"/>'
-            f'<circle cx="{nx}" cy="84" r="2.8" fill="{t["text_hi"]}"/>'
+            f'<circle cx="{nx}" cy="84" r="10.5" fill="{lcolor}" fill-opacity="0.14"/>'
+            f'<circle cx="{nx}" cy="84" r="7" fill="{t["well"]}" stroke="{lcolor}" stroke-width="1.8"/>'
+            f'<circle cx="{nx}" cy="84" r="2.6" fill="{t["text_hi"]}"/>'
             f'<text x="{nx}" y="112" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="{t["text_body"]}">{escape(truncate_text(rname, 15))}</text>'
         )
 
@@ -1046,17 +1035,15 @@ def build_project_atlas(ctx, theme_name="dark"):
 {card_shell(w, h, theme_name, "atlasBg", "50%", "50%")}
 {card_header(w, "04", "PINNED SYSTEMS ATLAS", f"{ctx['owned_stars']} OWNED STARS ({ctx['total_stars']} TOTAL) · {ctx['total_repos']} PUBLIC REPOS", theme_name, t["indigo"])}
 
-  <!-- Animated Data Bus & Traveling Signal Packet -->
-  <line x1="78" y1="84" x2="800" y2="84" stroke="{t['border']}" stroke-width="2"/>
-  <line x1="124" y1="84" x2="792" y2="84" stroke="{t['cyan']}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="8 8">
-    <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="2.0s" repeatCount="indefinite"/>
-  </line>
-  <circle cy="84" r="4.2" fill="{t['emerald']}">
-    <animate attributeName="cx" values="124;792" dur="4.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;1;0" dur="4.2s" repeatCount="indefinite"/>
+  <!-- Subtle Data Bus & Single Slow Signal Packet -->
+  <line x1="78" y1="84" x2="800" y2="84" stroke="{t['border']}" stroke-width="1.6"/>
+  <line x1="124" y1="84" x2="792" y2="84" stroke="{t['cyan']}" stroke-opacity="0.28" stroke-width="1.2"/>
+  <circle cy="84" r="3.4" fill="{t['emerald']}">
+    <animate attributeName="cx" values="124;792" dur="7.5s" calcMode="spline" keySplines="0.4 0 0.2 1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.1;0.9;1" dur="7.5s" repeatCount="indefinite"/>
   </circle>
-  <rect x="28" y="69" width="96" height="30" rx="8" fill="{t['chip']}" stroke="{t['cyan']}" stroke-opacity="0.55"/>
-  {live_radar_dot(43, 84, t["emerald"], 3.2, "2.2s")}
+  <rect x="28" y="69" width="96" height="30" rx="8" fill="{t['chip']}" stroke="{t['cyan']}" stroke-opacity="0.45"/>
+  {static_dot(43, 84, t["emerald"], 3.0)}
   <text x="54" y="88.5" class="mono" font-size="12" font-weight="700" fill="{t['text_hi']}">PINNED</text>
   {"".join(nodes_svg)}
 </svg>
@@ -1072,14 +1059,14 @@ def _domain_motif_svg(motif, x, y, color, t):
         return (
             f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="{t["well"]}" stroke="{t["border"]}"/>'
             f'<polyline points="{x+7},{y+26} {x+17},{y+18} {x+27},{y+22} {x+39},{y+10} {x+51},{y+14}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-            + live_radar_dot(x + 39, y + 10, color, 2.6, "2.0s")
+            + live_radar_dot(x + 39, y + 10, color, 2.5, "4.2s")
         )
     if motif == "heatmap":
         return (
             f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="{t["well"]}" stroke="{t["border"]}"/>'
             f'<circle cx="{x+20}" cy="{y+19}" r="6" fill="{color}" fill-opacity="0.28">'
-            f'<animate attributeName="r" values="5;13;5" dur="2.8s" repeatCount="indefinite"/>'
-            f'<animate attributeName="fill-opacity" values="0.45;0.08;0.45" dur="2.8s" repeatCount="indefinite"/>'
+            f'<animate attributeName="r" values="5;12;5" dur="5.2s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
+            f'<animate attributeName="fill-opacity" values="0.34;0.06;0.34" dur="5.2s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
             f'</circle>'
             f'<circle cx="{x+20}" cy="{y+19}" r="4.5" fill="{color}"/>'
             f'<circle cx="{x+41}" cy="{y+15}" r="7" fill="{color}" fill-opacity="0.32"/>'
@@ -1090,11 +1077,11 @@ def _domain_motif_svg(motif, x, y, color, t):
         return (
             f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="{t["well"]}" stroke="{t["border"]}"/>'
             f'<path d="{p_d}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="3 3">'
-            f'<animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1.8s" repeatCount="indefinite"/>'
+            f'<animate attributeName="stroke-dashoffset" from="0" to="-12" dur="4.2s" repeatCount="indefinite"/>'
             f'</path>'
             f'<circle cx="{x+11}" cy="{y+26}" r="3.2" fill="{t["text_hi"]}"/>'
             f'<circle cx="{x+47}" cy="{y+14}" r="3.2" fill="{color}"/>'
-            f'<circle r="3" fill="{color}"><animateMotion path="{p_d}" dur="2.8s" repeatCount="indefinite"/></circle>'
+            f'<circle r="2.8" fill="{color}"><animateMotion path="{p_d}" dur="5.5s" repeatCount="indefinite"/></circle>'
         )
     if motif == "ocr":
         return (
@@ -1103,8 +1090,8 @@ def _domain_motif_svg(motif, x, y, color, t):
             f'<line x1="{x+10}" y1="{y+18}" x2="{x+48}" y2="{y+18}" stroke="{t["text_mid"]}" stroke-width="2" stroke-linecap="round"/>'
             f'<line x1="{x+10}" y1="{y+25}" x2="{x+34}" y2="{y+25}" stroke="{color}" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>'
             f'<line x1="{x+7}" x2="{x+51}" y1="{y+8}" y2="{y+8}" stroke="{color}" stroke-width="1.5" stroke-opacity="0.85">'
-            f'<animate attributeName="y1" values="{y+7};{y+28};{y+7}" dur="2.6s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y2" values="{y+7};{y+28};{y+7}" dur="2.6s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y1" values="{y+7};{y+28};{y+7}" dur="4.8s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
+            f'<animate attributeName="y2" values="{y+7};{y+28};{y+7}" dur="4.8s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
             f'</line>'
         )
     if motif == "focus":
@@ -1113,7 +1100,7 @@ def _domain_motif_svg(motif, x, y, color, t):
             f'<rect x="{x}" y="{y}" width="58" height="36" rx="7" fill="{t["well"]}" stroke="{t["border"]}"/>'
             f'<circle cx="{cx_f}" cy="{cy_f}" r="11" fill="none" stroke="{t["border"]}" stroke-width="3"/>'
             f'<path d="M{cx_f} {cy_f-11} A11 11 0 1 1 {cx_f-10} {cy_f+5}" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round">'
-            f'<animateTransform attributeName="transform" type="rotate" from="0 {cx_f} {cy_f}" to="360 {cx_f} {cy_f}" dur="6s" repeatCount="indefinite"/>'
+            f'<animateTransform attributeName="transform" type="rotate" from="0 {cx_f} {cy_f}" to="360 {cx_f} {cy_f}" dur="11s" repeatCount="indefinite"/>'
             f'</path>'
         )
     return (
@@ -1121,8 +1108,8 @@ def _domain_motif_svg(motif, x, y, color, t):
         f'<rect x="{x+22}" y="{y+7}" width="14" height="7" rx="2" fill="{color}"/>'
         f'<line x1="{x+29}" y1="{y+14}" x2="{x+29}" y2="{y+21}" stroke="{t["text_muted"]}" stroke-width="1.4"/>'
         f'<line x1="{x+15}" y1="{y+21}" x2="{x+43}" y2="{y+21}" stroke="{t["text_muted"]}" stroke-width="1.4"/>'
-        f'<rect x="{x+9}" y="{y+22}" width="12" height="7" rx="2" fill="{color}"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite"/></rect>'
-        f'<rect x="{x+37}" y="{y+22}" width="12" height="7" rx="2" fill="{color}"><animate attributeName="opacity" values="1;0.5;1" dur="2.2s" repeatCount="indefinite"/></rect>'
+        f'<rect x="{x+9}" y="{y+22}" width="12" height="7" rx="2" fill="{color}"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" repeatCount="indefinite"/></rect>'
+        f'<rect x="{x+37}" y="{y+22}" width="12" height="7" rx="2" fill="{color}"><animate attributeName="opacity" values="1;0.65;1" dur="4.5s" repeatCount="indefinite"/></rect>'
     )
 
 
@@ -1217,9 +1204,8 @@ def build_project_cards(ctx, theme_name="dark"):
   </style>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="url(#cbg{idx}_{theme_name})" stroke="{t['border']}" stroke-width="1.2"/>
   <rect x="1.5" y="1.5" width="{w-3}" height="{h-3}" rx="13" fill="url(#cglow{idx}_{theme_name})"/>
-  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="none" stroke="{accent}" stroke-opacity="0.30" stroke-width="1"/>
-  {tracer_rect(0.75, 0.75, w - 1.5, h - 1.5, 14, f"cardTrace{idx}", accent, "9.5s", f"{idx * 0.7:.1f}s", 1.2, 0.14, True, 0.78)}
-  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="{accent}"/>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="22" y="1" width="68" height="3" rx="1.5" fill="{accent}" fill-opacity="0.9"/>
 
   <!-- Category Pill & Metrics -->
   <rect x="22" y="20" width="{max(118, len(tag_lbl)*8 + 20)}" height="24" rx="6" fill="{t['chip']}" stroke="{accent}" stroke-opacity="0.45"/>
@@ -1262,7 +1248,7 @@ def build_cloud_credentials(ctx, theme_name="dark"):
     left_cards = []
     for i, (col, tag, title, desc, is_live) in enumerate(programs):
         py = 82 + i * 88
-        pulse = live_radar_dot(344, py + 20, col, 3.2, "2.4s") if is_live else ""
+        pulse = live_radar_dot(344, py + 20, col, 3.0, "3.8s") if is_live else ""
         left_cards.append(
             f'<rect x="28" y="{py}" width="340" height="78" rx="11" fill="{t["panel"]}" fill-opacity="{t["panel_op"]}" stroke="{t["border"]}"/>'
             f'<rect x="28" y="{py+14}" width="3.5" height="50" rx="1.75" fill="{col}"/>'
@@ -1283,9 +1269,7 @@ def build_cloud_credentials(ctx, theme_name="dark"):
         py = 82 + i * 88
         right_cards.append(
             f'<rect x="382" y="{py}" width="470" height="78" rx="11" fill="{t["panel"]}" fill-opacity="{t["panel_op"]}" stroke="{t["border"]}"/>'
-            f'<rect x="396" y="{py+10}" width="102" height="22" rx="6" fill="{t["well"]}" stroke="{col}" stroke-opacity="0.55">'
-            f'<animate attributeName="stroke-opacity" values="0.30;0.90;0.30" dur="3.4s" begin="{i*0.5:.1f}s" repeatCount="indefinite"/>'
-            f'</rect>'
+            f'<rect x="396" y="{py+10}" width="102" height="22" rx="6" fill="{t["well"]}" stroke="{col}" stroke-opacity="0.48"/>'
             f'<text x="447" y="{py+25}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{col}">{badge}</text>'
             f'<text x="510" y="{py+25}" class="sans" font-size="15" font-weight="700" fill="{t["text_hi"]}">{domain}</text>'
             f'<text x="396" y="{py+48}" class="mono" font-size="12" fill="{t["text_mid"]}"><tspan fill="{t["text_muted"]}">TRAIN:</tspan> {train}</text>'
@@ -1372,15 +1356,14 @@ def build_contribution_city(ctx, theme_name="dark"):
                 f"{bot_x:.1f},{bot_y - bh:.1f} "
                 f"{left_x:.1f},{left_y - bh:.1f}"
             )
-            if is_peak:
-                begin_s = f"{(peak_idx % 8) * 0.42:.2f}s"
+            if is_peak and cnt == peak_count:
                 peak_idx += 1
                 iso_polys.append(
                     f'<g>'
                     f'<polygon points="{left_face}" fill="{c_left}" stroke="{edge_dark}" stroke-opacity="0.45" stroke-width="0.45"/>'
                     f'<polygon points="{right_face}" fill="{c_right}" stroke="{edge_dark}" stroke-opacity="0.45" stroke-width="0.45"/>'
-                    f'<polygon points="{top_face}" fill="{c_top}" stroke="{edge_light}" stroke-opacity="0.50" stroke-width="0.45"/>'
-                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="3.4s" begin="{begin_s}" repeatCount="indefinite"/>'
+                    f'<polygon points="{top_face}" fill="{c_top}" stroke="{edge_light}" stroke-opacity="0.55" stroke-width="0.45"/>'
+                    f'<animate attributeName="opacity" values="0.82;1;0.82" dur="4.8s" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" repeatCount="indefinite"/>'
                     f'</g>'
                 )
             else:
@@ -1424,18 +1407,9 @@ def build_contribution_city(ctx, theme_name="dark"):
             lv = day["contributionLevel"]
             fill = level_colors.get(lv, t["hm_none"])
             stroke_attr = f' stroke="{t["border"]}" stroke-width="0.7"' if lv == "NONE" else ""
-            if lv == "FOURTH_QUARTILE":
-                q4_begin = f"{(q4_idx % 7) * 0.35:.2f}s"
-                q4_idx += 1
-                hm_cells.append(
-                    f'<rect x="{cx_p:.1f}" y="{cy_p:.1f}" width="{hm_cell}" height="{hm_cell}" rx="2.5" fill="{fill}">'
-                    f'<animate attributeName="opacity" values="0.68;1;0.68" dur="2.8s" begin="{q4_begin}" repeatCount="indefinite"/>'
-                    f'</rect>'
-                )
-            else:
-                hm_cells.append(
-                    f'<rect x="{cx_p:.1f}" y="{cy_p:.1f}" width="{hm_cell}" height="{hm_cell}" rx="2.5" fill="{fill}"{stroke_attr}/>'
-                )
+            hm_cells.append(
+                f'<rect x="{cx_p:.1f}" y="{cy_p:.1f}" width="{hm_cell}" height="{hm_cell}" rx="2.5" fill="{fill}"{stroke_attr}/>'
+            )
 
     density = (ctx["active_days"] / max(1, ctx["total_days"])) * 100.0
     horizon_op = "0.09" if is_light else "0.14"
@@ -1458,7 +1432,6 @@ def build_contribution_city(ctx, theme_name="dark"):
 
   <!-- Left Telemetry Panel -->
   <rect x="28" y="80" width="258" height="256" rx="12" fill="{t['panel']}" fill-opacity="{t['panel_op']}" stroke="{t['border']}" stroke-width="1"/>
-  {tracer_rect(28, 80, 258, 256, 12, "traceStrip", t["cyan"], "11s", "0.4s", 1.2, 0.14, False, 0.72)}
   <text x="46" y="108" class="mono" font-size="12" font-weight="700" fill="{t['cyan']}">ANNUAL OUTPUT</text>
   <text x="46" y="156" class="sans" font-size="46" font-weight="800" fill="url(#bigNumGrad_{theme_name})">{ctx['total_contributions']}</text>
   <text x="46" y="178" class="sans" font-size="13" font-weight="500" fill="{t['text_mid']}">contributions in 52 weeks</text>
@@ -1676,14 +1649,19 @@ def build_readme(ctx, card_files):
 </p>
 
 <details>
-<summary><strong>Additional Systems &amp; Coursework (5 Verified Repositories)</strong></summary>
+<summary><strong>Live Demos &amp; Additional Public Systems</strong></summary>
 <br />
 
-- <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Kysely</code> · <code>Docker</code>).
+- <a href="https://github.com/sirshivansh/FitPal"><strong>FitPal</strong></a> — Offline-first Android fitness &amp; AI nutrition app showcase (privacy-focused UI, adaptive macros, barcode scanning).
+- <a href="https://github.com/sirshivansh/crowdsense-ai"><strong>crowdsense-ai</strong></a> (<a href="https://crowdsense-ai-e3jr.onrender.com/">Live Demo ↗</a>) — Real-time crowd intelligence platform with density heatmaps &amp; smart routing.
+- <a href="https://github.com/sirshivansh/vote-route"><strong>vote-route</strong></a> (<a href="https://vote-route.onrender.com/">Live Demo ↗</a>) — AI civic election dashboard built with TanStack Start, React 19 &amp; Gemini 2.0 Flash.
+- <a href="https://github.com/sirshivansh/dialogpt-chatbot"><strong>dialogpt-chatbot</strong></a> (<a href="https://ai-chatbot-groq-gemini.onrender.com">Live Demo ↗</a>) — Fast multi-turn AI chatbot with Gradio UI powered by Groq (<code>openai/gpt-oss-120b</code>) &amp; Gemini 2.0 Flash.
+- <a href="https://github.com/sirshivansh/footprint-lens"><strong>footprint-lens</strong></a> (<a href="https://footprint-lens.vercel.app">Live Demo ↗</a>) — Personal carbon intelligence platform (<code>Next.js</code> · <code>TypeScript</code> · <code>Drizzle ORM</code>).
+- <a href="https://github.com/sirshivansh/pomodoro-focus"><strong>pomodoro-focus</strong></a> (<a href="https://pomodoro-focus.onrender.com">Live Demo ↗</a>) — Cloud-synced Pomodoro focus suite (<code>React</code> · <code>TypeScript</code> · <code>Neon PostgreSQL</code>).
+- <a href="https://github.com/sirshivansh/payrecover-ai"><strong>payrecover-ai</strong></a> — AI-assisted failed-payment recovery monorepo (<code>Fastify</code> · <code>React</code> · <code>PostgreSQL 16</code> · <code>Redis 7</code> · <code>Docker</code>).
 - <a href="https://github.com/sirshivansh/smart_library_system"><strong>smart_library_system</strong></a> — Java 11 MVC/DAO library management system backed by <code>MySQL</code>, <code>JDBC</code>, and <code>JUnit 4</code>.
 - <a href="https://github.com/sirshivansh/TwogetherApp"><strong>TwogetherApp</strong></a> — Offline-first native Android app built with <code>Kotlin</code>, <code>Jetpack Compose Material 3</code>, and <code>Cloud Firestore</code>.
-- <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> — Healthcare triage &amp; medical entity NLP prototype (<code>Python</code> · <code>Flask</code> · <code>spaCy</code>).
-- <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><strong>AnudipAssignmentsAndProject</strong></a> — Core Java, OOP, DSA, and SQL/JDBC engineering coursework.
+- <a href="https://github.com/sirshivansh/AuraHealth-AI"><strong>AuraHealth-AI</strong></a> (<a href="https://aurahealth-ai-jr6w.onrender.com/">Live Demo ↗</a>) — AI symptom checker &amp; wellness platform powered by Groq Llama 3.1.
 
 </details>
 
@@ -1695,7 +1673,7 @@ def build_readme(ctx, card_files):
 </p>
 
 <p align="center">
-  <sub>Coursework &amp; Hackathons: <a href="https://github.com/sirshivansh/AnudipAssignmentsAndProject"><code>AnudipAssignmentsAndProject</code></a> · <a href="https://github.com/sirshivansh/smart_library_system"><code>smart_library_system</code></a> · <a href="https://github.com/sirshivansh/moocfiJava"><code>moocfiJava</code></a> · <a href="https://github.com/sirshivansh/footprint-lens"><code>footprint-lens</code></a> · <a href="https://github.com/sirshivansh/AuraHealth-AI"><code>AuraHealth-AI</code></a></sub>
+  <sub>Highlights: <a href="https://github.com/sirshivansh/FitPal"><code>FitPal</code></a> · <a href="https://github.com/sirshivansh/smart_library_system"><code>smart_library_system</code></a> · <a href="https://github.com/sirshivansh/moocfiJava"><code>moocfiJava</code></a> · <a href="https://github.com/sirshivansh/footprint-lens"><code>footprint-lens</code></a> · <a href="https://github.com/sirshivansh/dialogpt-chatbot"><code>dialogpt-chatbot</code></a> · <a href="https://github.com/sirshivansh/AuraHealth-AI"><code>AuraHealth-AI</code></a></sub>
 </p>
 
 <br />
