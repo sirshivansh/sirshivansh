@@ -51,13 +51,13 @@
   <circle cx="80" cy="38" r="3.5" fill="#38BDF8"/>
   <text x="93" y="44" class="sans" font-size="17" font-weight="700" fill="#F8FAFC" letter-spacing="0.04em">TECHNOLOGY SPECTRUM</text>
   <circle cx="734" cy="39" r="5.8" fill="#34D399" fill-opacity="0.16"/><circle cx="734" cy="39" r="3.2" fill="#34D399"/><text x="850" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#34D399">LIVE TELEMETRY</text>
-  <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">16 OWNED REPOS · 5.50 MB</text>
+  <text x="710" y="43.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#94A3B8">16 OWNED REPOS · 5.67 MB</text>
   <line x1="28" y1="64" x2="852" y2="64" stroke="#1E293B" stroke-width="1"/>
 
   <!-- Proportional Stacked Language Bar + Moving SMIL Specular Glint -->
   <rect x="28" y="78" width="824" height="12" rx="6" fill="#1E293B"/>
   <g clip-path="url(#ribClip_dark)">
-    <rect x="28.0" y="78" width="384.3" height="12" rx="6" fill="#38BDF8"/><rect x="412.3" y="78" width="166.2" height="12" fill="#FB923C"/><rect x="578.5" y="78" width="144.9" height="12" fill="#C084FC"/><rect x="723.5" y="78" width="55.3" height="12" fill="#FDE047"/><rect x="778.8" y="78" width="30.3" height="12" fill="#34D399"/><rect x="809.0" y="78" width="21.1" height="12" fill="#F59E0B"/><rect x="830.1" y="78" width="16.9" height="12" fill="#60A5FA"/><rect x="847.0" y="78" width="5.0" height="12" fill="#336790"/>
+    <rect x="28.0" y="78" width="396.8" height="12" rx="6" fill="#38BDF8"/><rect x="424.8" y="78" width="161.1" height="12" fill="#FB923C"/><rect x="585.9" y="78" width="140.5" height="12" fill="#C084FC"/><rect x="726.4" y="78" width="53.9" height="12" fill="#FDE047"/><rect x="780.3" y="78" width="29.3" height="12" fill="#34D399"/><rect x="809.6" y="78" width="20.5" height="12" fill="#F59E0B"/><rect x="830.1" y="78" width="17.1" height="12" fill="#60A5FA"/><rect x="847.2" y="78" width="4.8" height="12" fill="#336790"/>
     <rect x="-120" y="78" width="140" height="12" fill="url(#ribGlint_dark)">
       <animate attributeName="x" values="-160;900" dur="9.5s" repeatCount="indefinite"/>
     </rect>
@@ -69,10 +69,10 @@
     <rect x="42" y="116" width="34" height="22" rx="6" fill="#07090F" stroke="#38BDF8" stroke-opacity="0.45"/>
     <text x="59" y="131" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">TS</text>
     <text x="86" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">TypeScript</text>
-    <text x="344" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">7r · 2.56 MB</text>
-    <text x="418" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#38BDF8">46.6%</text>
+    <text x="344" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">7r · 2.73 MB</text>
+    <text x="418" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#38BDF8">48.2%</text>
     <rect x="42" y="144" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
-    <rect x="42" y="144" width="175.4" height="3.5" rx="1.75" fill="#38BDF8"/>
+    <rect x="42" y="144" width="181.1" height="3.5" rx="1.75" fill="#38BDF8"/>
   </g>
   <g>
     <rect x="448" y="106" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -80,9 +80,9 @@
     <text x="479" y="131" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FB923C">&lt;/&gt;</text>
     <text x="506" y="131.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">HTML</text>
     <text x="764" y="131" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">7r · 1.11 MB</text>
-    <text x="838" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FB923C">20.2%</text>
+    <text x="838" y="132" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FB923C">19.5%</text>
     <rect x="462" y="144" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
-    <rect x="462" y="144" width="75.8" height="3.5" rx="1.75" fill="#FB923C"/>
+    <rect x="462" y="144" width="73.5" height="3.5" rx="1.75" fill="#FB923C"/>
   </g>
   <g>
     <rect x="28" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -90,19 +90,19 @@
     <text x="59" y="187" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#C084FC">KT</text>
     <text x="86" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Kotlin</text>
     <text x="344" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">1r · 991 KB</text>
-    <text x="418" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#C084FC">17.6%</text>
+    <text x="418" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#C084FC">17.0%</text>
     <rect x="42" y="200" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
-    <rect x="42" y="200" width="66.1" height="3.5" rx="1.75" fill="#C084FC"/>
+    <rect x="42" y="200" width="64.1" height="3.5" rx="1.75" fill="#C084FC"/>
   </g>
   <g>
     <rect x="448" y="162" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
     <rect x="462" y="172" width="34" height="22" rx="6" fill="#07090F" stroke="#FDE047" stroke-opacity="0.45"/>
     <text x="479" y="187" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FDE047">JS</text>
     <text x="506" y="187.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">JavaScript</text>
-    <text x="764" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">11r · 378 KB</text>
-    <text x="838" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDE047">6.7%</text>
+    <text x="764" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">11r · 380 KB</text>
+    <text x="838" y="188" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#FDE047">6.5%</text>
     <rect x="462" y="200" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
-    <rect x="462" y="200" width="25.2" height="3.5" rx="1.75" fill="#FDE047"/>
+    <rect x="462" y="200" width="24.6" height="3.5" rx="1.75" fill="#FDE047"/>
   </g>
   <g>
     <rect x="28" y="218" width="404" height="48" rx="10" fill="#0D1322" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
@@ -110,7 +110,7 @@
     <text x="59" y="243" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34D399">PY</text>
     <text x="86" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Python</text>
     <text x="344" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">4r · 207 KB</text>
-    <text x="418" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#34D399">3.7%</text>
+    <text x="418" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#34D399">3.6%</text>
     <rect x="42" y="256" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
     <rect x="42" y="256" width="14.0" height="3.5" rx="1.75" fill="#34D399"/>
   </g>
@@ -120,7 +120,7 @@
     <text x="479" y="243" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">JV</text>
     <text x="506" y="243.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Java</text>
     <text x="764" y="243" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">2r · 144 KB</text>
-    <text x="838" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#F59E0B">2.6%</text>
+    <text x="838" y="244" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#F59E0B">2.5%</text>
     <rect x="462" y="256" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
     <rect x="462" y="256" width="14.0" height="3.5" rx="1.75" fill="#F59E0B"/>
   </g>
@@ -129,7 +129,7 @@
     <rect x="42" y="284" width="34" height="22" rx="6" fill="#07090F" stroke="#60A5FA" stroke-opacity="0.45"/>
     <text x="59" y="299" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#60A5FA">#</text>
     <text x="86" y="299.5" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">CSS</text>
-    <text x="344" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">10r · 115 KB</text>
+    <text x="344" y="299" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">10r · 121 KB</text>
     <text x="418" y="300" text-anchor="end" class="sans" font-size="15" font-weight="800" fill="#60A5FA">2.1%</text>
     <rect x="42" y="312" width="376" height="3.5" rx="1.75" fill="#1E293B"/>
     <rect x="42" y="312" width="14.0" height="3.5" rx="1.75" fill="#60A5FA"/>
@@ -146,5 +146,5 @@
   </g>
 
   <text x="28" y="338" class="mono" font-size="12" font-weight="600" fill="#64748B">BYTE-WEIGHTED SOURCE INDEX (PUBLIC REPOS)</text>
-  <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: SHELL 0.10% · JUPYTER NOTEBOOK 0.04%</text>
+  <text x="852" y="338" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">TAIL: SHELL 0.10% · JUPYTER NOTEBOOK 0.03%</text>
 </svg>
