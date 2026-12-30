@@ -33,7 +33,7 @@
 
   <!-- Language Proportion Bar & Footer -->
   <rect x="22" y="158" width="388.0" height="4" rx="2" fill="#CBD5E1"/>
-  <rect x="22.0" y="158" width="235.7" height="4" rx="2" fill="#CA8A04"/><rect x="257.7" y="158" width="93.8" height="4" fill="#2563EB"/><rect x="351.5" y="158" width="58.5" height="4" fill="#EA580C"/>
-  <circle cx="26" cy="183" r="3.5" fill="#CA8A04"/><text x="34" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">JS <tspan fill="#475569">61%</tspan></text><circle cx="98" cy="183" r="3.5" fill="#2563EB"/><text x="106" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">CSS <tspan fill="#475569">24%</tspan></text><circle cx="174" cy="183" r="3.5" fill="#EA580C"/><text x="182" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">HTML <tspan fill="#475569">15%</tspan></text>
+  <rect x="22.0" y="158" width="219.5" height="4" rx="2" fill="#0284C7"/><rect x="241.5" y="158" width="139.9" height="4" fill="#CA8A04"/><rect x="381.3" y="158" width="28.7" height="4" fill="#2563EB"/>
+  <circle cx="26" cy="183" r="3.5" fill="#0284C7"/><text x="34" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">TS <tspan fill="#475569">57%</tspan></text><circle cx="98" cy="183" r="3.5" fill="#CA8A04"/><text x="106" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">JS <tspan fill="#475569">36%</tspan></text><circle cx="170" cy="183" r="3.5" fill="#2563EB"/><text x="178" y="187" class="mono" font-size="12" font-weight="600" fill="#334155">CSS <tspan fill="#475569">6%</tspan></text>
   <text x="410" y="187" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#64748B">DEC 2026</text>
 </svg>

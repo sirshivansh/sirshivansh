@@ -1,9 +1,9 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: light)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=F1F5F9&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><source media="(prefers-color-scheme: dark)" srcset="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" /><img src="https://visitor-badge.laobi.icu/badge?page_id=sirshivansh.gh_profile&amp;left_text=PROFILE%20VIEWS&amp;left_color=0F172A&amp;right_color=0284C7&amp;logo=github&amp;height=36&amp;radius=4" alt="Profile Views" /></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INDIA%20(IST)-10%3A38%20AM%20IST%20%2830%20Dec%29-0284C7?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INDIA%20(IST)-10%3A38%20AM%20IST%20%2830%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" /><img src="https://img.shields.io/badge/INDIA%20(IST)-10%3A38%20AM%20IST%20%2830%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" /></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INDIA%20(IST)-07%3A14%20PM%20IST%20%2830%20Dec%29-0284C7?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=0284C7" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INDIA%20(IST)-07%3A14%20PM%20IST%20%2830%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" /><img src="https://img.shields.io/badge/INDIA%20(IST)-07%3A14%20PM%20IST%20%2830%20Dec%29-38BDF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=0284C7" alt="Indian Standard Time" /></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INTL%20TIME-05%3A08%20UTC%20%C2%B7%2012%3A08%20AM%20EST-4F46E5?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INTL%20TIME-05%3A08%20UTC%20%C2%B7%2012%3A08%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" /><img src="https://img.shields.io/badge/INTL%20TIME-05%3A08%20UTC%20%C2%B7%2012%3A08%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" /></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/INTL%20TIME-13%3A44%20UTC%20%C2%B7%2008%3A44%20AM%20EST-4F46E5?style=for-the-badge&amp;labelColor=F1F5F9&amp;color=4F46E5" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/INTL%20TIME-13%3A44%20UTC%20%C2%B7%2008%3A44%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" /><img src="https://img.shields.io/badge/INTL%20TIME-13%3A44%20UTC%20%C2%B7%2008%3A44%20AM%20EST-818CF8?style=for-the-badge&amp;labelColor=0F172A&amp;color=4F46E5" alt="International Time" /></picture>
 </p>
 
 <p align="center">
@@ -112,7 +112,7 @@
 </p>
 
 <p align="center">
-  <sub>Trailing 52 weeks: <code>613</code> contributions · <code>92</code> active days · peak <code>49</code> on Sep 07, 2026.</sub>
+  <sub>Trailing 52 weeks: <code>590</code> contributions · <code>92</code> active days · peak <code>49</code> on Sep 07, 2026.</sub>
 </p>
 
 <br />
@@ -124,5 +124,5 @@
   &nbsp;
   <a href="mailto:shivanshconnection@gmail.com"><picture><source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Email-E2E8F0?style=for-the-badge&amp;logo=gmail&amp;logoColor=059669" /><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" /><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&amp;logo=gmail&amp;logoColor=34D399" alt="Email" /></picture></a>
   <br /><br />
-  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-30</code> &nbsp;·&nbsp; <code>Synced: 10:38 AM IST (30 Dec) | 05:08 UTC</code></sub>
+  <sub><code>Mumbai, Maharashtra</code> &nbsp;·&nbsp; <code>Latest Activity: 2026-12-30</code> &nbsp;·&nbsp; <code>Synced: 07:14 PM IST (30 Dec) | 13:44 UTC</code></sub>
 </p>
